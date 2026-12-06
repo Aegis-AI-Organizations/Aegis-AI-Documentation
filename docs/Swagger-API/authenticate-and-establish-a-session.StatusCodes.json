@@ -1,1 +1,20 @@
-{"responses":{"200":{"description":"Successfully authenticated","content":{"application/json":{"schema":{"type":"object","properties":{"access_token":{"type":"string"}},"title":"AuthResponse"}}}},"400":{"description":"Invalid request body"},"401":{"description":"Invalid credentials"},"403":{"description":"Account not allowed to sign in"},"503":{"description":"Authentication backend unavailable"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Successfully authenticated",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": { "access_token": { "type": "string" } },
+            "title": "AuthResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid request body" },
+    "401": { "description": "Invalid credentials" },
+    "403": { "description": "Account not allowed to sign in" },
+    "503": { "description": "Authentication backend unavailable" }
+  }
+}

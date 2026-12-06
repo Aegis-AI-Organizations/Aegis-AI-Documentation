@@ -1,1 +1,18 @@
-{"responses":{"200":{"description":"Profile updated","content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string"}},"title":"MessageResponse"}}}},"400":{"description":"Invalid request body"},"500":{"description":"Update failed"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Profile updated",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": { "message": { "type": "string" } },
+            "title": "MessageResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid request body" },
+    "500": { "description": "Update failed" }
+  }
+}

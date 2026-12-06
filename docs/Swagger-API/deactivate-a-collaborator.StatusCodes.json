@@ -1,1 +1,23 @@
-{"responses":{"200":{"description":"Collaborator deactivated","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"message":{"type":"string"}},"title":"IdMessageResponse"}}}},"400":{"description":"Invalid request"},"403":{"description":"Action not allowed"},"404":{"description":"User not found"},"500":{"description":"Deactivation failed"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Collaborator deactivated",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "message": { "type": "string" }
+            },
+            "title": "IdMessageResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid request" },
+    "403": { "description": "Action not allowed" },
+    "404": { "description": "User not found" },
+    "500": { "description": "Deactivation failed" }
+  }
+}

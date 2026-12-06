@@ -19,13 +19,13 @@ Le Brain est l'orchestrateur de la plateforme Aegis. Il sert du gRPC à la Gatew
 5. Validation et déduplication des preuves, enregistrement des vulnérabilités, ajout du texte de remédiation, persistance du rapport PDF.
 6. Nettoyage par `DestroySandbox`.
 
-| Service | Queue | Travail enregistré |
-| --- | --- | --- |
-| Brain | `BRAIN_TASK_QUEUE` | Les deux workflows de scan et les activités propres au Brain |
-| Pentest | `PENTEST_TASK_QUEUE` (ou `GRAPH_PENTEST_TASK_QUEUE`) | `run_pentest`, `run_targeted_pentest` |
-| Crew | `CREWAI_TASK_QUEUE` | `run_crew_pentest` |
-| Deployer | `DEPLOYER_TASK_QUEUE` | `CreateSandbox`, `DestroySandbox`, `SeedTargetDatabases` |
-| Ingest | `INGEST_TASK_QUEUE` (fixe) | `IngestTopologyWorkflow` |
+| Service  | Queue                                                | Travail enregistré                                           |
+| -------- | ---------------------------------------------------- | ------------------------------------------------------------ |
+| Brain    | `BRAIN_TASK_QUEUE`                                   | Les deux workflows de scan et les activités propres au Brain |
+| Pentest  | `PENTEST_TASK_QUEUE` (ou `GRAPH_PENTEST_TASK_QUEUE`) | `run_pentest`, `run_targeted_pentest`                        |
+| Crew     | `CREWAI_TASK_QUEUE`                                  | `run_crew_pentest`                                           |
+| Deployer | `DEPLOYER_TASK_QUEUE`                                | `CreateSandbox`, `DestroySandbox`, `SeedTargetDatabases`     |
+| Ingest   | `INGEST_TASK_QUEUE` (fixe)                           | `IngestTopologyWorkflow`                                     |
 
 `CREWAI_REQUIRED` vaut false par défaut. Même à true, `COMPLETED` ne prouve pas une vraie exécution de modèle : le Crew renvoie `COMPLETED` avec un code d'erreur de repli lorsqu'Ollama est injoignable. Inspectez `error_code` et le contenu du rapport en plus du statut.
 

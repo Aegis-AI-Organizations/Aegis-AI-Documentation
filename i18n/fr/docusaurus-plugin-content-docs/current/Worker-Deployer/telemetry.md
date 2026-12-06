@@ -4,15 +4,15 @@ Le worker Deployer rend compte du cycle de vie de chaque sandbox qu'il gère.
 
 ## Signaux à suivre
 
-| Signal | Rôle |
-| --- | --- |
-| Demandes de création | Volume d'appels `CreateSandbox` des workflows Brain |
-| Cycle de vie du namespace | `aegis-war-room-<scan_id>` créé, prêt, supprimé |
-| Disponibilité des workloads | État par workload |
-| Échecs de workloads `required` | Création abandonnée car un workload requis n'est jamais devenu prêt |
-| Application des network policies | Egress refusé par défaut et services de mock externes en place |
-| Résultat du nettoyage | Namespace supprimé ou conservé |
-| Durée | Délai jusqu'à un endpoint joignable ; délai de suppression |
+| Signal                           | Rôle                                                                |
+| -------------------------------- | ------------------------------------------------------------------- |
+| Demandes de création             | Volume d'appels `CreateSandbox` des workflows Brain                 |
+| Cycle de vie du namespace        | `aegis-war-room-<scan_id>` créé, prêt, supprimé                     |
+| Disponibilité des workloads      | État par workload                                                   |
+| Échecs de workloads `required`   | Création abandonnée car un workload requis n'est jamais devenu prêt |
+| Application des network policies | Egress refusé par défaut et services de mock externes en place      |
+| Résultat du nettoyage            | Namespace supprimé ou conservé                                      |
+| Durée                            | Délai jusqu'à un endpoint joignable ; délai de suppression          |
 
 ## Vocabulaire des statuts
 

@@ -27,16 +27,20 @@ graph LR
 ## 🛠️ Composants Clés
 
 ### 1. CA Racine Interne
+
 La racine de toute confiance pour la communication de service à service. Cette CA est utilisée pour signer les certificats pour :
+
 - **Identité du Serveur** : Prouve que le Brain est bien le Brain.
 - **Identité du Client** : Prouve que la Gateway est autorisée à parler au Brain.
 
 ### 2. Cert-Manager
+
 Peut gérer émission et renouvellement si les ressources Issuer et Certificate sont
 installées. Vérifiez renouvellement, montages des Secrets et rechargement applicatif ;
 la présence de cert-manager ne garantit pas une rotation effective.
 
 ### 3. Sidecars Envoy (Futur)
+
 Bien que le mTLS actuel soit géré au niveau de la couche applicative (Go/Python), les futures versions d'Aegis exploiteront **Cilium Service Mesh** ou **Envoy** pour gérer cela de manière transparente.
 
 ---
@@ -61,13 +65,13 @@ Les valeurs MVP actuelles configurent des variables d'environnement et des
 montages de Secrets, pas un bloc `tls` générique. Voir
 `kubernetes/envs/mvp/{api-gateway,brain}/values.yaml`.
 
-| Variable | Gateway | Brain |
-| --- | --- | --- |
-| `BRAIN_TLS_CA_CERT` | `/etc/brain/certs/ca.crt` | `/etc/brain/certs/ca.crt` |
-| `BRAIN_TLS_CLIENT_CERT` / `BRAIN_TLS_CLIENT_KEY` | `/etc/brain/certs/tls.crt` / `tls.key` | Pas l'identité serveur |
-| `BRAIN_TLS_SERVER_CERT` / `BRAIN_TLS_SERVER_KEY` | Pas l'identité client | `/etc/brain/certs/tls.crt` / `tls.key` |
-| `BRAIN_TLS_SERVER_NAME` | `brain-mvp.aegis-system.svc.cluster.local` | Doit correspondre au SAN du certificat serveur |
-| `BRAIN_TLS_ENABLE` | Le client Gateway actuel exige TLS indépendamment de ce flag | Active l'écoute TLS de Brain |
+| Variable                                         | Gateway                                                      | Brain                                          |
+| ------------------------------------------------ | ------------------------------------------------------------ | ---------------------------------------------- |
+| `BRAIN_TLS_CA_CERT`                              | `/etc/brain/certs/ca.crt`                                    | `/etc/brain/certs/ca.crt`                      |
+| `BRAIN_TLS_CLIENT_CERT` / `BRAIN_TLS_CLIENT_KEY` | `/etc/brain/certs/tls.crt` / `tls.key`                       | Pas l'identité serveur                         |
+| `BRAIN_TLS_SERVER_CERT` / `BRAIN_TLS_SERVER_KEY` | Pas l'identité client                                        | `/etc/brain/certs/tls.crt` / `tls.key`         |
+| `BRAIN_TLS_SERVER_NAME`                          | `brain-mvp.aegis-system.svc.cluster.local`                   | Doit correspondre au SAN du certificat serveur |
+| `BRAIN_TLS_ENABLE`                               | Le client Gateway actuel exige TLS indépendamment de ce flag | Active l'écoute TLS de Brain                   |
 
 Ces chemins configurés ne prouvent ni les montages effectifs, ni un handshake réussi.
 
@@ -78,21 +82,26 @@ Ces chemins configurés ne prouvent ni les montages effectifs, ni un handshake r
 En cas d'erreur `context deadline exceeded` ou d'échec du handshake d'authentification, suivez ces étapes :
 
 ### 1. Vérifier les Racines de Confiance
+
 Assurez-vous que les deux pods ont le bon `ca.crt` monté.
+
 ```bash
 kubectl exec -it <nom_du_pod> -n aegis-system -- cat /etc/brain/certs/ca.crt
 ```
 
 ### 2. Inspecter la Validité des Certificats
+
 Vérifiez l'expiration et les SAN des secrets générés :
+
 ```bash
 kubectl get secret brain-server-tls -n aegis-system -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -text -noout
 ```
 
 ### 3. Inspection des Logs
+
 Examinez les logs de démarrage des deux services et vérifiez un RPC authentifié.
 Une variable configurée ne démontre pas à elle seule une connexion TLS réussie.
 
 ---
 
-*Équipe Ingénierie Sécurité Aegis AI — 2026*
+_Équipe Ingénierie Sécurité Aegis AI — 2026_

@@ -6,13 +6,13 @@ pilote : « topologie » ne signifie pas uniquement des adresses IP.
 
 ## Informations collectées
 
-| Source | Informations susceptibles d'être collectées |
-| --- | --- |
-| Hôte et processus | Informations système, processus, arguments et utilisateurs |
-| Runtime conteneur | Images, variables d'environnement, labels, réseaux, ports et configuration de sécurité |
-| Réseau | Hôtes, services et routes découverts |
-| Kubernetes | Inventaire accessible à l'identité configurée ; l'installation seule ne donne pas les permissions API |
-| Bases de données | Métadonnées de connexion et informations de schémas/tables/colonnes si l'introspection active réussit |
+| Source            | Informations susceptibles d'être collectées                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| Hôte et processus | Informations système, processus, arguments et utilisateurs                                            |
+| Runtime conteneur | Images, variables d'environnement, labels, réseaux, ports et configuration de sécurité                |
+| Réseau            | Hôtes, services et routes découverts                                                                  |
+| Kubernetes        | Inventaire accessible à l'identité configurée ; l'installation seule ne donne pas les permissions API |
+| Bases de données  | Métadonnées de connexion et informations de schémas/tables/colonnes si l'introspection active réussit |
 
 La découverte peut dériver des identifiants depuis l'environnement brut des
 applications et se connecter à PostgreSQL/MySQL. L'introspection PostgreSQL utilise

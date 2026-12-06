@@ -20,8 +20,8 @@ Review date: **6 December 2026**.
 | Remediation (Fixer)          | In progress     | Proposal generation; PR-style, non-destructive.                                                                                   |
 | Billing (token ledger)       | Implemented     | Per-company balance and ledger.                                                                                                   |
 | Real-time updates (SSE)      | Implemented     | Scan streams and admin team streams.                                                                                              |
-| Multi-tenancy & RBAC         | Implemented     | `company_id` scoping; customer and platform roles. Cross-tenant coverage still requires verification. |
-| Internal mTLS                | Partial         | Gateway client requires TLS; Brain verifies clients when TLS is enabled. Not generalized to every internal service. |
+| Multi-tenancy & RBAC         | Implemented     | `company_id` scoping; customer and platform roles. Cross-tenant coverage still requires verification.                             |
+| Internal mTLS                | Partial         | Gateway client requires TLS; Brain verifies clients when TLS is enabled. Not generalized to every internal service.               |
 | GitOps deployment            | Implemented     | Argo CD App-of-Apps for the `mvp` environment.                                                                                    |
 | Autoscaling (KEDA)           | Planned/partial | Candidate workloads identified: pentest, ingest, deployer, fixer workers.                                                         |
 

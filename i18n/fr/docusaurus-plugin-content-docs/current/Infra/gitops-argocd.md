@@ -50,16 +50,16 @@ Chaque dossier de service first-party contient un `application.yaml` Argo CD et 
 
 ## Stack technique
 
-| Composant          | Technologie              | Version                |
-| ------------------ | ------------------------ | ---------------------- |
-| Orchestration      | Kubernetes               | image de nœud kind `v1.30.4` en dev ; vérifier les autres versions |
-| GitOps             | Argo CD                  | stable                 |
-| Autoscaling        | KEDA                     | chart `2.19.0`         |
-| Certificats        | cert-manager             | 1.x                    |
-| Routage d'edge     | Proxy edge Cloudflare (Nginx) | déclaré dans les manifests `cloudflared` |
-| Moteur de workflow | Temporal                 | chart `0.74.0`         |
-| Base de données    | PostgreSQL (Bitnami)     | 16                     |
-| Runtime sandbox    | gVisor (`runsc`), optionnel | namespaces `aegis-war-room-*` |
+| Composant          | Technologie                   | Version                                                            |
+| ------------------ | ----------------------------- | ------------------------------------------------------------------ |
+| Orchestration      | Kubernetes                    | image de nœud kind `v1.30.4` en dev ; vérifier les autres versions |
+| GitOps             | Argo CD                       | stable                                                             |
+| Autoscaling        | KEDA                          | chart `2.19.0`                                                     |
+| Certificats        | cert-manager                  | 1.x                                                                |
+| Routage d'edge     | Proxy edge Cloudflare (Nginx) | déclaré dans les manifests `cloudflared`                           |
+| Moteur de workflow | Temporal                      | chart `0.74.0`                                                     |
+| Base de données    | PostgreSQL (Bitnami)          | 16                                                                 |
+| Runtime sandbox    | gVisor (`runsc`), optionnel   | namespaces `aegis-war-room-*`                                      |
 
 ## Amorcer l'environnement MVP
 

@@ -1,1 +1,32 @@
-{"responses":{"200":{"description":"Détails du scan","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"temporal_workflow_id":{"type":"string"},"target_image":{"type":"string"},"status":{"type":"string"},"started_at":{"type":"string","description":"Peut être une chaîne vide."},"completed_at":{"type":"string"},"company_name":{"type":"string"},"debug_bundle":{"type":"string"},"crew_report_json":{"type":"string"},"crew_report_markdown":{"type":"string"}},"title":"Scan"}}}},"400":{"description":"ID de scan invalide"},"404":{"description":"Scan introuvable ou récupération échouée"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Détails du scan",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "temporal_workflow_id": { "type": "string" },
+              "target_image": { "type": "string" },
+              "status": { "type": "string" },
+              "started_at": {
+                "type": "string",
+                "description": "Peut être une chaîne vide."
+              },
+              "completed_at": { "type": "string" },
+              "company_name": { "type": "string" },
+              "debug_bundle": { "type": "string" },
+              "crew_report_json": { "type": "string" },
+              "crew_report_markdown": { "type": "string" }
+            },
+            "title": "Scan"
+          }
+        }
+      }
+    },
+    "400": { "description": "ID de scan invalide" },
+    "404": { "description": "Scan introuvable ou récupération échouée" }
+  }
+}

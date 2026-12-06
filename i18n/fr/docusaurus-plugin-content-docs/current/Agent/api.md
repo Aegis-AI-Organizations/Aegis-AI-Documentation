@@ -125,11 +125,11 @@ la Gateway ne contrôle pas un tel enum.
 
 Ces routes, distinctes de la Gateway, ne sont pas authentifiées :
 
-| Méthode | Route locale | Comportement |
-| --- | --- | --- |
-| GET | `/health` | Santé tenant compte des dépendances ; 200 ou 503 |
-| GET | `/admin/system/health` | Même handler de santé |
-| POST | `/admin/system/scan` | Demande de découverte ; 202 acceptée ou 503 indisponible |
+| Méthode | Route locale           | Comportement                                             |
+| ------- | ---------------------- | -------------------------------------------------------- |
+| GET     | `/health`              | Santé tenant compte des dépendances ; 200 ou 503         |
+| GET     | `/admin/system/health` | Même handler de santé                                    |
+| POST    | `/admin/system/scan`   | Demande de découverte ; 202 acceptée ou 503 indisponible |
 
 Conservez l'écoute locale par défaut. Un échec du contrôle Ingest peut produire
 503 alors que le processus fonctionne ; ce n'est pas un contrôle de réussite

@@ -1,1 +1,10 @@
-{"parameters":[{"name":"prefix","in":"query","schema":{"type":"string"},"description":"Préfixe de répertoire facultatif, par exemple avatars ou evidence"}]}
+{
+  "parameters": [
+    {
+      "name": "prefix",
+      "in": "query",
+      "schema": { "type": "string" },
+      "description": "Préfixe de répertoire facultatif, par exemple avatars ou evidence"
+    }
+  ]
+}

@@ -6,15 +6,15 @@ Les modèles ORM ne reproduisent pas entièrement le schéma déployé : le mod�
 
 ## Modèles principaux
 
-| Modèle | Champs clés | Notes |
-| --- | --- | --- |
-| `Company` | `name`, `logo_url`, `is_active`, `deployment_token` | `deployment_token` est le hash SHA-256 du token brut `ag_` ; la valeur brute est affichée une fois et jamais persistée. |
-| `User` | `email`, `password_hash`, `role`, `is_active`, `name`, `avatar_url` | `role` est une énumération (voir plus bas) ; `password_hash` est en bcrypt. |
-| `Agent` | `company_id`, `name`, `token_hash`, `status`, `last_seen`, `created_at` | `token_hash` est le hash du secret opérationnel de l'agent. |
-| `RefreshToken` | `token_hash`, `expires_at`, `revoked` | Invalide si révoqué ou expiré. |
-| `Scan` | `status`, `report_pdf`, `started_at`, `completed_at`, champs de debug et de rapport Crew | Une exécution de pentest. |
-| `Vulnerability` | `vuln_type`, `severity`, `source`, `proof_level`, remédiation | Vulnérabilités découvertes pendant un scan. |
-| `Evidence` | `payload_used`, `loot_data` (JSONB) | Preuve enregistrée pour une vulnérabilité. |
+| Modèle          | Champs clés                                                                              | Notes                                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `Company`       | `name`, `logo_url`, `is_active`, `deployment_token`                                      | `deployment_token` est le hash SHA-256 du token brut `ag_` ; la valeur brute est affichée une fois et jamais persistée. |
+| `User`          | `email`, `password_hash`, `role`, `is_active`, `name`, `avatar_url`                      | `role` est une énumération (voir plus bas) ; `password_hash` est en bcrypt.                                             |
+| `Agent`         | `company_id`, `name`, `token_hash`, `status`, `last_seen`, `created_at`                  | `token_hash` est le hash du secret opérationnel de l'agent.                                                             |
+| `RefreshToken`  | `token_hash`, `expires_at`, `revoked`                                                    | Invalide si révoqué ou expiré.                                                                                          |
+| `Scan`          | `status`, `report_pdf`, `started_at`, `completed_at`, champs de debug et de rapport Crew | Une exécution de pentest.                                                                                               |
+| `Vulnerability` | `vuln_type`, `severity`, `source`, `proof_level`, remédiation                            | Vulnérabilités découvertes pendant un scan.                                                                             |
+| `Evidence`      | `payload_used`, `loot_data` (JSONB)                                                      | Preuve enregistrée pour une vulnérabilité.                                                                              |
 
 Les invitations, le ledger de facturation et les entrées d'audit sont aussi stockés, en dehors de cette liste de modèles principaux.
 

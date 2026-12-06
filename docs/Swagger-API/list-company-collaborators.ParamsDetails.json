@@ -1,1 +1,5 @@
-{"parameters":[{"name":"search","in":"query","schema":{"type":"string"}}]}
+{
+  "parameters": [
+    { "name": "search", "in": "query", "schema": { "type": "string" } }
+  ]
+}

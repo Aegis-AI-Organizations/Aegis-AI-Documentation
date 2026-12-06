@@ -1,1 +1,9 @@
-{"responses":{"204":{"description":"Token de déploiement révoqué"},"400":{"description":"Contexte d’entreprise invalide"},"403":{"description":"Permission manquante"},"404":{"description":"Entreprise introuvable"},"500":{"description":"Échec de la révocation"}}}
+{
+  "responses": {
+    "204": { "description": "Token de déploiement révoqué" },
+    "400": { "description": "Contexte d’entreprise invalide" },
+    "403": { "description": "Permission manquante" },
+    "404": { "description": "Entreprise introuvable" },
+    "500": { "description": "Échec de la révocation" }
+  }
+}

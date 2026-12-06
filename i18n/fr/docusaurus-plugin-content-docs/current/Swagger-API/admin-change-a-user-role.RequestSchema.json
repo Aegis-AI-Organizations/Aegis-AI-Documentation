@@ -1,1 +1,33 @@
-{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["role"],"properties":{"role":{"type":"string","enum":["superadmin","admin","billing_aegis","technicien","support","owner","billing_client","operateur","viewer"],"title":"UserRole"},"company_id":{"type":"string"}},"title":"ChangeRoleRequest"}}}}}
+{
+  "title": "Body",
+  "body": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "required": ["role"],
+          "properties": {
+            "role": {
+              "type": "string",
+              "enum": [
+                "superadmin",
+                "admin",
+                "billing_aegis",
+                "technicien",
+                "support",
+                "owner",
+                "billing_client",
+                "operateur",
+                "viewer"
+              ],
+              "title": "UserRole"
+            },
+            "company_id": { "type": "string" }
+          },
+          "title": "ChangeRoleRequest"
+        }
+      }
+    }
+  }
+}

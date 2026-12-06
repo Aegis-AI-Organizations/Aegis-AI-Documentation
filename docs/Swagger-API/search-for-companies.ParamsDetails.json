@@ -1,1 +1,10 @@
-{"parameters":[{"name":"search","in":"query","schema":{"type":"string"},"description":"Partial match on company name, member name or email, or ID"}]}
+{
+  "parameters": [
+    {
+      "name": "search",
+      "in": "query",
+      "schema": { "type": "string" },
+      "description": "Partial match on company name, member name or email, or ID"
+    }
+  ]
+}

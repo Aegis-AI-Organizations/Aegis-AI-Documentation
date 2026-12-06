@@ -1,1 +1,5 @@
-{"parameters":[{"name":"company_id","in":"query","schema":{"type":"string"}}]}
+{
+  "parameters": [
+    { "name": "company_id", "in": "query", "schema": { "type": "string" } }
+  ]
+}

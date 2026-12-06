@@ -1,1 +1,22 @@
-{"responses":{"201":{"description":"Company registered","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"}}}}}},"400":{"description":"Invalid request body"},"500":{"description":"Registration failed or caller is not allowed (superadmin only)"}}}
+{
+  "responses": {
+    "201": {
+      "description": "Company registered",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid request body" },
+    "500": {
+      "description": "Registration failed or caller is not allowed (superadmin only)"
+    }
+  }
+}

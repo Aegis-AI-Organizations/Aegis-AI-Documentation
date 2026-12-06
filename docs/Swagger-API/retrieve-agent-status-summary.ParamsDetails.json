@@ -1,1 +1,10 @@
-{"parameters":[{"name":"company_id","in":"query","required":false,"schema":{"type":"string","format":"uuid"}}]}
+{
+  "parameters": [
+    {
+      "name": "company_id",
+      "in": "query",
+      "required": false,
+      "schema": { "type": "string", "format": "uuid" }
+    }
+  ]
+}

@@ -13,12 +13,17 @@ describe("localized OpenAPI", () => {
           summary: "Sign in",
           requestBody: {
             description: "Login credentials",
-            content: { "application/json": {
-              schema: { type: "object", properties: {
-                description: { type: "string", description: "User text" },
-              } },
-              example: { description: "Literal data", role: "owner" },
-            } },
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    description: { type: "string", description: "User text" },
+                  },
+                },
+                example: { description: "Literal data", role: "owner" },
+              },
+            },
           },
           responses: { "200": { description: "Signed in" } },
         },
@@ -26,7 +31,7 @@ describe("localized OpenAPI", () => {
     },
   };
   const translations = {
-    "Authentication": "Authentification",
+    Authentication: "Authentification",
     "API overview": "Présentation de l’API",
     "Session management": "Gestion des sessions",
     "Sign in": "Se connecter",
@@ -45,8 +50,13 @@ describe("localized OpenAPI", () => {
     expect(operation.summary).toBe("Se connecter");
     expect(operation.responses["200"].description).toBe("Session ouverte");
     const json = operation.requestBody.content["application/json"];
-    expect(json.schema.properties.description.description).toBe("Texte utilisateur");
-    expect(json.example).toEqual({ description: "Literal data", role: "owner" });
+    expect(json.schema.properties.description.description).toBe(
+      "Texte utilisateur",
+    );
+    expect(json.example).toEqual({
+      description: "Literal data",
+      role: "owner",
+    });
     expect(source.paths["/api/auth/login"].post.summary).toBe("Sign in");
   });
 

@@ -1,1 +1,109 @@
-{"responses":{"200":{"description":"Topology","content":{"application/json":{"schema":{"type":"object","properties":{"hosts":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"hostname":{"type":"string"},"ip_addresses":{"type":"array","items":{"type":"string"}},"containers":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"image":{"type":"string"},"env":{"type":"object","additionalProperties":{"type":"string"}},"labels":{"type":"object","additionalProperties":{"type":"string"}},"networks":{"type":"array","items":{"type":"string"}},"ports":{"type":"array","items":{"type":"object","properties":{"number":{"type":"integer"},"protocol":{"type":"string"},"state":{"type":"string"}},"title":"TopologyPort"}},"exposed_ports":{"type":"array","items":{"type":"object","properties":{"number":{"type":"integer"},"protocol":{"type":"string"},"state":{"type":"string"}},"title":"TopologyPort"}},"processes":{"type":"array","items":{"type":"object","properties":{"pid":{"type":"integer"},"name":{"type":"string"},"command_line":{"type":"string"},"user":{"type":"string"}},"title":"TopologyProcess"}}},"title":"TopologyContainer"}},"processes":{"type":"array","items":{"type":"object","properties":{"pid":{"type":"integer"},"name":{"type":"string"},"command_line":{"type":"string"},"user":{"type":"string"}},"title":"TopologyProcess"}}},"title":"TopologyHost"}}},"title":"Topology"}}}},"400":{"description":"Missing company context"},"500":{"description":"Query failed"},"503":{"description":"Topology service unavailable"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Topology",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "hosts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "hostname": { "type": "string" },
+                    "ip_addresses": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "containers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "name": { "type": "string" },
+                          "image": { "type": "string" },
+                          "env": {
+                            "type": "object",
+                            "additionalProperties": { "type": "string" }
+                          },
+                          "labels": {
+                            "type": "object",
+                            "additionalProperties": { "type": "string" }
+                          },
+                          "networks": {
+                            "type": "array",
+                            "items": { "type": "string" }
+                          },
+                          "ports": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "number": { "type": "integer" },
+                                "protocol": { "type": "string" },
+                                "state": { "type": "string" }
+                              },
+                              "title": "TopologyPort"
+                            }
+                          },
+                          "exposed_ports": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "number": { "type": "integer" },
+                                "protocol": { "type": "string" },
+                                "state": { "type": "string" }
+                              },
+                              "title": "TopologyPort"
+                            }
+                          },
+                          "processes": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "pid": { "type": "integer" },
+                                "name": { "type": "string" },
+                                "command_line": { "type": "string" },
+                                "user": { "type": "string" }
+                              },
+                              "title": "TopologyProcess"
+                            }
+                          }
+                        },
+                        "title": "TopologyContainer"
+                      }
+                    },
+                    "processes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pid": { "type": "integer" },
+                          "name": { "type": "string" },
+                          "command_line": { "type": "string" },
+                          "user": { "type": "string" }
+                        },
+                        "title": "TopologyProcess"
+                      }
+                    }
+                  },
+                  "title": "TopologyHost"
+                }
+              }
+            },
+            "title": "Topology"
+          }
+        }
+      }
+    },
+    "400": { "description": "Missing company context" },
+    "500": { "description": "Query failed" },
+    "503": { "description": "Topology service unavailable" }
+  }
+}

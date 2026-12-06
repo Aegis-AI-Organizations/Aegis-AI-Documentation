@@ -38,14 +38,14 @@ flowchart LR
 
 ## Identity and authentication
 
-| Actor            | Credential                         | Lifetime / handling                                                  |
-| ---------------- | ---------------------------------- | -------------------------------------------------------------------- |
-| Operator (user)  | JWT access token                   | Short-lived, kept in memory in the frontend.                         |
-| Operator session | Refresh token                      | HTTP-only cookie, rotated on every refresh, revocable server-side.   |
-| Agent (register) | Deployment token `ag_<43+ chars>`  | Per company, shown once, reusable for registration until rotation/revocation; SHA-256 hash stored. |
-| Agent (runtime)  | Agent secret                       | Per agent; bcrypt-hashed server-side; returned once at registration. |
+| Actor            | Credential                         | Lifetime / handling                                                                                                                |
+| ---------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Operator (user)  | JWT access token                   | Short-lived, kept in memory in the frontend.                                                                                       |
+| Operator session | Refresh token                      | HTTP-only cookie, rotated on every refresh, revocable server-side.                                                                 |
+| Agent (register) | Deployment token `ag_<43+ chars>`  | Per company, shown once, reusable for registration until rotation/revocation; SHA-256 hash stored.                                 |
+| Agent (runtime)  | Agent secret                       | Per agent; bcrypt-hashed server-side; returned once at registration.                                                               |
 | Gateway → Brain  | mTLS client certificate            | Required by the Gateway client. Brain verifies client certificates when TLS is enabled; validate mounts and runtime configuration. |
-| Internal token   | `InternalAuthService` verification | gRPC interceptor whitelist for machine-to-machine checks.            |
+| Internal token   | `InternalAuthService` verification | gRPC interceptor whitelist for machine-to-machine checks.                                                                          |
 
 Rotating or revoking a deployment token does **not** disconnect already-registered
 agents — they keep using their own agent secret.

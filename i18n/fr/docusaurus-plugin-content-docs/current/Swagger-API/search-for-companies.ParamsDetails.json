@@ -1,1 +1,10 @@
-{"parameters":[{"name":"search","in":"query","schema":{"type":"string"},"description":"Correspondance partielle sur le nom de l’entreprise, le nom ou l’e-mail d’un membre, ou l’ID"}]}
+{
+  "parameters": [
+    {
+      "name": "search",
+      "in": "query",
+      "schema": { "type": "string" },
+      "description": "Correspondance partielle sur le nom de l’entreprise, le nom ou l’e-mail d’un membre, ou l’ID"
+    }
+  ]
+}

@@ -1,1 +1,9 @@
-{"responses":{"200":{"description":"SSE established","content":{"text/event-stream":{"schema":{"type":"string"}}}},"500":{"description":"Stream could not be opened"}}}
+{
+  "responses": {
+    "200": {
+      "description": "SSE established",
+      "content": { "text/event-stream": { "schema": { "type": "string" } } }
+    },
+    "500": { "description": "Stream could not be opened" }
+  }
+}

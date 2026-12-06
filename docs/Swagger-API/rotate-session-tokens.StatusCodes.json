@@ -1,1 +1,18 @@
-{"responses":{"200":{"description":"Token rotated","content":{"application/json":{"schema":{"type":"object","properties":{"access_token":{"type":"string"}},"title":"AuthResponse"}}}},"401":{"description":"Refresh token missing, invalid, or expired"},"503":{"description":"Authentication backend unavailable"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Token rotated",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": { "access_token": { "type": "string" } },
+            "title": "AuthResponse"
+          }
+        }
+      }
+    },
+    "401": { "description": "Refresh token missing, invalid, or expired" },
+    "503": { "description": "Authentication backend unavailable" }
+  }
+}

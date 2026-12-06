@@ -1,1 +1,9 @@
-{"responses":{"204":{"description":"Deployment token revoked"},"400":{"description":"Invalid company context"},"403":{"description":"Missing permission"},"404":{"description":"Company not found"},"500":{"description":"Revocation failed"}}}
+{
+  "responses": {
+    "204": { "description": "Deployment token revoked" },
+    "400": { "description": "Invalid company context" },
+    "403": { "description": "Missing permission" },
+    "404": { "description": "Company not found" },
+    "500": { "description": "Revocation failed" }
+  }
+}

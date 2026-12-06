@@ -1,1 +1,33 @@
-{"responses":{"200":{"description":"Liste des vulnérabilités","content":{"application/json":{"schema":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"vuln_type":{"type":"string"},"severity":{"type":"string"},"target_endpoint":{"type":"string"},"description":{"type":"string"},"loot_proof":{"type":"string"},"exfiltrated_data":{},"source":{"type":"string"},"proof_level":{"type":"string"},"remediation":{"type":"string"},"discovered_at":{"type":"string","format":"date-time"}},"title":"Vulnerability"}}}}},"400":{"description":"ID de scan invalide"},"500":{"description":"Impossible de lister les vulnérabilités"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Liste des vulnérabilités",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "vuln_type": { "type": "string" },
+                "severity": { "type": "string" },
+                "target_endpoint": { "type": "string" },
+                "description": { "type": "string" },
+                "loot_proof": { "type": "string" },
+                "exfiltrated_data": {},
+                "source": { "type": "string" },
+                "proof_level": { "type": "string" },
+                "remediation": { "type": "string" },
+                "discovered_at": { "type": "string", "format": "date-time" }
+              },
+              "title": "Vulnerability"
+            }
+          }
+        }
+      }
+    },
+    "400": { "description": "ID de scan invalide" },
+    "500": { "description": "Impossible de lister les vulnérabilités" }
+  }
+}

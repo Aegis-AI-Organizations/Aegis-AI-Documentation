@@ -3,15 +3,15 @@
 The Dashboard displays backend state rather than a separate generic analytics
 service. Which views are available depends on the authenticated role.
 
-| View | Data source / behavior |
-| --- | --- |
-| Agents | `GET /api/agents/status`; summary loads on mount, not after every heartbeat |
-| Scans | Scan list/detail APIs, SSE streams and 2.5-second polling |
-| Findings and evidence | Scan vulnerabilities and vulnerability evidence APIs |
-| Topology | Graph API and topology event stream |
-| Reports | PDF download endpoint |
-| Billing | Balance, ledger and usage statistics |
-| Administration | User/company management and recorded audit entries |
+| View                  | Data source / behavior                                                      |
+| --------------------- | --------------------------------------------------------------------------- |
+| Agents                | `GET /api/agents/status`; summary loads on mount, not after every heartbeat |
+| Scans                 | Scan list/detail APIs, SSE streams and 2.5-second polling                   |
+| Findings and evidence | Scan vulnerabilities and vulnerability evidence APIs                        |
+| Topology              | Graph API and topology event stream                                         |
+| Reports               | PDF download endpoint                                                       |
+| Billing               | Balance, ledger and usage statistics                                        |
+| Administration        | User/company management and recorded audit entries                          |
 
 SSE updates hook-local state; do not assume it continuously synchronizes a global
 Zustand scan store or streams arbitrary worker logs. Reload the agent summary to

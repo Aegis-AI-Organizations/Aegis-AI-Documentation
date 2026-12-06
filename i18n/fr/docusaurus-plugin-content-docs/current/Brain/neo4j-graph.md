@@ -4,23 +4,23 @@ Neo4j stocke la topologie d'infrastructure découverte par les agents, dont les 
 
 ## Schéma implémenté
 
-| Nœud | Description |
-| --- | --- |
-| `Host` | Machine découverte par un agent |
-| `Container` | Workload d'exécution sur un hôte |
-| `Process` | Processus observé sur un hôte ou dans un conteneur |
-| `Network` | Réseau de conteneurs |
-| `Route` et `RouteEndpoint` | Routes réseau observées et leurs extrémités |
-| `DatabaseSchema` | Métadonnées de base de données découvertes par introspection active |
+| Nœud                       | Description                                                         |
+| -------------------------- | ------------------------------------------------------------------- |
+| `Host`                     | Machine découverte par un agent                                     |
+| `Container`                | Workload d'exécution sur un hôte                                    |
+| `Process`                  | Processus observé sur un hôte ou dans un conteneur                  |
+| `Network`                  | Réseau de conteneurs                                                |
+| `Route` et `RouteEndpoint` | Routes réseau observées et leurs extrémités                         |
+| `DatabaseSchema`           | Métadonnées de base de données découvertes par introspection active |
 
-| Relation | Signification |
-| --- | --- |
-| `RUNS_CONTAINER` | L'hôte exécute un conteneur |
-| `RUNS_PROCESS` | L'hôte ou le conteneur exécute un processus |
-| `CONNECTED_TO` | Conteneur rattaché à un réseau |
-| `DEPENDS_ON` | Dépendance entre workloads |
-| `ROUTE_FROM`, `ROUTE_TO` | Extrémités d'une route |
-| `USES_DATABASE` | Le workload utilise un schéma de base |
+| Relation                 | Signification                               |
+| ------------------------ | ------------------------------------------- |
+| `RUNS_CONTAINER`         | L'hôte exécute un conteneur                 |
+| `RUNS_PROCESS`           | L'hôte ou le conteneur exécute un processus |
+| `CONNECTED_TO`           | Conteneur rattaché à un réseau              |
+| `DEPENDS_ON`             | Dépendance entre workloads                  |
+| `ROUTE_FROM`, `ROUTE_TO` | Extrémités d'une route                      |
+| `USES_DATABASE`          | Le workload utilise un schéma de base       |
 
 Les nœuds Company, Agent, Scan et Vulnerability, et les relations comme `OWNS`, `FOUND` ou `EVIDENCED_BY`, ne font **pas** partie du schéma d'ingestion actuel. Les vulnérabilités sont dans PostgreSQL.
 

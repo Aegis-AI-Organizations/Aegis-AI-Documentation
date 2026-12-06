@@ -19,13 +19,13 @@ The Brain is the orchestrator of the Aegis platform. It serves gRPC to the Gatew
 5. Validate and deduplicate proofs, store findings, add remediation text, persist the PDF report.
 6. `DestroySandbox` cleanup.
 
-| Service | Queue | Registered work |
-| --- | --- | --- |
-| Brain | `BRAIN_TASK_QUEUE` | Both scan workflows and Brain-owned activities |
-| Pentest | `PENTEST_TASK_QUEUE` (or `GRAPH_PENTEST_TASK_QUEUE`) | `run_pentest`, `run_targeted_pentest` |
-| Crew | `CREWAI_TASK_QUEUE` | `run_crew_pentest` |
-| Deployer | `DEPLOYER_TASK_QUEUE` | `CreateSandbox`, `DestroySandbox`, `SeedTargetDatabases` |
-| Ingest | `INGEST_TASK_QUEUE` (fixed) | `IngestTopologyWorkflow` |
+| Service  | Queue                                                | Registered work                                          |
+| -------- | ---------------------------------------------------- | -------------------------------------------------------- |
+| Brain    | `BRAIN_TASK_QUEUE`                                   | Both scan workflows and Brain-owned activities           |
+| Pentest  | `PENTEST_TASK_QUEUE` (or `GRAPH_PENTEST_TASK_QUEUE`) | `run_pentest`, `run_targeted_pentest`                    |
+| Crew     | `CREWAI_TASK_QUEUE`                                  | `run_crew_pentest`                                       |
+| Deployer | `DEPLOYER_TASK_QUEUE`                                | `CreateSandbox`, `DestroySandbox`, `SeedTargetDatabases` |
+| Ingest   | `INGEST_TASK_QUEUE` (fixed)                          | `IngestTopologyWorkflow`                                 |
 
 `CREWAI_REQUIRED` defaults to false. Even when true, `COMPLETED` does not prove a real model run: the Crew returns `COMPLETED` with a fallback error code when Ollama is unreachable. Inspect `error_code` and the report content as well as the status.
 

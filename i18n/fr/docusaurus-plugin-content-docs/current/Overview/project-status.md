@@ -20,8 +20,8 @@ Date de révision : **6 décembre 2026**.
 | Remédiation (Fixer)               | En cours      | Génération de propositions ; style PR, non destructif.                                                                                    |
 | Facturation (ledger tokens)       | Implémenté    | Solde et ledger par entreprise.                                                                                                           |
 | Mises à jour temps réel (SSE)     | Implémenté    | Flux de scan et flux d'équipe admin.                                                                                                      |
-| Multi-tenancy & RBAC              | Implémenté    | Cloisonnement `company_id` ; rôles client et plateforme. La couverture inter-tenants reste à vérifier. |
-| mTLS interne                      | Partiel       | Le client Gateway exige TLS ; Brain vérifie les clients si TLS est activé. Non généralisé à tous les services internes. |
+| Multi-tenancy & RBAC              | Implémenté    | Cloisonnement `company_id` ; rôles client et plateforme. La couverture inter-tenants reste à vérifier.                                    |
+| mTLS interne                      | Partiel       | Le client Gateway exige TLS ; Brain vérifie les clients si TLS est activé. Non généralisé à tous les services internes.                   |
 | Déploiement GitOps                | Implémenté    | App-of-Apps Argo CD pour l'environnement `mvp`.                                                                                           |
 | Autoscaling (KEDA)                | Prévu/partiel | Charges candidates identifiées : workers pentest, ingest, deployer, fixer.                                                                |
 

@@ -1,1 +1,24 @@
-{"responses":{"200":{"description":"Rôle mis à jour","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"role":{"type":"string"},"message":{"type":"string"}},"title":"RoleChangeResponse"}}}},"400":{"description":"Requête invalide"},"403":{"description":"Action non autorisée"},"404":{"description":"Utilisateur introuvable"},"500":{"description":"Échec de la mise à jour"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Rôle mis à jour",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "role": { "type": "string" },
+              "message": { "type": "string" }
+            },
+            "title": "RoleChangeResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Requête invalide" },
+    "403": { "description": "Action non autorisée" },
+    "404": { "description": "Utilisateur introuvable" },
+    "500": { "description": "Échec de la mise à jour" }
+  }
+}

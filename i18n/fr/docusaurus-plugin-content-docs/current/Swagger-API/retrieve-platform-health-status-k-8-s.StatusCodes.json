@@ -1,1 +1,16 @@
-{"responses":{"200":{"description":"Le processus Gateway fonctionne","content":{"application/json":{"schema":{"type":"object","properties":{"status":{"type":"string","example":"ok"}},"title":"HealthStatus"}}}}}}
+{
+  "responses": {
+    "200": {
+      "description": "Le processus Gateway fonctionne",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": { "status": { "type": "string", "example": "ok" } },
+            "title": "HealthStatus"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,1 +1,41 @@
-{"responses":{"200":{"description":"Mouvements du ledger","content":{"application/json":{"schema":{"type":"object","properties":{"entries":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"company_id":{"type":"string"},"amount":{"type":"integer"},"reason":{"type":"string"},"scan_id":{"type":"string"},"created_at":{"type":"object","description":"Timestamp protobuf brut.","properties":{"seconds":{"type":"integer"},"nanos":{"type":"integer"}}}},"title":"LedgerEntry"}},"total":{"type":"integer"}},"title":"LedgerResponse"}}}},"500":{"description":"Impossible de récupérer le ledger"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Mouvements du ledger",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "company_id": { "type": "string" },
+                    "amount": { "type": "integer" },
+                    "reason": { "type": "string" },
+                    "scan_id": { "type": "string" },
+                    "created_at": {
+                      "type": "object",
+                      "description": "Timestamp protobuf brut.",
+                      "properties": {
+                        "seconds": { "type": "integer" },
+                        "nanos": { "type": "integer" }
+                      }
+                    }
+                  },
+                  "title": "LedgerEntry"
+                }
+              },
+              "total": { "type": "integer" }
+            },
+            "title": "LedgerResponse"
+          }
+        }
+      }
+    },
+    "500": { "description": "Impossible de récupérer le ledger" }
+  }
+}

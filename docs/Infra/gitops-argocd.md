@@ -50,16 +50,16 @@ Each first-party service folder holds an Argo CD `application.yaml` and a `value
 
 ## Tech stack
 
-| Component       | Technology               | Version                |
-| --------------- | ------------------------ | ---------------------- |
-| Orchestration   | Kubernetes               | kind node image `v1.30.4` in dev; verify other versions |
-| GitOps          | Argo CD                  | stable                 |
-| Autoscaling     | KEDA                     | chart `2.19.0`         |
-| Certificates    | cert-manager             | 1.x                    |
-| Edge routing    | Cloudflare edge proxy (Nginx)  | declared in `cloudflared` manifests |
-| Workflow engine | Temporal                 | chart `0.74.0`         |
-| Database        | PostgreSQL (Bitnami)     | 16                     |
-| Sandbox runtime | gVisor (`runsc`), optional | `aegis-war-room-*` namespaces |
+| Component       | Technology                    | Version                                                 |
+| --------------- | ----------------------------- | ------------------------------------------------------- |
+| Orchestration   | Kubernetes                    | kind node image `v1.30.4` in dev; verify other versions |
+| GitOps          | Argo CD                       | stable                                                  |
+| Autoscaling     | KEDA                          | chart `2.19.0`                                          |
+| Certificates    | cert-manager                  | 1.x                                                     |
+| Edge routing    | Cloudflare edge proxy (Nginx) | declared in `cloudflared` manifests                     |
+| Workflow engine | Temporal                      | chart `0.74.0`                                          |
+| Database        | PostgreSQL (Bitnami)          | 16                                                      |
+| Sandbox runtime | gVisor (`runsc`), optional    | `aegis-war-room-*` namespaces                           |
 
 ## Bootstrap the MVP environment
 

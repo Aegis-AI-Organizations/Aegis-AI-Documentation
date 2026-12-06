@@ -1,1 +1,21 @@
-{"responses":{"200":{"description":"État mis à jour","content":{"application/json":{"schema":{"type":"object","properties":{"success":{"type":"boolean"}}}}}},"400":{"description":"Données d’état invalides"},"401":{"description":"Secret agent manquant"},"403":{"description":"Secret agent invalide ou ne correspondant pas à l’agent"},"500":{"description":"Échec de mise à jour de l’état"}}}
+{
+  "responses": {
+    "200": {
+      "description": "État mis à jour",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": { "success": { "type": "boolean" } }
+          }
+        }
+      }
+    },
+    "400": { "description": "Données d’état invalides" },
+    "401": { "description": "Secret agent manquant" },
+    "403": {
+      "description": "Secret agent invalide ou ne correspondant pas à l’agent"
+    },
+    "500": { "description": "Échec de mise à jour de l’état" }
+  }
+}

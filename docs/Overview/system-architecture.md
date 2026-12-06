@@ -68,18 +68,18 @@ flowchart TB
 
 ## Communication patterns
 
-| From → To                    | Protocol                     | Notes                                                       |
-| ---------------------------- | ---------------------------- | ----------------------------------------------------------- |
-| Browser → Gateway            | HTTPS REST + SSE             | JWT access token; refresh via HTTP-only cookie.             |
-| Agent → Gateway              | HTTPS REST + presigned `PUT` | Deployment token for registration, agent secret afterwards. |
+| From → To                    | Protocol                     | Notes                                                                              |
+| ---------------------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
+| Browser → Gateway            | HTTPS REST + SSE             | JWT access token; refresh via HTTP-only cookie.                                    |
+| Agent → Gateway              | HTTPS REST + presigned `PUT` | Deployment token for registration, agent secret afterwards.                        |
 | Gateway → Brain              | gRPC over mTLS               | Required by the Gateway client; Brain must enable TLS and load valid certificates. |
-| Brain → Temporal             | Temporal SDK                 | Durable workflows survive pod restarts.                     |
-| Temporal → Workers           | Task queues                  | One queue per worker class (e.g. `CREWAI_TASK_QUEUE`).      |
-| Brain → PostgreSQL           | SQLAlchemy 2.0               | All tenant-owned relational data.                           |
-| Brain → Neo4j                | Bolt                         | Topology and attack-path graph.                             |
-| Brain → Redis                | RESP                         | Cache, rate limiting, transient state, SSE fan-out.         |
-| Brain / Agent → Object Store | S3-compatible (MinIO in dev) | Reports, loot, topology payloads.                           |
-| Agent Crew → Ollama          | HTTP                         | In-cluster ClusterIP; models never bundled in images.       |
+| Brain → Temporal             | Temporal SDK                 | Durable workflows survive pod restarts.                                            |
+| Temporal → Workers           | Task queues                  | One queue per worker class (e.g. `CREWAI_TASK_QUEUE`).                             |
+| Brain → PostgreSQL           | SQLAlchemy 2.0               | All tenant-owned relational data.                                                  |
+| Brain → Neo4j                | Bolt                         | Topology and attack-path graph.                                                    |
+| Brain → Redis                | RESP                         | Cache, rate limiting, transient state, SSE fan-out.                                |
+| Brain / Agent → Object Store | S3-compatible (MinIO in dev) | Reports, loot, topology payloads.                                                  |
+| Agent Crew → Ollama          | HTTP                         | In-cluster ClusterIP; models never bundled in images.                              |
 
 ## Data stores
 

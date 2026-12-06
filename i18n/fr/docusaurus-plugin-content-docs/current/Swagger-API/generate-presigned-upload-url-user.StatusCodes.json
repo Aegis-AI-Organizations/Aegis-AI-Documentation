@@ -1,1 +1,21 @@
-{"responses":{"200":{"description":"URL générée","content":{"application/json":{"schema":{"type":"object","properties":{"url":{"type":"string"},"object_name":{"type":"string"},"expires_in":{"type":"string","example":"15m"}}}}}},"500":{"description":"Échec de la génération de l’URL"},"503":{"description":"Stockage d’objets indisponible"}}}
+{
+  "responses": {
+    "200": {
+      "description": "URL générée",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "url": { "type": "string" },
+              "object_name": { "type": "string" },
+              "expires_in": { "type": "string", "example": "15m" }
+            }
+          }
+        }
+      }
+    },
+    "500": { "description": "Échec de la génération de l’URL" },
+    "503": { "description": "Stockage d’objets indisponible" }
+  }
+}

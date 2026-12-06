@@ -125,11 +125,11 @@ Gateway does not enforce such an enum.
 
 These are separate from Gateway routes and are unauthenticated:
 
-| Method | Local path | Behavior |
-| --- | --- | --- |
-| GET | `/health` | Dependency-aware health; 200 or 503 |
-| GET | `/admin/system/health` | Same health handler |
-| POST | `/admin/system/scan` | Request discovery; 202 accepted or 503 unavailable |
+| Method | Local path             | Behavior                                           |
+| ------ | ---------------------- | -------------------------------------------------- |
+| GET    | `/health`              | Dependency-aware health; 200 or 503                |
+| GET    | `/admin/system/health` | Same health handler                                |
+| POST   | `/admin/system/scan`   | Request discovery; 202 accepted or 503 unavailable |
 
 Keep the default loopback binding. A failed Ingest health probe can produce 503
 even while the agent process runs; it is not a registration/upload success check.

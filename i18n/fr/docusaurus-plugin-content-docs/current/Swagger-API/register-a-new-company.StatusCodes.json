@@ -1,1 +1,22 @@
-{"responses":{"201":{"description":"Entreprise enregistrée","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"}}}}}},"400":{"description":"Corps de requête invalide"},"500":{"description":"Échec de l’enregistrement ou appelant non autorisé (superadmin uniquement)"}}}
+{
+  "responses": {
+    "201": {
+      "description": "Entreprise enregistrée",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "400": { "description": "Corps de requête invalide" },
+    "500": {
+      "description": "Échec de l’enregistrement ou appelant non autorisé (superadmin uniquement)"
+    }
+  }
+}

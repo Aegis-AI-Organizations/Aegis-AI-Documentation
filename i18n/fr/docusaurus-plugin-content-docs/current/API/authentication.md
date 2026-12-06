@@ -40,17 +40,17 @@ Brain crée l'utilisateur en `pending_activation`, stocke uniquement le hash du 
 
 ## Rôles
 
-| Rôle             | Portée typique                      |
-| ---------------- | ----------------------------------- |
-| `superadmin`     | Administration globale              |
-| `admin`          | Administration côté Aegis           |
-| `billing_aegis`  | Facturation plateforme              |
-| `technicien`     | Opérations techniques               |
-| `support`        | Support client                      |
-| `owner`          | Propriétaire d'organisation cliente |
+| Rôle             | Portée typique                                               |
+| ---------------- | ------------------------------------------------------------ |
+| `superadmin`     | Administration globale                                       |
+| `admin`          | Administration côté Aegis                                    |
+| `billing_aegis`  | Facturation plateforme                                       |
+| `technicien`     | Opérations techniques                                        |
+| `support`        | Support client                                               |
+| `owner`          | Propriétaire d'organisation cliente                          |
 | `billing_client` | Hérité ; aucun accès à l'API de facturation, non attribuable |
-| `operateur`      | Opérateur technique client          |
-| `viewer`         | Lecture seule                       |
+| `operateur`      | Opérateur technique client                                   |
+| `viewer`         | Lecture seule                                                |
 
 ## Règles de sécurité
 
