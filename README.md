@@ -1,5 +1,40 @@
 # 📚 Aegis AI - Documentation Portal
 
+## Custom domain
+
+The site targets `https://docs.aegis-ai.fr/` (English) and
+`https://docs.aegis-ai.fr/fr/` (French). Docusaurus uses `baseUrl: "/"`.
+
+Cloudflare DNS: `CNAME docs → aegis-ai-organizations.github.io`, **DNS only**.
+GitHub repository → Settings → Pages must declare `docs.aegis-ai.fr`.
+This repository deploys through GitHub Actions; a CNAME file alone does not
+configure that deployment.
+
+Before publishing the new landing links, validate the DNS check in Pages, wait
+for a certificate covering the hostname, then enable **Enforce HTTPS**.
+Do not bypass TLS verification or change other domain records.
+
+## Reviewing service documentation before publication
+
+`npm run build` fetches service docs from each owner's `main`. For a cross-repo
+change, first edit the owner source and mirror its reviewed FR/EN files into the
+existing portal snapshots, then run `npm run build:local`. This uses the snapshots
+without downloading or deleting them; it does not change the production pipeline.
+Stop any running Docusaurus development server before mirroring files.
+
+Merge the owner documentation changes before publishing the portal with a normal
+build, otherwise remote `main` will replace the snapshots with older content.
+
+## API reference in both languages
+
+`openapi.yaml` is the canonical contract. `openapi.fr.json` translates prose only:
+operation IDs, paths, request/response field names, enum values and example
+payloads keep the same meaning and spelling.
+
+Run `DOCS_USE_COMMITTED_CONTENT=true npm run gen-api-docs` to regenerate the
+English and French reference while preserving reviewed service snapshots.
+Missing French prose fails generation. Generated MDX is never edited manually.
+
 **Project ID:** AEGIS-CORE-2026
 
 ## 🏗️ System Architecture & Role
@@ -15,7 +50,9 @@ The **Aegis AI Documentation Portal** acts as the centralized knowledge base and
 ## 🔐 Security & DevSecOps Mandates
 
 - **Immutability & Auditability:** All documentation changes are subject to the same strict Pull Request reviews, CI/CD linting, and Git history tracking as the core application code.
-- **Pipeline Isolation (Least Privilege):** The CI/CD build matrix operates within isolated, ephemeral GitHub Actions runners. Tokens are strictly scoped (`contents: read`, `pages: write`) to ensure the documentation build pipeline cannot be leveraged for supply chain attacks against the broader infrastructure.
+- **Pipeline isolation:** GitHub Actions uses ephemeral runners and scoped permissions.
+  Review workflow permissions, third-party actions and fetched content; these
+  measures reduce exposure but do not rule out supply-chain attacks.
 
 ## 🚀 Local Execution & Build Matrix
 
@@ -25,10 +62,6 @@ The portal is designed to be built and previewed locally before the CI/CD pipeli
 # 1. Install core dependencies
 npm ci
 
-# 2. Ingest remote documentation from satellite repositories
-npm run docusaurus download-remote-aegis-agent-docs
-npm run docusaurus download-remote-aegis-brain-docs
-
-# 3. Start the local development server (Hot-Reload enabled)
+# 2. Start the local server; remote documentation is fetched automatically
 npm run start
 ```

@@ -1,8 +1,9 @@
 # Statut du projet
 
 Aegis AI est un **EIP (Epitech Innovative Project)** — `AEGIS-CORE-2026`. Il est
-livré comme un MVP tournant sur Kubernetes. Cette page résume ce qui est
-implémenté ; les pages par service portent le détail.
+développé comme un MVP pour Kubernetes. Cette page distingue implémentation et
+intégrations inachevées ; elle ne certifie pas le déploiement de production actuel.
+Date de révision : **6 décembre 2026**.
 
 ## Statut des fonctionnalités
 
@@ -19,12 +20,19 @@ implémenté ; les pages par service portent le détail.
 | Remédiation (Fixer)               | En cours      | Génération de propositions ; style PR, non destructif.                                                                                    |
 | Facturation (ledger tokens)       | Implémenté    | Solde et ledger par entreprise.                                                                                                           |
 | Mises à jour temps réel (SSE)     | Implémenté    | Flux de scan et flux d'équipe admin.                                                                                                      |
-| Multi-tenancy & RBAC              | Implémenté    | Cloisonnement `company_id` ; modèle à 9 rôles synchronisé Brain ↔ Gateway.                                                               |
-| mTLS interne                      | Partiel       | Entrées de certificat Gateway ↔ Brain câblées ; validation stricte en production en cours de déploiement.                                |
+| Multi-tenancy & RBAC              | Implémenté    | Cloisonnement `company_id` ; rôles client et plateforme. La couverture inter-tenants reste à vérifier. |
+| mTLS interne                      | Partiel       | Le client Gateway exige TLS ; Brain vérifie les clients si TLS est activé. Non généralisé à tous les services internes. |
 | Déploiement GitOps                | Implémenté    | App-of-Apps Argo CD pour l'environnement `mvp`.                                                                                           |
 | Autoscaling (KEDA)                | Prévu/partiel | Charges candidates identifiées : workers pentest, ingest, deployer, fixer.                                                                |
 
 ## Priorités connues
+
+- **Périmètre pilote** — valider le scan complet sur l'environnement cible avant
+  de promettre une couverture ou une fidélité de réplique.
+- **Remédiation** — terminer les intégrations Git/scanner et le parcours de
+  validation ; le code correctif SQLi/PR n'est pas un service de correction automatique généraliste.
+- **Limites commerciales** — le ledger existe, mais les limites annoncées
+  d'environnements et d'utilisateurs doivent être appliquées dans le produit avant l'ouverture des abonnements payants.
 
 1. **Migrations de schéma** — passer de `Base.metadata.create_all` à Alembic pour
    une évolution de schéma sûre (Alembic est déjà présent dans le dépôt Brain).

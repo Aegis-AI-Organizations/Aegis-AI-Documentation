@@ -1,0 +1,1 @@
+{"parameters":[{"name":"company_id","in":"query","required":false,"schema":{"type":"string","format":"uuid"},"description":"Périmètre d’entreprise facultatif pour les utilisateurs autorisés."}]}

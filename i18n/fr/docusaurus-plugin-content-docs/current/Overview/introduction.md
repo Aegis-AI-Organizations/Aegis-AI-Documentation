@@ -1,10 +1,9 @@
 # Aegis AI — Introduction
 
-Aegis AI est un **plan de contrôle de sécurité offensive** : une plateforme qui
-cartographie en continu l'infrastructure d'un client, exécute des tests
-d'intrusion automatisés et assistés par LLM contre une **réplique isolée** de
-cette infrastructure, puis transforme les vulnérabilités confirmées en
-propositions de remédiation.
+Aegis AI est une **plateforme de sécurité offensive en développement**. Son
+parcours cible cartographie l'infrastructure du client, teste une réplique jetable
+et transforme les résultats appuyés par des preuves en propositions de correctifs.
+Un pilote ne constitue pas une garantie d'aptitude à la production.
 
 La plateforme est un ensemble de microservices spécialisés qui communiquent en
 gRPC derrière une unique façade REST/SSE. Ce portail est la source de vérité
@@ -18,17 +17,20 @@ vieillissent, la configuration change. Aegis AI vise cet écart avec un système
 qui :
 
 - maintient un modèle vivant de la topologie client grâce à un agent léger ;
-- lance des workflows de pentest reproductibles, à la demande ou planifiés ;
+- orchestre des workflows de pentest, selon les workers effectivement déployés ;
 - combine des tests de vulnérabilités déterministes et de la génération de
   payloads pilotée par LLM ;
-- exécute chaque action offensive contre un **jumeau numérique isolé**, jamais
-  contre le système de production ;
-- produit des rapports appuyés par des preuves et des correctifs de remédiation.
+- dirige les actions offensives vers un **jumeau numérique**, sous réserve des contrôles réseau et de sandbox ;
+- produit des rapports appuyés par des preuves ; la remédiation automatique reste en cours.
+
+Consultez le [statut du projet](./project-status.md) avant l'installation. Fidélité
+de la réplique, permissions, isolation réseau et tests pris en charge doivent être
+vérifiés pour chaque pilote.
 
 ## Le fonctionnement, en un paragraphe
 
 Une organisation cliente est intégrée (onboarding) et reçoit un **token de
-déploiement** à usage unique. Un **Agent** (Rust) est installé sur son
+déploiement** affiché une seule fois. Un **Agent** (Rust) est installé sur son
 infrastructure ; il s'enregistre via l'**API Gateway** (Go), puis diffuse la
 topologie et des heartbeats. Depuis le **Dashboard** (React), un opérateur lance
 un scan. Le **Brain** (Python) orchestre le scan sous forme de workflow
@@ -68,4 +70,5 @@ sur Kubernetes avec un pipeline GitOps.
 | Chercher un terme                                | [Glossaire](./glossary.md)                                    |
 | Vérifier ce qui est implémenté aujourd'hui       | [Statut du projet](./project-status.md)                       |
 | Déployer la plateforme                           | [Infrastructure · Démarrage](../Infra/getting-started.md)     |
-| Appeler l'API publique                           | [Référence API](../Swagger-API/aegis-ai-gateway-api.info.mdx) |
+| Installer l'agent côté client                    | [Installation de l'agent](../Agent/install-infrastructure.md) |
+| Appeler l'API publique                           | [Référence API](/docs/Swagger-API/aegis-ai-gateway-api)       |

@@ -3,6 +3,10 @@
 Security controls in Aegis AI are layered. No single control is trusted on its own;
 each one assumes the others may fail.
 
+This page describes controls and deployment requirements, not a security
+certification. Internal mTLS is partial; sandbox isolation and data handling must
+be validated in the deployed environment.
+
 ## Trust boundaries
 
 ```mermaid
@@ -15,13 +19,13 @@ flowchart LR
         Dashboard
         Gateway[API Gateway]
     end
-    subgraph Internal["Internal (mTLS + NetworkPolicy)"]
+    subgraph Internal["Internal (service-specific authentication and policies)"]
         Brain
         Temporal
         Workers
         DBs[(Data stores)]
     end
-    subgraph Sandbox["Ephemeral sandbox (gVisor)"]
+    subgraph Sandbox["Ephemeral sandbox (runtime depends on deployment)"]
         Twin[(Digital Twin)]
     end
     Internet --> Landing & Dashboard
@@ -38,9 +42,9 @@ flowchart LR
 | ---------------- | ---------------------------------- | -------------------------------------------------------------------- |
 | Operator (user)  | JWT access token                   | Short-lived, kept in memory in the frontend.                         |
 | Operator session | Refresh token                      | HTTP-only cookie, rotated on every refresh, revocable server-side.   |
-| Agent (register) | Deployment token `ag_<43+ chars>`  | One-time, per company; only the SHA-256 hash is stored.              |
+| Agent (register) | Deployment token `ag_<43+ chars>`  | Per company, shown once, reusable for registration until rotation/revocation; SHA-256 hash stored. |
 | Agent (runtime)  | Agent secret                       | Per agent; bcrypt-hashed server-side; returned once at registration. |
-| Gateway → Brain  | mTLS client certificate            | Mounted from Kubernetes secrets under `/etc/brain/certs`.            |
+| Gateway → Brain  | mTLS client certificate            | Required by the Gateway client. Brain verifies client certificates when TLS is enabled; validate mounts and runtime configuration. |
 | Internal token   | `InternalAuthService` verification | gRPC interceptor whitelist for machine-to-machine checks.            |
 
 Rotating or revoking a deployment token does **not** disconnect already-registered
@@ -63,15 +67,16 @@ Roles are synchronized between Brain and the Gateway:
 | `operateur`      | Customer | Customer technical operator     |
 | `viewer`         | Customer | Read-only customer access       |
 
-Customer roles can never read another company's scans or agents; elevated
-platform routes require explicit elevated scopes.
+Customer roles are intended to access only their company's scans and agents;
+elevated platform routes require explicit elevated scopes. These rules require
+route-level and cross-tenant regression tests.
 
 ## Multi-tenancy
 
 - Every tenant-owned resource carries a `company_id`: users, agents and tokens,
   scans, vulnerabilities, evidences, reports, billing entries, audit logs.
-- Brain re-applies tenant filters on every read and mutation, even though the
-  Gateway already authenticated the caller.
+- Brain must enforce tenant filters on reads and mutations even when the
+  Gateway already authenticated the caller; authentication is not tenant isolation.
 - Neo4j queries that materialize graph data for the UI, reports, or workers are
   constrained by company context.
 
@@ -82,14 +87,15 @@ platform routes require explicit elevated scopes.
 - Workers run **non-root**, read-only root filesystem where possible, dropped
   Linux capabilities, resource limits, restricted service accounts.
 - Security workers can run under the **gVisor (`runsc`)** runtime class in
-  `sandbox-*` namespaces.
-- Public HTTPS is fronted by Nginx ingress; production external access is routed
-  through a Cloudflare Tunnel.
+  `aegis-war-room-*` namespaces.
+- Public HTTPS is declared through a Cloudflare Tunnel into an edge Nginx reverse
+  proxy that routes directly to the services.
 
 ## Offensive-action safety
 
-- Offensive traffic only ever targets a **Deployer-provisioned digital twin**,
-  never customer production.
+- Offensive traffic must target a **Deployer-provisioned digital twin**, not
+  customer production. Check endpoint validation and egress policies; a namespace
+  alone is not a security boundary.
 - The Agent Crew is **non-destructive in V1**: allowed actions are read-only HTTP
   (`GET`/`HEAD`/`OPTIONS`), TCP reachability probes, header/response analysis, and
   patch-text generation. Mutating the sandbox, executing commands in target pods,
@@ -100,12 +106,21 @@ platform routes require explicit elevated scopes.
 
 ## Secrets and data handling
 
-- Secrets and config come from Kubernetes secrets / config maps, never Git.
-- Deployment tokens and agent secrets are never included in telemetry payloads.
-- Secrets, customer credentials, tokens, and raw private data are never sent to
-  external model providers; prompt context is limited to sanitized technical
-  metadata.
-- Evidence is sanitized before it is rendered in reports or the UI.
+- Store secrets in a managed secret store, not Git or ConfigMaps. Kubernetes
+  Secrets still require appropriate RBAC and encryption settings.
+- Exclude deployment tokens and agent secrets from telemetry, logs and support exports.
+- Review prompt construction, redaction and the configured model endpoint before
+  sending customer metadata. An in-cluster Ollama configuration does not prove that
+  every deployment avoids external model providers.
+- Treat evidence as untrusted input and verify escaping in reports and the UI.
+
+## Agent permissions
+
+Discovery depends on available permissions. The Linux installer adds the service
+account to the Docker group when present. The Helm chart uses `hostNetwork`,
+`hostPID`, a Docker socket and host state storage. Access to the Docker API can
+confer host-level control even with a read-only socket mount; approve these rights
+before installation. See [Agent installation](../Agent/install-infrastructure.md).
 
 ## Auditability
 

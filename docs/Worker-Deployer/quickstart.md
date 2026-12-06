@@ -26,9 +26,7 @@ Supported topology fidelity fields:
 | Security         | `security_context`, `pod_security_context`                                                |
 | Readiness policy | `required: true` fails sandbox creation if the workload never becomes ready               |
 
-Handled elsewhere: database dump restore (Brain seeding activities), rich external
-API responses / traffic capture (external mock runtime), ingress/TLS virtual hosts
-(infra manifests).
+Handled elsewhere: ingress/TLS virtual hosts (infra manifests). Brain orchestrates database seeding, but this worker executes it (`SeedTargetDatabases`, PostgreSQL only; default synthetic seed, best-effort sanitization, not guaranteed anonymization). The external mock runtime provides rich external API responses and traffic capture. Image archives can be imported, debug bundles produced, and per-scan quotas and a LimitRange are applied. Current main adds a `jvm` resource profile for simple-image workloads.
 
 ## Example fixtures
 
@@ -60,7 +58,7 @@ scripts/sandbox_smoke.sh --namespace aegis-war-room-scan-123
 scripts/sandbox_smoke.sh --scan-id smoke-sqli-001 --cleanup
 ```
 
-The script refuses to delete namespaces that do not start with `aegis-war-room-`.
+The script refuses to delete namespaces that do not start with `aegis-war-room-`. It checks that the JSON is syntactically valid and tolerates readiness-wait failures, so it is not a full topology or readiness validation.
 
 ## What good looks like
 
@@ -80,5 +78,4 @@ kubectl logs -n aegis-war-room-smoke-sqli-001 deploy/vulnerable-webapp
 kubectl get events -n aegis-war-room-smoke-sqli-001 --sort-by=.lastTimestamp
 ```
 
-`ImagePullBackOff` means the vulnerable app image referenced by the fixture must
-be published or retagged.
+`ImagePullBackOff` can come from an unpublished image that must be published or retagged, but also from registry credentials, tag typos or network access.

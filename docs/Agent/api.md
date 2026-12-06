@@ -64,7 +64,7 @@ Request body:
 }
 ```
 
-Supported status values are `IDLE`, `RUNNING`, `ERROR`, and `OFFLINE`.
+Normal status examples include `IDLE`, `RUNNING`, `ERROR` and `OFFLINE`.
 
 ## Request an Upload URL
 
@@ -77,7 +77,8 @@ Response:
 ```json
 {
   "url": "https://storage.example/presigned-url",
-  "method": "PUT"
+  "method": "PUT",
+  "object_name": "company/agent/topology.json"
 }
 ```
 
@@ -99,3 +100,36 @@ Response:
   "last_seen": "2026-05-23T10:00:00Z"
 }
 ```
+
+## Notify upload completion
+
+After a successful presigned PUT, notify the Gateway using the agent secret:
+
+```http
+POST /api/agents/{agent_id}/status
+Authorization: Bearer <AGENT_SECRET>
+Content-Type: application/json
+
+{
+  "status": "UPLOAD_COMPLETE",
+  "payload_key": "<object_name returned by the upload-link endpoint>"
+}
+```
+
+Brain uses this notification to start ingestion and records the agent as `IDLE`.
+Uploading the object alone does not start that workflow. The ordinary `IDLE`,
+`RUNNING`, `ERROR` and `OFFLINE` examples are not an exhaustive validated enum:
+Gateway does not enforce such an enum.
+
+## Local agent API
+
+These are separate from Gateway routes and are unauthenticated:
+
+| Method | Local path | Behavior |
+| --- | --- | --- |
+| GET | `/health` | Dependency-aware health; 200 or 503 |
+| GET | `/admin/system/health` | Same health handler |
+| POST | `/admin/system/scan` | Request discovery; 202 accepted or 503 unavailable |
+
+Keep the default loopback binding. A failed Ingest health probe can produce 503
+even while the agent process runs; it is not a registration/upload success check.

@@ -1,47 +1,33 @@
-# Multi-tenancy
+# Multi-tenance
 
-Aegis est un système à plateforme partagée avec un cloisonnement strict par
-tenant. Les données client sont isolées par `company_id` à travers les claims
-d'authentification, les métadonnées gRPC, les requêtes en base et les entrées de
-workflow.
+Aegis est une plateforme partagée. Les données client sont séparées par `company_id` dans les claims d'authentification, les métadonnées gRPC, les requêtes base de données et les entrées de workflow. Cette page décrit les mécanismes implémentés et les règles que chaque handler doit respecter.
 
 ## Propagation de l'identité
 
 1. Un utilisateur s'authentifie via la Gateway.
-2. Le Brain émet un JWT contenant l'identité utilisateur, le rôle et la portée
-   entreprise.
-3. La Gateway transmet l'access token au Brain sur les appels gRPC protégés.
-4. Le Brain extrait l'identité et applique les filtres tenant avant toute lecture
-   ou mutation de données.
+2. Brain émet un JWT contenant identité, rôle et entreprise.
+3. La Gateway transmet le token d'accès à Brain sur les appels gRPC protégés.
+4. Brain vérifie l'identité et applique les filtres d'entreprise dans chaque handler avant de lire ou modifier des données.
 
-## Ressources rattachées au tenant
+## Ressources rattachées à un tenant
 
-Les ressources suivantes doivent toujours être cloisonnées à une entreprise :
+Ces ressources sont rattachées à une entreprise :
 
 - utilisateurs et invitations ;
-- tokens de déploiement d'agent et agents enregistrés ;
+- tokens de déploiement et agents enregistrés ;
 - scans, vulnérabilités, preuves et rapports ;
-- soldes de facturation et entrées de ledger ;
-- audit logs.
+- soldes et écritures de facturation ;
+- journaux d'audit.
 
 ## Isolation des agents
 
-Les tokens de déploiement d'agent sont des identifiants liés à l'entreprise. Le
-format actuel est :
+Les tokens de déploiement sont des identifiants liés à une entreprise, au format `ag_` suivi de caractères URL-safe. Le backend ne stocke qu'un hash. Après l'enregistrement, l'agent utilise son propre `agent_secret` ; la rotation ou la révocation du token de déploiement ne déconnecte pas les agents déjà enregistrés.
 
-```text
-ag_<43+ caractères URL-safe>
-```
+## Application et limites
 
-Le backend ne stocke qu'un hash du token de déploiement. Après le premier
-enregistrement, l'agent utilise son propre `agent_secret` ; tourner ou révoquer le
-token de déploiement ne déconnecte pas les agents déjà enregistrés.
+- Les handlers filtrent par l'entreprise de l'identité vérifiée. Les exceptions privilégiées dépendent du handler : admin et superadmin peuvent chercher entre entreprises, et certains rôles de support peuvent passer un autre `company_id` pour les agents. Il n'existe pas de système de scopes de type OAuth distinct pour cela.
+- Le contrôle de scope de la Gateway n'est qu'un premier filtre ; Brain ajoute ses propres contrôles de rôle, et un refus à ce niveau arrive souvent au client en HTTP 500.
+- En SQL et dans les workflows le champ est `company_id` ; dans Neo4j c'est la propriété `companyId`, avec des identifiants rattachés à l'entreprise ou à l'agent.
+- Les entrées d'audit enregistrent l'utilisateur, l'entreprise, l'action, la cible et l'adresse IP.
 
-## Garanties d'accès
-
-- Les rôles client ne peuvent pas lire les scans ou agents d'une autre entreprise.
-- Les routes superadmin/admin exigent des scopes élevés explicites.
-- Les handlers de requête doivent appliquer les filtres tenant même si la Gateway
-  a déjà authentifié la requête.
-- Les entrées d'audit doivent inclure l'acteur et le contexte entreprise pour la
-  traçabilité.
+L'isolation dépend de l'application de ces filtres par chaque handler. C'est une règle de développement, pas une garantie fournie par la base de données.

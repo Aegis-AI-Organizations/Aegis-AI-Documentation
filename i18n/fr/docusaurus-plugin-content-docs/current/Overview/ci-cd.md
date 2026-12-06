@@ -1,13 +1,15 @@
 # Pipeline CI/CD
 
-Chaque dépôt Aegis exécute le même pipeline de workflows réutilisables sur GitHub
-Actions. Le déploiement vers Kubernetes n'est pas fait directement par la CI — la
-CI publie des artefacts et **Argo CD** réconcilie le cluster depuis Git (voir
+Les dépôts Aegis utilisent des workflows GitHub Actions réutilisables, avec des
+déclencheurs et jobs propres à chaque dépôt. La livraison Kubernetes suit le
+modèle GitOps : la CI publie des artefacts et **Argo CD** réconcilie les applications
+configurées depuis Git (voir
 [GitOps & Argo CD](../Infra/gitops-argocd.md)).
 
 ## Pipeline par dépôt
 
-`ci-orchestrator.yml` enchaîne trois workflows réutilisables :
+Un `ci-orchestrator.yml` de service enchaîne généralement lint, tests et release.
+Le portail remplace la release de conteneur par le déploiement documentaire :
 
 ```mermaid
 flowchart LR
@@ -22,8 +24,10 @@ flowchart LR
 | Build & Test | `build-and-test.yml` | après le lint             | Compilation, tests unitaires/intégration, couverture |
 | Release      | `release.yml`        | push sur `main` seulement | Build et publication de l'image / artefact           |
 
-Les runners sont éphémères et les tokens à portée restreinte (`contents`,
-`packages`, `pages`, `id-token` selon le besoin).
+Vérifiez les permissions de chaque workflow. L'orchestrateur du portail demande
+actuellement des droits d'écriture sur `contents`, `packages`, `pages` et `id-token` ;
+son job Pages déclare `contents: read`, `pages: write`, `id-token: write`.
+Des runners éphémères et des permissions déclarées ne garantissent pas la sécurité de la chaîne logicielle.
 
 ## Synchronisation des contrats — `proto-sync.yml`
 
@@ -49,7 +53,7 @@ flowchart LR
 
 ## Synchronisation de la documentation — `docs-sync.yml`
 
-Chaque dépôt de service surveille `docs/**` et `README.md` sur `main` :
+Les dépôts munis de `docs-sync.yml` surveillent `docs/**` et `README.md` sur `main` :
 
 ```mermaid
 flowchart LR
@@ -71,11 +75,10 @@ flowchart LR
 
 Les images de release arrivent dans le registre de conteneurs. `Aegis-AI-Infra`
 référence les tags d'image dans les `values.yaml` par service ; **Argo CD**
-(App-of-Apps) synchronise le cluster vers cet état Git. Aucun `kubectl apply`
-depuis la CI.
+(App-of-Apps) synchronise le cluster vers cet état Git. Les scripts de bootstrap
+sont une opération d'administration distincte ; ce diagramme ne certifie pas l'état du cluster déployé.
 
 ## Automatisation partagée — `aegis-automation.yml`
 
-Présent dans chaque dépôt pour les tâches de maintenance à l'échelle de
-l'organisation (alignement de branches, métadonnées, entretien). Il est
-orthogonal au chemin build/test/release ci-dessus.
+Lorsqu'il est présent, ce workflow gère la maintenance de l'organisation
+(alignement des branches, métadonnées, entretien), séparément du build/test/release.

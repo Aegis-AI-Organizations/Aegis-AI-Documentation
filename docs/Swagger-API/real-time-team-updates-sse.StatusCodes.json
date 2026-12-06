@@ -1,1 +1,1 @@
-{ "responses": { "200": { "description": "SSE stream established" } } }
+{"responses":{"200":{"description":"SSE stream established","content":{"text/event-stream":{"schema":{"type":"string"}}}},"500":{"description":"Stream could not be opened"}}}

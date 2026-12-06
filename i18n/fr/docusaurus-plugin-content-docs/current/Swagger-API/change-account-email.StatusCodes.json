@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"E-mail mis à jour ; aucune vérification du mot de passe n’est effectuée","content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string"}},"title":"MessageResponse"}}}},"400":{"description":"E-mail invalide"},"409":{"description":"E-mail déjà utilisé"},"500":{"description":"Échec de la mise à jour"}}}

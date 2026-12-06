@@ -1,1 +1,1 @@
-{ "responses": { "204": { "description": "Logged out successfully" } } }
+{"responses":{"200":{"description":"Logged out","content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string"}},"title":"MessageResponse"}}}}}}

@@ -1,41 +1,20 @@
-# Assistance LLM aux payloads
+# Assistance LLM pour les payloads
 
-Aegis peut utiliser une logique assistée par LLM pour aider à générer des payloads
-candidats et des explications de remédiation. Cette capacité doit rester bornée
-par des contrôles de sûreté et ne remplace pas la validation déterministe.
+La logique assistée par LLM d'Aegis se trouve dans le worker **Agent Crew** (planification, rapports et texte de remédiation). Les contrôles offensifs déterministes sont dans le worker **Pentest**. Aucun chemin direct de génération de payloads par LLM n'a été trouvé dans le worker Pentest.
 
-## Usage prévu
+Les consignes ci-dessous sont une politique de sécurité pour les opérateurs et les développeurs. Ce n'est **pas** un mécanisme de masquage automatique implémenté dans le code.
 
-- Suggérer des payloads candidats pour les classes de vulnérabilités supportées.
-- Adapter les entrées de test au comportement observé du service.
-- Résumer les preuves techniques pour les rapports.
-- Aider à produire des recommandations de remédiation après confirmation d'une
-  vulnérabilité.
+## Politique
 
-## Limites de sûreté
+- N'envoyez ni secrets, ni identifiants client, ni tokens, ni données privées brutes à des fournisseurs de modèles externes.
+- N'exécutez les payloads offensifs que dans des workflows de scan sandbox contrôlés.
+- Fondez les preuves sur la sortie enregistrée des outils, pas sur des affirmations du modèle.
+- Exigez une validation déterministe avant de marquer une vulnérabilité comme confirmée.
 
-- Ne pas envoyer de secrets, d'identifiants client, de tokens ou de données
-  privées brutes à des fournisseurs de modèles externes.
-- N'exécuter des payloads offensifs qu'à l'intérieur de workflows de
-  scan/sandbox contrôlés.
-- Stocker les preuves produites par le worker, pas les affirmations du modèle.
-- Exiger une validation déterministe avant de marquer une vulnérabilité comme
-  confirmée.
+## Ce que fait le code
 
-## Interaction avec le worker
+- Le worker Pentest exécute des contrôles déterministes (sondes d'injection SQL et de XSS réfléchi basiques, sqlmap, Nikto, templates Nuclei CVE) et renvoie les résultats dans le résultat de l'activité Temporal. Il n'envoie pas d'objets de preuve.
+- Le Crew vérifie que les vulnérabilités proposées correspondent aux sorties d'outils enregistrées, applique des contrôles de périmètre hôte et port, et produit des findings typés avec source, niveau de preuve et texte de remédiation.
+- Un repli déterministe de remédiation existe dans Brain ; le texte de remédiation du Crew intervient lorsqu'il est disponible.
 
-Le Worker Pentest doit traiter la sortie du modèle comme des candidats d'entrée.
-Le worker reste responsable de :
-
-- l'exécution des requêtes ;
-- la capture des réponses ;
-- l'extraction des preuves ;
-- la classification de sévérité ;
-- l'upload des preuves ;
-- le reporting du statut final.
-
-## Données de prompt
-
-Le contexte de prompt autorisé doit se limiter à des métadonnées techniques
-telles que le type de service, la version, la classe d'erreur, les motifs de
-codes de statut HTTP et des extraits de réponse assainis.
+Le contexte de prompt autorisé doit rester limité aux métadonnées techniques : type de service, version, classe d'erreur, motifs de statut HTTP et extraits de réponse nettoyés.

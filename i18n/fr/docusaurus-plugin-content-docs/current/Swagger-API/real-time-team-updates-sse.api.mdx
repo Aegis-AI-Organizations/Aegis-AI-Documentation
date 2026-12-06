@@ -1,0 +1,60 @@
+---
+id: real-time-team-updates-sse
+title: "Suivre les mises à jour d’équipe en temps réel"
+description: "Événements serveur (nom d’événement `message`) avec le JSON `{event_type, entity_id, entity_name}` ; un HEARTBEAT est envoyé environ toutes les 20 secondes. L’accès effectif est réservé à owner, admin et superadmin."
+sidebar_label: "Suivre les mises à jour d’équipe en temps réel"
+hide_table_of_contents: true
+hide_title: true
+api: eJzlV71yGzcQfhXMuZEUkpJlp4jSRI5lWx6NoxHppLA8FnhckrBA4ATgKNEazaRNm0mTKi6t1HkDvkmeII+QbxdHUj9O4zYqqOMBWHy7++23y8vCVxR0Mt7tD4qdIpC27WQm1E6kJ+26GuhEsR0jFa1iQLEMpuLN2Dr/ZTq/djQhl6KKFKZUB7Xm/EQN/v759/n1clWdTChGPaKTdaWnVCpL6mX3h1fq5JKmWH+XZhW1FJ5Mmr0zg+Wj0xO6OlHfqtqpF3u7R70ne7s9RTFhw9TP5tf83wTvVPI1YMJwVNtbAFN6B7AddQAkuiznn6Ki4ZDKZIZyPsyvGTEszD8qf+4otJQeTIxTlFSsOST8rQOnkx7FYudNscsvTEw5WMXbFmIVK+8iYfmy2N7a4n+3Q/TM1heq291T8+uk+9bAHJAluMd7E12kTYlAG2YRbn4ZyzFNtCwjKrCBJeNGxRX+WsXXn7tlf1L5GE0fYeXI+3oaTOAgD3F9wccmlMae0zuiBAyVTmN82dSV2RQ/NznZcbNB0Sokm4HdvizqYLF3nFIVdzb5SEfTyMS2Np1huEeK10cHqqrh6lkNNKSsVs/BoHM9QxoHhgNm+saahNAPajWYX1fWm0wTpAIZCWZoKBRXrZtX42brS23HPqZ7d+5lEjRkw6WwOiXrqyq/kZNqajTHpAr+YqZejYxDaN6yq2UdQDbx9QnpQGG35vC8eXtzuctpyZm+uWmZJQbJgZNt+N6XTXiTH575MNFIevHyp949/D1/Sk5S11A1LOhd6aBylnAbIgDU4DRIXlojZTfISb5bcVFVVDOxlK7BDPFbo4aDGmgX89egJ/NPSDjbCHRWz/9MpE4SYzlBCYRcUyrIJ2AjfxXKZogM0QdlcSG5dpJTHAsfzAepDKWNtZCC2EEOi90RUDwlJHnGwMTVLwibHr1TXymQqx31kFQ5BvwyMUX/O5i4LlAVTIS3vl4EkvHEzcAUTlz1cKlOIGTUXD/v63hWcyw/wvGU/fE1b5qCRHLFwqkulYHSF/nCmhfz8bvws9WM/2J+XdYCAaStkCmg4riLgdbnWHLbOSl944ZeQJpkGdUuL6rd/WVZ7h7u30Px4AG/buq3stg5BHokujl87I4dS+vGBm9bWmpWNzYUXUCSSPSY3KDyhjl5tNftsb6yIN413Tl2e6ANnAKzmaBPdRz3vQ4DPsF2snMg9IU0G1PiHcxScCL0XBQeQhhSUwELseGzLDPAkeUhrs5n+UEMI9/CS1D+iUHJQNcFI4cbOmK1Sx32+gFCc8gilYvn2G2oPZcDHri8VkBhEFofawuIigtCmgBb2VBPIfGAk/fHkmtS+o6Zhhw07k84qaXEozr34XRo/XlUPWIftRUzB6bZPq2tAyjdKGtsyVtQBiIQFwEMcAThuRUZMfOcSzooH0YaDU5YDgtNVSQuZUHnLUNBUEQjOIoW1LS3g7YM0j9//Par6jKDg4g9sRalMXf2ocmllDl09+0iWYvwL/ijdo7dw44C5e4eQI270lTaEpi3I1qVNVqtlSh8CNSgRkBpHeC22cIhhAMJ064U9UMHZ+xyuPT+1DSaOESDH2dvIX6RU5vQjPt1us2oWk28HLCkIzEX7xx27AamDmgwVy0aNNn5NdA8YjTdEiOYBHYVR8Fyu3qgAYjjiLmKREqDXdB5aSDM/7I8SXHCVV+XpxxH/V4kfJBjHaRQII28dXWoo76nkLRxN6+M2Je7eRlZBjMl+FoMZGaQk6C5yzDl4c9j9ufATEwjnbkX903K/vgQeSw4IjBQxrAVEzNjF32oudqyJSQuisTtH6q1h1tb8oyZBT6tL6mdxz+BIev5SQZHzhT3PhkFRDOR3xe93qF6vP2NJEuu4QK1GtFftkr0zRVS41ZYhePtdhu18yMzCY42QgQnH3UedrbUmnciXpjcbmhCa9VU+GWuo5YCE1MtPFqK3voGNHmajUOPxWgzPKLvsZ7zbLyU824zpUCLMCIQycTYuju63RrboECGVxuT391cRdtAyoGNbtx0yD3IUNJhJo0FAp+gYjd2dFf6BRrjE/3qPXfePJ2c1aYisEtBoSuROLJ3O8/laj7+3/y+yNOD/BhAPzQyYUjmLptB/U2B5o6dcoRP8LDOk0Ye1zGlyliMfZeXfSjQ62Cvrvg1ii3wYIvHqQ6GJxyZa3GANNqPzLynNGMelSVVPI5Mta2XeG79OOFxePlD4vleDyz4F/r6Sj0=
+sidebar_class_name: "get api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Suivre les mises à jour d’équipe en temps réel"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/api/admin/teams/stream"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Événements serveur (nom d’événement `message`) avec le JSON `{event_type, entity_id, entity_name}` ; un HEARTBEAT est envoyé environ toutes les 20 secondes. L’accès effectif est réservé à owner, admin et superadmin.
+
+<ParamsDetails
+  parameters={undefined}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./real-time-team-updates-sse.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./real-time-team-updates-sse.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+

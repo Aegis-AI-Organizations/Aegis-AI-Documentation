@@ -1,11 +1,11 @@
 ---
 id: adjust-company-balance
 title: "Adjust company balance"
-description: "Add or remove tokens with a mandatory reason."
+description: "Adds or removes tokens with a mandatory reason. `amount` must be non-zero. Positive adjustments are effectively superadmin only; an admin may only make negative adjustments to their own company."
 sidebar_label: "Adjust company balance"
 hide_title: true
 hide_table_of_contents: true
-api: eJydVt1uG0UUfpWjrVQllv/a3lS+IglpCWpFFJsi0URovHtsT7M7s8zMOnUtS30DJMQVXCDegreCR+A7M2vHSUolyEW8u3P+z3fON+usYJ87XQdtTTbKjoqCrCPHlV0yBXvNxtONDgtSVClTqGDdCsfKW9PPullQc5+N3mbHuiy1mdNjeqGNMjlnV92sVk5VHNiJyDozeIELXUBPi7NahQWeHf/YaMdFNgqu4W7m8wVXKhuts7CqRcMHB9vZZnOVhNmHY1usROK+bm5NYBPkSNV1qXMliQ3eeclu/dC0nb7jPNwJ4m2mKtuY9FHyjKk4W7MLmn00nQRuzWh4nbPLNjudT0SPaulQcqzyu8aHSazuRUoI55uo7WtrfHLzdDiUn7sdSlqkogmWWv7vnO8mlduqVmb1A/rzMPhuNlVl7Osnkt7L7DhJXbRpxKxwDBQsbCEttz56ls6PsoEqKm0GyTPCGKx1sRkk1A1ShhD27JZbDDWuhN4ihNqPBgNV677iufZ9pQfLp5C9W6tzZ4smlxc6NUvtrKlQKDqYvBrTk/4zYjOzLufiEAnu24bp0uaqXCDa0fPh8+EDy6/kmL7kJZe2jkb3HGQCVM9543RYxbCPWTl2R41k/fZq/3gs3UkN2BfaFVnCydqZkPdpFMKX9PDCukqh9dnX300eBHmU5+w9RcRgZkPjDBc0XdFAwQlSnGMMpT0ClYvbwTp9r6q65H2kD2+BvYcJjfrFWLe4ll7Q0Rm9VIFv1IqOzs8eRPWI/v79tz/++vMn2omfAMHOlnQO8LAoXZpLM1kwdTr3TXY6hPeAs4WeL3rA70xKAMxhb6FICC7Cn0q1Ykc4jMLJjJ3NgCyNzZavpuwKllemulRBrPTp0pwFwlgsNWKm2CPuUmP0TKNyKtUzWPK5Mnf9dWnZlIadmuoSbSUZDqzEOSOyLgVWlexPNWcBSJewSmna7kwZwmjD9yXvR4+kQr9+RFUc02vtvRxdmo5UowkW/UYs5zAD59DvdEY0cXqOUYxmK2s0tjQK4ObcQ6Ql0xZtMXBPtb1hl6Aw4aq2Dli+se56VtobCUJcTRZoeKCzvTzEU4upwPnCaJkBVMvOfPR88uaUwBCK+D2qkofkwdeca1XqD3gVJ9KVkjlsHZ3Cg6udRiMujo9OxMnrWCmqmjLoHnabwnxZN8eO+JAKlShp7pRpkCYBO2jXwbhBJY9kpXSp/Wl5qUsc8v5h6zFRFGKil2A5F/kqum0rFxcQYa36pqpTc1PvCMtVEONTAyXJa1JNoYM863K/gb/8TONt1R+TTDU61u7mS7ODdbuCUED6np3tTRyWHilAS6PGGFkeXZonfUR97nSlQL5iSqLFxFNaGe2EH/iFdaFXAt+FpPpUtMYc8QO8OK9BGG2qX00m5z1rylUKEqXnGbhnsTV1YUMao92KhMFnMQx2VcIkjXNA14u5U5RxBdmitgC+TOhc7bd/pvPYXOBPVGKZer0e2iH4QgdKeiMBWjOiZ/1hf4gIeKZlXV2gtzQGu8diHHYuDTbKMgljm0TplgQBOdlG7T0jlXjXg1ODbcccV1f3Po+0HIIDUKWWo+3EfLE7w75r27/nBAwD6HJAY+ImFX4DVvbDiDRGLbvSlkbvbcX1LYv/9ztYYoqAqRtglclObxNct0SLK42MQyxTS7V4HsWbWLKPh5ZvwU1Ce6K0Xk+V529dudnIZ/CDEzrD41I5raay80FuhfbyDHqfqdLzZzI7uGhvWYf0b3G3H1EqabMqG3nD4zWv0t1xcwWpBasCLCje08FJ8tGbiPqt4oP7kPB80pBFVofPyl7tXVzOvxkLwU7be2dlC9Fx6kauifgfg7Qx50jm8ds6Q7PnDTYHzpNN+fsH4Yv/OA==
+api: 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
 sidebar_class_name: "post api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -24,36 +24,46 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Adjust company balance"}
-></Heading>
+>
+</Heading>
 
 <MethodEndpoint
   method={"post"}
   path={"/api/admin/companies/{id}/tokens/adjust"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Add or remove tokens with a mandatory reason.
 
-<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
+
+Adds or removes tokens with a mandatory reason. `amount` must be non-zero. Positive adjustments are effectively superadmin only; an admin may only make negative adjustments to their own company.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
 <ParamsDetails
   {...require("./adjust-company-balance.ParamsDetails.json")}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./adjust-company-balance.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./adjust-company-balance.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

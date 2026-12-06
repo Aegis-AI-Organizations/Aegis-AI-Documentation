@@ -1,14 +1,12 @@
 # Fixer Worker Telemetry
 
-## Recommended Signals
+No telemetry exporter or cryptographic audit persistence exists today. The library returns log strings (branch, patched file count, validation and pull request outcome).
 
-- remediation job id;
-- vulnerability id;
-- remediation rule name;
-- generated patch count;
+## Requirements for a future integration
+
+- remediation job and vulnerability identifiers;
+- remediation rule name and generated patch count;
 - validation result;
 - external provider error class when a Git provider is used.
 
-## Audit Requirements
-
-Every accepted remediation must be traceable from user action to generated change and final status.
+Every accepted remediation should be traceable from the user action to the generated change and final status. That traceability has to be built when the worker is integrated.

@@ -1,1 +1,1 @@
-{ "responses": { "200": { "description": "Status updated successfully" } } }
+{"responses":{"200":{"description":"Status updated successfully","content":{"application/json":{"schema":{"type":"object","properties":{"success":{"type":"boolean"}}}}}},"400":{"description":"Invalid status payload"},"401":{"description":"Agent secret missing"},"403":{"description":"Agent secret invalid or does not match the agent"},"500":{"description":"Status update failed"}}}

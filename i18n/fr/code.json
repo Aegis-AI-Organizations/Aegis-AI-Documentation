@@ -1,51 +1,92 @@
 {
   "homepage.meta.title": {
-    "message": "Accueil | {siteTitle}",
+    "message": "Documentation",
     "description": "The homepage browser tab title"
   },
   "homepage.meta.description": {
     "message": "Documentation de la plateforme Aegis AI. Explorez l'architecture, les API et les guides.",
     "description": "The homepage meta description"
   },
-  "homepage.badge": {
-    "message": "La v2.0 est disponible"
-  },
-  "homepage.hero.title.line1": {
-    "message": "Une"
-  },
-  "homepage.hero.title.line2": {
-    "message": "sécurité offensive autonome"
-  },
-  "homepage.hero.title.line3": {
-    "message": "conçue pour la production."
-  },
-  "homepage.hero.subtitle": {
-    "message": "Aegis détecte les vulnérabilités en continu, produit des preuves et génère des workflows de remédiation — rapidement."
-  },
-  "homepage.cta.docs": {
-    "message": "Documentation de la plateforme"
-  },
-  "homepage.cta.api": {
-    "message": "API interactive (Swagger)"
-  },
-  "homepage.feature.microservices.title": {
-    "message": "Cœur microservices"
-  },
-  "homepage.feature.microservices.body": {
-    "message": "Explorez l'agent d'ingestion en Rust, le plan de contrôle en Go et les workflows Temporal en Python, orchestrés de façon sécurisée."
-  },
-  "homepage.feature.swagger.title": {
-    "message": "UI Swagger native"
-  },
-  "homepage.feature.swagger.body": {
-    "message": "Intégration OpenAPI v3 complète. Testez les endpoints, générez du code client et inspectez les réponses de l'API directement depuis le portail."
-  },
-  "homepage.feature.security.title": {
-    "message": "Durci pour la sécurité"
-  },
-  "homepage.feature.security.body": {
-    "message": "Conçu pour les analystes SOC. Documentation des sandboxes isolées et éphémères déployées sur Kubernetes et Cilium."
-  },
+  "homepage.label": { "message": "Documentation" },
+  "homepage.title": { "message": "Comprendre Aegis." },
+  "homepage.accent": { "message": "Passer à la pratique." },
+  "homepage.intro": { "message": "Du premier agent aux résultats d’analyse : les guides, les choix techniques et les limites à connaître pour utiliser Aegis." },
+  "homepage.overview": { "message": "Découvrir la plateforme" },
+  "homepage.paths.title": { "message": "À chaque besoin, son point de départ." },
+  "homepage.paths.intro": { "message": "Connecter votre environnement, comprendre la plateforme ou intégrer son API." },
+  "homepage.install.title": { "message": "Installer l’agent" },
+  "homepage.install.body": { "message": "Prérequis, jeton de déploiement, méthodes d’installation et permissions à examiner." },
+  "homepage.architecture.title": { "message": "Comprendre l’architecture" },
+  "homepage.architecture.body": { "message": "Suivre la topologie de votre infrastructure jusqu’à l’environnement d’analyse isolé." },
+  "homepage.api.title": { "message": "Référence API" },
+  "homepage.api.body": { "message": "Authentification, requêtes, réponses et événements exposés par l’API Gateway." },
+  "homepage.open.guide": { "message": "Ouvrir le guide" },
+  "homepage.open.architecture": { "message": "Explorer les composants" },
+  "homepage.open.api": { "message": "Consulter la référence" },
+  "homepage.status.label": { "message": "État du projet" },
+  "homepage.status.title": { "message": "Un produit en développement. Des limites explicites." },
+  "homepage.status.body": { "message": "Aegis AI est un projet étudiant Epitech. Vérifiez ce qui est implémenté, ce qui reste en cours et les conditions de déploiement avant de démarrer un pilote." },
+  "homepage.status.link": { "message": "Ce qui est disponible aujourd’hui" },
+  "theme.openapi.response.title": { "message": "Réponse" },
+  "theme.openapi.response.clear": { "message": "Effacer" },
+  "theme.openapi.response.placeholder": { "message": "Envoyez une requête pour afficher sa réponse." },
+  "theme.openapi.response.headersTab": { "message": "En-têtes" },
+  "theme.openapi.tabs.responses.label": { "message": "Réponses" },
+  "theme.openapi.request.body.title": { "message": "Corps de la requête" },
+  "theme.openapi.request.accept.title": { "message": "Format de réponse" },
+  "theme.openapi.request.sendButton": { "message": "Envoyer la requête" },
+  "theme.openapi.request.requiredLabel": { "message": "obligatoire" },
+  "theme.openapi.request.title": { "message": "Requête" },
+  "theme.openapi.request.collapseAll": { "message": "Tout replier" },
+  "theme.openapi.request.expandAll": { "message": "Tout déplier" },
+  "theme.openapi.request.baseUrl.title": { "message": "URL de base" },
+  "theme.openapi.request.auth.title": { "message": "Authentification" },
+  "theme.openapi.request.parameters.title": { "message": "Paramètres" },
+  "theme.openapi.request.fetchingMessage": { "message": "Requête en cours…" },
+  "theme.openapi.request.connectionFailed": { "message": "Échec de connexion" },
+  "theme.openapi.request.error.timeout": { "message": "Le serveur n’a pas répondu dans le délai imparti. Réessayez ou utilisez un client comme curl avec un délai plus long." },
+  "theme.openapi.request.error.network": { "message": "Serveur inaccessible. Vérifiez la connexion et l’URL. Si le serveur fonctionne, vérifiez aussi les règles CORS." },
+  "theme.openapi.request.error.cors": { "message": "La requête a pu être bloquée par les règles CORS. Vérifiez que le serveur autorise cette origine ou utilisez un proxy adapté." },
+  "theme.openapi.request.error.unknown": { "message": "Une erreur inattendue s’est produite pendant la requête. Réessayez." },
+  "theme.openapi.server.editButton": { "message": "Modifier" },
+  "theme.openapi.server.hideButton": { "message": "Masquer" },
+  "theme.openapi.paramOptions.showOptional": { "message": "Afficher les paramètres facultatifs" },
+  "theme.openapi.paramOptions.hideOptional": { "message": "Masquer les paramètres facultatifs" },
+  "theme.openapi.formFileUpload.clearButton": { "message": "Effacer" },
+  "theme.openapi.form.fieldRequired": { "message": "Ce champ est obligatoire" },
+  "theme.openapi.auth.bearerToken": { "message": "Token Bearer" },
+  "theme.openapi.auth.username": { "message": "Nom d’utilisateur" },
+  "theme.openapi.auth.password": { "message": "Mot de passe" },
+  "theme.openapi.auth.securityScheme": { "message": "Méthode d’authentification" },
+  "theme.openapi.responseExamples.example": { "message": "Exemple" },
+  "theme.openapi.responseExamples.autoExample": { "message": "Exemple généré" },
+  "theme.openapi.body.exampleFromSchema": { "message": "Exemple issu du schéma" },
+  "theme.openapi.statusCodes.responseHeaders": { "message": "En-têtes de réponse" },
+  "theme.openapi.statusCodes.schemaTitle": { "message": "Schéma" },
+  "theme.openapi.schema.noSchema": { "message": "Aucun schéma disponible" },
+  "theme.openapi.schemaItem.required": { "message": "obligatoire" },
+  "theme.openapi.schemaItem.deprecated": { "message": "obsolète" },
+  "theme.openapi.schemaItem.nullable": { "message": "accepte null" },
+  "theme.openapi.schemaItem.defaultValue": { "message": "Valeur par défaut :" },
+  "theme.openapi.schemaItem.example": { "message": "Exemple :" },
+  "theme.openapi.schemaItem.examples": { "message": "Exemples :" },
+  "theme.openapi.schemaItem.description": { "message": "Description" },
+  "theme.openapi.schemaItem.constantValue": { "message": "Valeur constante :" },
+  "theme.openapi.schemaItem.enumValue": { "message": "Valeur :" },
+  "theme.openapi.schemaItem.enumDescription": { "message": "Description" },
+  "theme.openapi.schemaItem.possibleValues": { "message": "Valeurs possibles :" },
+  "theme.openapi.schemaItem.oneOf": { "message": "Un seul de ces schémas" },
+  "theme.openapi.schemaItem.anyOf": { "message": "Un ou plusieurs de ces schémas" },
+  "theme.openapi.paramsDetails.parametersTitle": { "message": "Paramètres" },
+  "theme.openapi.securitySchemes.name": { "message": "Nom" },
+  "theme.openapi.securitySchemes.type": { "message": "Type" },
+  "theme.openapi.securitySchemes.scopes": { "message": "Permissions" },
+  "theme.openapi.securitySchemes.in": { "message": "Emplacement" },
+  "theme.openapi.securitySchemes.flows": { "message": "Flux" },
+  "theme.openapi.securitySchemes.description": { "message": "Description" },
+  "theme.openapi.securitySchemes.scheme": { "message": "Schéma d’authentification" },
+  "theme.openapi.securitySchemes.bearerFormat": { "message": "Format Bearer" },
+  "theme.openapi.securitySchemes.openIdConnectUrl": { "message": "URL OpenID Connect" },
   "theme.ErrorPageContent.title": {
     "message": "Cette page a planté.",
     "description": "The title of the fallback page when the page crashed"

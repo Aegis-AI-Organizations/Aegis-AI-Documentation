@@ -1,8 +1,9 @@
 # Project Status
 
 Aegis AI is an **Epitech Innovative Project (EIP)** — `AEGIS-CORE-2026`. It is
-delivered as an MVP running on Kubernetes. This page summarizes what is
-implemented; per-service pages carry the detail.
+developed as an MVP for Kubernetes. This page distinguishes implementation from
+unfinished integration; it does not certify the current production deployment.
+Review date: **6 December 2026**.
 
 ## Feature status
 
@@ -19,12 +20,19 @@ implemented; per-service pages carry the detail.
 | Remediation (Fixer)          | In progress     | Proposal generation; PR-style, non-destructive.                                                                                   |
 | Billing (token ledger)       | Implemented     | Per-company balance and ledger.                                                                                                   |
 | Real-time updates (SSE)      | Implemented     | Scan streams and admin team streams.                                                                                              |
-| Multi-tenancy & RBAC         | Implemented     | `company_id` scoping; 9-role model synchronized Brain ↔ Gateway.                                                                 |
-| Internal mTLS                | Partial         | Gateway ↔ Brain certificate inputs wired; strict production validation being rolled out.                                         |
+| Multi-tenancy & RBAC         | Implemented     | `company_id` scoping; customer and platform roles. Cross-tenant coverage still requires verification. |
+| Internal mTLS                | Partial         | Gateway client requires TLS; Brain verifies clients when TLS is enabled. Not generalized to every internal service. |
 | GitOps deployment            | Implemented     | Argo CD App-of-Apps for the `mvp` environment.                                                                                    |
 | Autoscaling (KEDA)           | Planned/partial | Candidate workloads identified: pentest, ingest, deployer, fixer workers.                                                         |
 
 ## Known priorities
+
+- **Pilot scope** — validate the full scan on the target environment before
+  promising coverage or replica fidelity.
+- **Remediation** — complete Git/scanner integration and the user approval path;
+  SQLi patch/PR code is not a general automatic remediation service.
+- **Commercial limits** — token accounting exists, but advertised environment
+  and user limits still require product enforcement before paid subscriptions open.
 
 1. **Schema migrations** — move from `Base.metadata.create_all` to Alembic for
    safe schema evolution (Alembic is already present in the Brain repo).

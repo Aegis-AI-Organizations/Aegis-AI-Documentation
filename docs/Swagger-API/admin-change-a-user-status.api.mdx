@@ -1,0 +1,69 @@
+---
+id: admin-change-a-user-status
+title: "Admin activate or deactivate a user"
+description: "Same handler and rules as the tenant route; `company_id` selects the target company."
+sidebar_label: "Admin activate or deactivate a user"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "patch api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Admin activate or deactivate a user"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"patch"}
+  path={"/api/admin/users/{id}/status"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Same handler and rules as the tenant route; `company_id` selects the target company.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./admin-change-a-user-status.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./admin-change-a-user-status.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./admin-change-a-user-status.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

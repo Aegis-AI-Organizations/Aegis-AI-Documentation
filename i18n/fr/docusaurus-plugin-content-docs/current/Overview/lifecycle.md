@@ -1,13 +1,13 @@
 # Cycle de vie de bout en bout
 
-Cette page suit un client depuis l'onboarding jusqu'à une vulnérabilité remédiée,
-et nomme le service responsable de chaque étape.
+Cette page décrit le parcours cible de l'onboarding aux résultats et propositions
+de correctifs, avec les services responsables. L'intégration des scans et la
+remédiation restent en cours ; voir le [statut du projet](./project-status.md).
 
 ## 1. Onboarding de l'entreprise
 
 1. Un admin Aegis (ou le flux d'onboarding post-paiement) crée l'entreprise, son
-   utilisateur owner et un **token de déploiement** à usage unique — de manière
-   atomique, dans le Brain.
+   utilisateur owner et le **token de déploiement** initial — dans le Brain.
 2. L'owner reçoit une invitation et active son compte via
    `POST /api/auth/setup-password`. La réponse renvoie le token de déploiement en
    clair **une seule fois** ; seul son hash SHA-256 est stocké.
@@ -76,14 +76,14 @@ Points clés :
 
 - Le workflow est **durable** : Temporal le rejoue à travers les redémarrages de
   pods, un worker planté ne perd donc pas l'état du scan.
-- Les activités sont **idempotentes** : les retries ne dupliquent jamais les
-  données du tenant.
+- Les activités peuvent être rejouées ; l'idempotence doit être vérifiée pour
+  chaque effet de bord. La durabilité Temporal ne garantit pas, seule, des écritures uniques.
 - L'**Agent Crew** exécute trois agents adossés à Ollama — `Planner`
   (llama3.1:8b), `Guider` (whiterabbitneo), `Executor` (deepseek-coder-v2) — et
   est **non destructif en V1** : il valide les `constraints` et échoue avant tout
   appel modèle si un comportement destructif est demandé.
-- Le trafic offensif n'atteint que le **jumeau numérique construit par le
-  Deployer**, jamais la production du client.
+- Le trafic offensif doit rester dans le **jumeau numérique construit par le
+  Deployer**. Vérifiez la validation des cibles et les restrictions de sortie réseau.
 
 ## 5. Résultats et rapport
 
@@ -101,8 +101,10 @@ Points clés :
 2. Le Fixer produit une **proposition de correctif**, en privilégiant des
    changements style pull request plutôt qu'une mutation directe, et enregistre
    acteur, tenant, finding et changement généré.
-3. Rien n'est appliqué automatiquement ; la validation reste à l'opérateur via le
-   Dashboard.
+3. Ce n'est pas un service de correction automatique généraliste. Le Fixer contient
+   un parcours correctif SQLi/validation/PR, dont l'utilisation dépend des
+   intégrations Git et scanner. Ne présumez ni un parcours complet de validation
+   dans le Dashboard, ni une fusion automatique en production.
 
 ## 7. Mesure et audit
 

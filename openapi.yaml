@@ -2,22 +2,23 @@ openapi: 3.1.0
 info:
   title: Aegis AI Gateway API
   description: |
-    # 🛡️ Aegis AI Control Plane API
+    ## Aegis AI Control Plane API
 
-    The **Aegis AI Gateway** is the high-performance orchestration layer for the Aegis offensive cyberdefense platform.
-    It provides secure, unified access to scan orchestration, vulnerability intelligence, team management, and billing operations.
+    The **Aegis AI Gateway** exposes the platform's REST and SSE endpoints.
+    It connects the Dashboard and agents to backend services. Available behavior depends on the deployed services and caller permissions.
 
-    ### 🚀 Core Missions
-    * **Automated Pentesting**: Trigger and monitor large-scale security scans powered by Temporal workflows.
-    * **Threat Intelligence**: Access technical proofs and CVE data extracted by specialized worker fleets.
-    * **Enterprise RBAC**: Manage multi-tenant organizations with granular roles (SuperAdmin, Admin, Billing, etc.).
-    * **Financial Governance**: Monitor token consumption, manage licenses, and track audit trails.
+    ### Scope
+    * Register agents and inspect their status.
+    * Request scans and follow Temporal workflow results.
+    * Read findings, evidence and available reports.
+    * Manage organizations, users and company token balances according to permissions.
 
     ### 🔒 Security & Authentication
-    Aegis AI enforces a Zero-Trust architecture:
+    Authentication depends on the endpoint:
     1. **Primary Auth**: JWT Bearer Token (short-lived).
-    2. **Session Persistence**: HTTP-only Secure Refresh Token (Rotation enforced).
-    3. **Permission Scopes**: Every endpoint is gated by specific RBAC scopes.
+    2. **Session Persistence**: Refresh-token cookie; its attributes depend on release mode. The refresh token is not rotated.
+    3. **Permission Scopes**: Protected endpoints enforce role scopes, and the backend adds further role checks. Some endpoints are public or use an agent credential.
+    4. **Rate limiting**: When Redis is available, requests are limited per IP (100 per minute) and agent routes per agent; exceeding it returns HTTP 429. The limiter fails open if Redis is unavailable.
 
     ---
     *Internal Version: 3.1.0 (Agent onboarding, token rotation, dashboard status)*
@@ -25,64 +26,75 @@ info:
   contact:
     name: Aegis Security Engineering
     url: https://aegis-ai.fr
-    email: security@aegis.ai
+    email: contact@aegis-ai.fr
   license:
     name: Proprietary
 servers:
-  - url: https://api.aegis-ai.fr/
-    description: Production Environment (TLS 1.3 enforced)
-  - url: http://localhost/
-    description: Local Development Environment (via Nginx Proxy)
+  - url: https://api.aegis-ai.fr
+    description: "Public Gateway URL; deployment availability must be verified"
+  - url: http://localhost
+    description: "Local Development Environment (via Nginx Proxy)"
 tags:
   - name: Authentication
-    description: Identity management, session lifecycle, and profile control
+    description: "Identity management, session lifecycle, and profile control"
   - name: Pentest Operations
-    description: Large-scale offensive security workflow orchestration
+    description: "Large-scale offensive security workflow orchestration"
   - name: Vulnerabilities
-    description: Security intelligence on discovered threats and technical evidences
+    description: "Security intelligence on discovered threats and technical evidences"
   - name: Administration
-    description: High-privilege management of companies, users, and audit logs
+    description: "High-privilege management of companies, users, and audit logs"
   - name: Billing & Finance
-    description: Token management, ledger tracking, and usage analytics
+    description: "Token management, ledger tracking, and usage analytics"
   - name: Platform
-    description: Health monitoring and environment status
+    description: "Health monitoring and environment status"
   - name: Agent Operations
-    description: Remote probe registration and heartbeat telemetry
+    description: "Remote probe registration and heartbeat telemetry"
 security:
   - BearerAuth: []
 paths:
   # --- Platform ---
   /health:
     get:
-      summary: Retrieve platform health status (K8s)
-      description: Performs a shallow check of the API Gateway.
+      operationId: retrieve-platform-health-status-k-8-s
+      summary: "Retrieve platform health status (K8s)"
+      description: "Shallow liveness check of the Gateway process only; it does not check dependencies."
       tags:
         - Platform
       security: []
       responses:
         "200":
-          description: System is operational
+          description: "Gateway process is running"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
 
   /api/health:
     get:
-      summary: Retrieve API health status
+      operationId: retrieve-platform-health-status
+      summary: "Retrieve API health status"
       tags:
         - Platform
       security: []
       responses:
         "200":
-          description: API is operational
+          description: "Gateway process is running"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
 
   /api/:
     get:
-      summary: Retrieve root metadata
-      description: Returns versioning and service identification for initial environment handshake.
+      operationId: retrieve-root-metadata
+      summary: "Retrieve root metadata"
+      description: "Returns the service name and a version label."
       tags:
         - Platform
       security: []
       responses:
         "200":
-          description: Metadata retrieved
+          description: "Metadata retrieved"
           content:
             application/json:
               schema:
@@ -91,10 +103,11 @@ paths:
   # --- Authentication ---
   /api/auth/login:
     post:
-      summary: Authenticate and establish a session
+      operationId: authenticate-and-establish-a-session
+      summary: "Authenticate and establish a session"
       description: |
-        Validates credentials and returns a short-lived Access Token.
-        Sets an `refresh_token` cookie (HTTP-only, Secure, SameSite=Lax).
+        Validates credentials and returns a short-lived access token.
+        Sets a `refresh_token` cookie (7 days, HTTP-only, path `/`, host-only). In release mode the cookie is Secure with SameSite=None; otherwise it is not Secure and uses SameSite=Lax.
       tags:
         - Authentication
       security: []
@@ -106,38 +119,51 @@ paths:
               $ref: "#/components/schemas/LoginRequest"
       responses:
         "200":
-          description: Successfully authenticated
+          description: "Successfully authenticated"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: "Invalid request body"
         "401":
-          description: Invalid credentials
+          description: "Invalid credentials"
+        "403":
+          description: "Account not allowed to sign in"
+        "503":
+          description: "Authentication backend unavailable"
 
   /api/auth/refresh:
     post:
-      summary: Rotate session tokens
-      description: Uses the secure refresh cookie to issue a new Access Token.
+      operationId: rotate-session-tokens
+      summary: "Refresh the access token"
+      description: |
+        Uses the `refresh_token` cookie to issue a new access token. No user JWT is required.
+        The refresh token is not rotated and no replacement cookie is set.
       tags:
         - Authentication
       security: []
       responses:
         "200":
-          description: Token rotated
+          description: "Token rotated"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AuthResponse"
         "401":
-          description: Refresh token missing, invalid, or expired
+          description: "Refresh token missing, invalid, or expired"
+        "503":
+          description: "Authentication backend unavailable"
 
   /api/auth/setup-password:
     post:
-      summary: Activate invited account and return the one-time agent token
+      operationId: activate-invited-account
+      summary: "Activate invited account"
       description: |
-        Finalizes first-login activation from an invitation token, sets the secure refresh cookie,
-        returns an access token, and returns the initial company deployment token as `agent_token`.
-        The agent token is displayed only once and must be stored by the owner.
+        Finalizes first-login activation from an invitation token, sets the refresh cookie and returns an access token.
+        For a company owner, `agent_token` contains the deployment token, displayed once and reusable until rotation or revocation.
+        For other collaborators the field is an empty string.
+        The password needs at least 8 characters, an uppercase letter, a digit and a special character.
       tags:
         - Authentication
       security: []
@@ -149,48 +175,64 @@ paths:
               $ref: "#/components/schemas/SetupPasswordRequest"
       responses:
         "200":
-          description: Account activated
+          description: "Account activated"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SetupPasswordResponse"
         "400":
-          description: Invalid body or weak password
+          description: "Invalid body or weak password"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "401":
-          description: Invalid or expired invitation token
+          description: "Invalid or expired invitation token"
         "404":
-          description: Invited user not found
+          description: "Invited user not found"
+        "503":
+          description: "Authentication backend unavailable"
 
   /api/auth/logout:
     post:
-      summary: Terminate current session
+      operationId: terminate-current-session
+      summary: "Terminate current session"
       tags:
         - Authentication
+      description: "Requires a JWT. The refresh cookie is optional; server-side revocation is attempted and backend errors are ignored."
       responses:
-        "204":
-          description: Logged out successfully
+        "200":
+          description: "Logged out"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
 
   /api/auth/me:
     get:
-      summary: Retrieve current session profile
+      operationId: retrieve-current-session-profile
+      summary: "Retrieve current session profile"
       tags:
         - Authentication
       responses:
         "200":
-          description: Profile retrieved
+          description: "Profile retrieved"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+        "401":
+          description: "Missing or invalid access token"
+        "404":
+          description: "User not found"
+        "503":
+          description: "Authentication backend unavailable"
 
   # --- Agent Operations ---
   /api/agents/register:
     post:
-      summary: Register a new remote agent
+      operationId: register-a-new-remote-agent
+      summary: "Register a new remote agent"
       description: |
         Exchanges a company deployment token for a unique agent identity and secret.
         The deployment token is provided both as a Bearer token for the agent middleware
@@ -207,20 +249,25 @@ paths:
               $ref: "#/components/schemas/AgentRegisterRequest"
       responses:
         "200":
-          description: Agent registered successfully
+          description: "Agent registered successfully"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRegisterResponse"
         "400":
-          description: Invalid registration payload
+          description: "Invalid registration payload"
         "401":
-          description: Deployment token is invalid
+          description: "Deployment token missing"
+        "403":
+          description: "Credential is not a deployment token"
+        "500":
+          description: "Registration failed"
 
   /api/agents/{id}/status:
     post:
-      summary: Update agent operational status
-      description: Sends a heartbeat and telemetry status update. Requires Agent Secret in Authorization header.
+      operationId: update-agent-operational-status
+      summary: "Update agent operational status"
+      description: "Sends a heartbeat or notifies upload completion. Send `status: UPLOAD_COMPLETE` with `payload_key` (the `object_name` of the uploaded payload) to start ingestion. Requires the agent secret in the Authorization header."
       tags:
         - Agent Operations
       security:
@@ -240,18 +287,28 @@ paths:
               $ref: "#/components/schemas/AgentStatusUpdateRequest"
       responses:
         "200":
-          description: Status updated successfully
+          description: "Status updated successfully"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
         "400":
-          description: Invalid status payload
+          description: "Invalid status payload"
         "401":
-          description: Agent secret is invalid
+          description: "Agent secret missing"
+        "403":
+          description: "Agent secret invalid or does not match the agent"
         "500":
-          description: Status update failed
+          description: "Status update failed"
 
   /api/agents/{id}/upload-url:
     get:
-      summary: Generate presigned upload URL
-      description: Returns a MinIO PUT URL for log/telemetry ingestion. Requires Agent Secret.
+      operationId: generate-presigned-upload-url
+      summary: "Generate presigned upload URL"
+      description: "Returns a MinIO PUT URL for log/telemetry ingestion. Requires Agent Secret."
       tags:
         - Agent Operations
       security:
@@ -270,22 +327,25 @@ paths:
             type: string
       responses:
         "200":
-          description: Presigned URL generated
+          description: "Presigned URL generated"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentUploadLinkResponse"
         "400":
-          description: Missing filename query parameter
+          description: "Missing filename query parameter"
         "401":
-          description: Agent secret is invalid
+          description: "Agent secret missing"
+        "403":
+          description: "Agent secret invalid or does not match the agent"
         "500":
-          description: Upload URL generation failed
+          description: "Upload URL generation failed"
 
   /api/agents:
     get:
-      summary: List agents visible to the authenticated company
-      description: Returns registered agents for the current company scope. Superadmin/admin flows may pass `company_id`.
+      operationId: list-company-agents
+      summary: "List agents visible to the authenticated company"
+      description: "Returns registered agents for the current company. Only superadmin, admin, technicien and support roles may pass another `company_id`; other roles are limited to their own company."
       tags:
         - Agent Operations
       parameters:
@@ -295,21 +355,22 @@ paths:
           schema:
             type: string
             format: uuid
-          description: Optional company scope for privileged users.
+          description: "Optional company scope for privileged users."
       responses:
         "200":
-          description: Agent list
+          description: "Agent list"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentListResponse"
         "500":
-          description: Failed to list agents
+          description: "Failed to list agents"
 
   /api/agents/status:
     get:
-      summary: Retrieve dashboard agent status summary
-      description: Aggregated agent health used by the Dashboard empty-state and monitoring widget.
+      operationId: retrieve-agent-status-summary
+      summary: "Retrieve dashboard agent status summary"
+      description: "Aggregated agent health used by the Dashboard empty-state and monitoring widget."
       tags:
         - Agent Operations
       parameters:
@@ -321,18 +382,19 @@ paths:
             format: uuid
       responses:
         "200":
-          description: Agent status summary
+          description: "Agent status summary"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentStatusSummary"
         "500":
-          description: Failed to retrieve status summary
+          description: "Failed to retrieve status summary"
 
   # --- User Profile Management ---
   /api/users/me/profile:
     put:
-      summary: Update personal profile
+      operationId: update-personal-profile
+      summary: "Update personal profile"
       tags:
         - Authentication
       requestBody:
@@ -341,25 +403,44 @@ paths:
           application/json:
             schema:
               type: object
+              required: [name]
               properties:
                 name:
                   type: string
+                avatar_url:
+                  type: string
       responses:
         "200":
-          description: Profile updated
+          description: "Profile updated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: "Invalid request body"
+        "500":
+          description: "Update failed"
 
   /api/users/me/profile/avatar:
     delete:
-      summary: Remove profile avatar
+      operationId: remove-profile-avatar
+      summary: "Remove profile avatar"
       tags:
         - Authentication
       responses:
         "200":
-          description: Avatar removed
+          description: "Avatar removed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "500":
+          description: "Update failed"
 
   /api/users/me/email:
     put:
-      summary: Change account email
+      operationId: change-account-email
+      summary: "Change account email"
       tags:
         - Authentication
       requestBody:
@@ -368,20 +449,29 @@ paths:
           application/json:
             schema:
               type: object
-              required: [email, password]
+              required: [email]
               properties:
                 email:
                   type: string
                   format: email
-                password:
-                  type: string
       responses:
         "200":
-          description: Email updated
+          description: "Email updated; no password verification is performed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: "Invalid email"
+        "409":
+          description: "Email already in use"
+        "500":
+          description: "Update failed"
 
   /api/users/me/password:
     put:
-      summary: Change account password
+      operationId: change-account-password
+      summary: "Change account password"
       tags:
         - Authentication
       requestBody:
@@ -396,15 +486,27 @@ paths:
                   type: string
                 new_password:
                   type: string
+                  description: "At least 8 characters with an uppercase letter, a digit and a special character."
       responses:
         "200":
-          description: Password updated
+          description: "Password updated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: "Invalid request or weak password"
+        "401":
+          description: "Current password incorrect"
+        "500":
+          description: "Update failed"
 
   # --- User Storage ---
   /api/storage/upload-url:
     get:
-      summary: Generate presigned upload URL (User)
-      description: Requires User JWT.
+      operationId: generate-presigned-upload-url-user
+      summary: "Generate presigned upload URL (User)"
+      description: "Requires a user JWT only; no permission scope is checked. The object key is prefixed with the company."
       tags:
         - Platform
       parameters:
@@ -412,10 +514,10 @@ paths:
           in: query
           schema:
             type: string
-          description: Optional directory prefix (e.g., avatars, evidence)
+          description: "Optional directory prefix (e.g., avatars, evidence)"
       responses:
         "200":
-          description: URL generated
+          description: "URL generated"
           content:
             application/json:
               schema:
@@ -428,17 +530,22 @@ paths:
                   expires_in:
                     type: string
                     example: "15m"
+        "500":
+          description: "URL generation failed"
+        "503":
+          description: "Object storage unavailable"
 
   # --- Companies ---
   /api/companies:
     get:
-      summary: List accessible companies
-      description: Retrieves companies associated with the user. SuperAdmins see all.
+      operationId: list-accessible-companies
+      summary: "List accessible companies"
+      description: "Lists the caller's company. Admin and superadmin roles see all companies. `deployment_token` is deliberately left empty and is not retrievable here."
       tags:
         - Administration
       responses:
         "200":
-          description: Companies list
+          description: "Companies list"
           content:
             application/json:
               schema:
@@ -449,7 +556,9 @@ paths:
                     items:
                       $ref: "#/components/schemas/CompanySummary"
     post:
-      summary: Register a new company
+      operationId: register-a-new-company
+      summary: "Register a new company"
+      description: "Effective access is superadmin only; other roles pass the Gateway scope but are denied by Brain with HTTP 500."
       tags:
         - Administration
       requestBody:
@@ -460,12 +569,26 @@ paths:
               $ref: "#/components/schemas/CreateCompanyRequest"
       responses:
         "201":
-          description: Company registered
+          description: "Company registered"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+        "400":
+          description: "Invalid request body"
+        "500":
+          description: "Registration failed or caller is not allowed (superadmin only)"
 
   /api/companies/onboard:
     post:
-      summary: Post-payment client onboarding
-      description: Creates company and owner in pending activation, then sends a first-login invitation email.
+      operationId: atomic-client-onboarding
+      summary: "Post-payment client onboarding"
+      description: "Creates company and owner in pending activation, then sends a first-login invitation email."
       tags:
         - Administration
       requestBody:
@@ -476,55 +599,64 @@ paths:
               $ref: "#/components/schemas/OnboardCompanyRequest"
       responses:
         "201":
-          description: Company and pending owner created
+          description: "Company and pending owner created"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/OnboardCompanyResponse"
         "400":
-          description: Invalid onboarding request
+          description: "Invalid onboarding request"
         "500":
-          description: Onboarding failed
+          description: "Onboarding failed or caller not allowed (admin or superadmin)"
 
   /api/companies/me/agent-token/rotate:
     post:
-      summary: Rotate current company deployment token
-      description: Generates and returns a new one-time deployment token for the authenticated company.
+      operationId: rotate-company-deployment-token
+      summary: "Rotate current company deployment token"
+      description: "Generates a company registration token, displayed once and reusable until rotation or revocation."
       tags:
         - Agent Operations
       responses:
         "201":
-          description: New deployment token generated
+          description: "New deployment token generated"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentTokenResponse"
         "400":
-          description: Invalid company context
+          description: "Invalid company context"
         "403":
-          description: Missing permission
+          description: "Missing permission"
         "404":
-          description: Company not found
+          description: "Company not found"
+        "500":
+          description: "Rotation failed"
 
   /api/companies/me/agent-token/revoke:
     post:
-      summary: Revoke current company deployment token
-      description: Invalidates the active deployment token. Already registered agents keep using their `agent_secret`.
+      operationId: revoke-company-deployment-token
+      summary: "Revoke current company deployment token"
+      description: "Invalidates the active deployment token. Already registered agents keep using their `agent_secret`."
       tags:
         - Agent Operations
       responses:
         "204":
-          description: Deployment token revoked
+          description: "Deployment token revoked"
+        "400":
+          description: "Invalid company context"
         "403":
-          description: Missing permission
+          description: "Missing permission"
         "404":
-          description: Company not found
+          description: "Company not found"
+        "500":
+          description: "Revocation failed"
 
   # --- Admin & Search ---
   /api/admin/companies:
     get:
-      summary: Search for companies
-      description: Advanced search with filters for administrative oversight.
+      operationId: search-for-companies
+      summary: "Search for companies"
+      description: "Searches companies by name, member name or email, or partial ID. Admin and superadmin see all companies; `deployment_token` is empty."
       tags:
         - Administration
       parameters:
@@ -532,10 +664,10 @@ paths:
           in: query
           schema:
             type: string
-          description: Partial name match or exact ID
+          description: "Partial match on company name, member name or email, or ID"
       responses:
         "200":
-          description: Search results
+          description: "Search results"
           content:
             application/json:
               schema:
@@ -545,7 +677,9 @@ paths:
 
   /api/admin/users:
     get:
-      summary: Search for users
+      operationId: search-for-users
+      summary: "Search for users"
+      description: "Admin and superadmin may search globally; other roles must pass their own `company_id`."
       tags:
         - Administration
       parameters:
@@ -559,7 +693,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Search results
+          description: "Search results"
           content:
             application/json:
               schema:
@@ -567,8 +701,9 @@ paths:
                 items:
                   $ref: "#/components/schemas/UserSearchResult"
     post:
-      summary: Administrative user invitation
-      description: Create a pending user and send a one-time activation email.
+      operationId: administrative-user-creation
+      summary: "Administrative user invitation"
+      description: "Creates a pending user and sends an activation invitation. An optional legacy `password` field is accepted but should not be sent."
       tags:
         - Administration
       requestBody:
@@ -579,12 +714,21 @@ paths:
               $ref: "#/components/schemas/AdminCreateUserRequest"
       responses:
         "201":
-          description: Invitation sent
+          description: "Invitation sent"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdMessageResponse"
+        "400":
+          description: "Invalid request body"
+        "500":
+          description: "Invitation failed"
 
   /api/admin/audit-logs:
     get:
-      summary: Retrieve system audit trails
-      description: Logs of every security-sensitive action across the platform.
+      operationId: retrieve-system-audit-trails
+      summary: "Retrieve system audit trails"
+      description: "Audit entries recorded by the backend. Effective access is admin and superadmin only; a denial by the backend returns HTTP 500."
       tags:
         - Administration
       parameters:
@@ -604,7 +748,7 @@ paths:
             default: 0
       responses:
         "200":
-          description: Audit logs list
+          description: "Audit logs list"
           content:
             application/json:
               schema:
@@ -612,32 +756,44 @@ paths:
 
   /api/admin/teams/stream:
     get:
-      summary: Real-time team updates (SSE)
-      description: Stream of events related to user and company lifecycle.
+      operationId: real-time-team-updates-sse
+      summary: "Real-time team updates (SSE)"
+      description: "Server-sent events (event name `message`) with JSON `{event_type, entity_id, entity_name}`; a HEARTBEAT is sent about every 20 seconds. Effective access is owner, admin and superadmin."
       tags:
         - Administration
       responses:
         "200":
-          description: SSE stream established
+          description: "SSE stream established"
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "500":
+          description: "Stream could not be opened"
 
   # --- Scans ---
   /api/scans:
     get:
-      summary: List pentest operations
+      operationId: list-pentest-operations
+      summary: "List pentest operations"
       tags:
         - Pentest Operations
       responses:
         "200":
-          description: List of scans
+          description: "List of scans"
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/Scan"
+        "500":
+          description: "Scans could not be listed"
     post:
-      summary: Initialize a pentest workflow
-      description: Dispatches a new mission to the worker fleet via Temporal.
+      operationId: initialize-a-pentest-workflow
+      summary: "Initialize a pentest workflow"
+      description: |
+        Starts a scan through the backend workflow engine. Provide a non-blank `target_image`, or `scope: topology` (optionally with `target_node_ids`). `target_image` takes precedence. Counts drive billing.
       tags:
         - Pentest Operations
       requestBody:
@@ -648,15 +804,30 @@ paths:
               $ref: "#/components/schemas/CreateScanRequest"
       responses:
         "201":
-          description: Scan queued
+          description: "Scan queued"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/CreateScanResponse"
+        "400":
+          description: "No valid target"
+        "402":
+          description: "Insufficient token balance"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsufficientFundsResponse"
+        "403":
+          description: "Missing permission"
+        "500":
+          description: "Scan could not be started"
+        "503":
+          description: "Scan service unavailable"
 
   /api/scans/{id}:
     get:
-      summary: Retrieve specific scan status
+      operationId: retrieve-specific-scan-status
+      summary: "Retrieve specific scan status"
       tags:
         - Pentest Operations
       parameters:
@@ -667,15 +838,20 @@ paths:
             type: string
       responses:
         "200":
-          description: Scan details
+          description: "Scan details"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Scan"
+        "400":
+          description: "Invalid scan ID"
+        "404":
+          description: "Scan not found or retrieval failed"
 
   /api/scans/{id}/vulnerabilities:
     get:
-      summary: Retrieve discoveries for a scan
+      operationId: retrieve-discoveries-for-a-scan
+      summary: "Retrieve discoveries for a scan"
       tags:
         - Vulnerabilities
       parameters:
@@ -686,17 +862,22 @@ paths:
             type: string
       responses:
         "200":
-          description: Vulnerabilities list
+          description: "Vulnerabilities list"
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/Vulnerability"
+        "400":
+          description: "Invalid scan ID"
+        "500":
+          description: "Findings could not be listed"
 
   /api/scans/{id}/report:
     get:
-      summary: Download PDF pentest report
+      operationId: download-pdf-pentest-report
+      summary: "Download PDF pentest report"
       tags:
         - Pentest Operations
       parameters:
@@ -707,25 +888,40 @@ paths:
             type: string
       responses:
         "200":
-          description: PDF Binary data
+          description: "PDF Binary data"
           content:
             application/pdf:
               schema:
                 type: string
                 format: binary
+        "400":
+          description: "Invalid scan ID"
+        "404":
+          description: "Report not available"
+        "500":
+          description: "Report retrieval failed"
 
   /api/scans/stream:
     get:
-      summary: Universal scan status stream (SSE)
+      operationId: universal-scan-status-stream-sse
+      summary: "Universal scan status stream (SSE)"
+      description: "Events named `message` with JSON `{scan_id, status}`. The JWT may also be passed as a `token` query parameter for EventSource clients; URLs can leak into logs."
       tags:
         - Pentest Operations
       responses:
         "200":
-          description: SSE established
+          description: "SSE established"
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "500":
+          description: "Stream could not be opened"
 
   /api/scans/{id}/stream:
     get:
-      summary: Mission-specific status stream (SSE)
+      operationId: mission-specific-status-stream-sse
+      summary: "Mission-specific status stream (SSE)"
       tags:
         - Pentest Operations
       parameters:
@@ -736,13 +932,20 @@ paths:
             type: string
       responses:
         "200":
-          description: SSE established
+          description: "SSE established"
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "500":
+          description: "Stream could not be opened"
 
   # --- Vulnerabilities ---
   /api/vulnerabilities/{id}/evidences:
     get:
-      summary: Retrieve technical evidences
-      description: Detailed proofs (payloads, loot) for a specific vulnerability.
+      operationId: retrieve-technical-evidences
+      summary: "Retrieve technical evidences"
+      description: "Detailed proofs (payloads, loot) for a specific vulnerability."
       tags:
         - Vulnerabilities
       parameters:
@@ -753,31 +956,40 @@ paths:
             type: string
       responses:
         "200":
-          description: Evidences list
+          description: "Evidences list"
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/Evidence"
+        "400":
+          description: "Invalid vulnerability ID"
+        "500":
+          description: "Evidence could not be listed"
 
   # --- Billing ---
   /api/billing/balance:
     get:
-      summary: Get current token balance
+      operationId: get-current-token-balance
+      summary: "Get current token balance"
+      description: "Owner and superadmin only. Zero values may be omitted from the response."
       tags:
         - Billing & Finance
       responses:
         "200":
-          description: Balance details
+          description: "Balance details"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/BalanceResponse"
+        "500":
+          description: "Balance could not be retrieved"
 
   /api/billing/ledger:
     get:
-      summary: Retrieve transaction history
+      operationId: retrieve-transaction-history
+      summary: "Retrieve transaction history"
       tags:
         - Billing & Finance
       parameters:
@@ -785,21 +997,26 @@ paths:
           in: query
           schema:
             type: integer
+            default: 50
         - name: offset
           in: query
           schema:
             type: integer
+            default: 0
       responses:
         "200":
-          description: Ledger entries
+          description: "Ledger entries"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/LedgerResponse"
+        "500":
+          description: "Ledger could not be retrieved"
 
   /api/billing/stats:
     get:
-      summary: Usage analytics
+      operationId: usage-analytics
+      summary: "Usage analytics"
       tags:
         - Billing & Finance
       parameters:
@@ -810,17 +1027,20 @@ paths:
             default: 30
       responses:
         "200":
-          description: Consumption stats
+          description: "Consumption stats"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/UsageStatsResponse"
+        "500":
+          description: "Statistics could not be retrieved"
 
   # --- Admin Billing ---
   /api/admin/companies/{id}/tokens/adjust:
     post:
-      summary: Adjust company balance
-      description: Add or remove tokens with a mandatory reason.
+      operationId: adjust-company-balance
+      summary: "Adjust company balance"
+      description: "Adds or removes tokens with a mandatory reason. `amount` must be non-zero. Positive adjustments are effectively superadmin only; an admin may only make negative adjustments to their own company."
       tags:
         - Billing & Finance
       parameters:
@@ -837,16 +1057,21 @@ paths:
               $ref: "#/components/schemas/AdjustTokensRequest"
       responses:
         "200":
-          description: Tokens adjusted
+          description: "Tokens adjusted"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/BalanceResponse"
+        "400":
+          description: "Invalid request"
+        "500":
+          description: "Adjustment failed"
 
   /api/admin/companies/{id}/agent-token/rotate:
     post:
-      summary: Admin rotate company deployment token
-      description: Generates a new deployment token for the target company.
+      operationId: admin-rotate-company-deployment-token
+      summary: "Admin rotate company deployment token"
+      description: "Generates a new deployment token for the target company, displayed once and reusable until rotation or revocation."
       tags:
         - Agent Operations
       parameters:
@@ -858,21 +1083,23 @@ paths:
             format: uuid
       responses:
         "201":
-          description: New deployment token generated
+          description: "New deployment token generated"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentTokenResponse"
         "400":
-          description: Missing or invalid company id
+          description: "Missing or invalid company id"
         "403":
-          description: Missing admin permission
+          description: "Missing admin permission"
         "404":
-          description: Company not found
+          description: "Company not found"
 
   /api/admin/companies/{id}/billing/balance:
     get:
-      summary: Admin view of company balance
+      operationId: admin-view-of-company-balance
+      summary: "Admin view of company balance"
+      description: "Superadmin only."
       tags:
         - Billing & Finance
       parameters:
@@ -883,7 +1110,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Balance details
+          description: "Balance details"
           content:
             application/json:
               schema:
@@ -891,7 +1118,9 @@ paths:
 
   /api/admin/companies/{id}/billing/ledger:
     get:
-      summary: Admin view of company ledger
+      operationId: admin-view-of-company-ledger
+      summary: "Admin view of company ledger"
+      description: "Superadmin only."
       tags:
         - Billing & Finance
       parameters:
@@ -900,9 +1129,19 @@ paths:
           required: true
           schema:
             type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
       responses:
         "200":
-          description: Ledger entries
+          description: "Ledger entries"
           content:
             application/json:
               schema:
@@ -910,7 +1149,9 @@ paths:
 
   /api/admin/companies/{id}/billing/stats:
     get:
-      summary: Admin view of company usage
+      operationId: admin-view-of-company-usage
+      summary: "Admin view of company usage"
+      description: "Superadmin only."
       tags:
         - Billing & Finance
       parameters:
@@ -919,13 +1160,447 @@ paths:
           required: true
           schema:
             type: string
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 30
       responses:
         "200":
-          description: Consumption stats
+          description: "Consumption stats"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/UsageStatsResponse"
+
+  # --- Installer ---
+  /install.sh:
+    get:
+      operationId: download-agent-install-script
+      summary: "Download the agent install script"
+      description: |
+        Returns a generated Linux/systemd install script that embeds the supplied token. The handler only checks that the token is non-blank and starts with `ag_`; it does not authenticate it.
+        The token travels in the URL and is written into executable shell text: use only legitimate tokens, keep the URL secret and inspect the script before running it.
+      tags:
+        - Platform
+      security: []
+      parameters:
+        - name: token
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "Shell script"
+          content:
+            text/x-shellscript:
+              schema:
+                type: string
+        "400":
+          description: "Token missing or does not start with `ag_`"
+
+  # --- Collaborators ---
+  /api/users:
+    get:
+      operationId: list-company-collaborators
+      summary: "List company collaborators"
+      description: "Lists users of the caller's company (taken from the JWT). Requires owner, admin or superadmin."
+      tags:
+        - Administration
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "Collaborators"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Collaborator"
+        "500":
+          description: "Collaborators could not be listed"
+
+  /api/users/invitations:
+    post:
+      operationId: invite-a-collaborator
+      summary: "Invite a collaborator"
+      description: "Sends an activation invitation for the caller's company. An owner may assign owner, operateur or viewer roles only."
+      tags:
+        - Administration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InviteCollaboratorRequest"
+      responses:
+        "201":
+          description: "Invitation sent"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdMessageResponse"
+        "400":
+          description: "Invalid request body"
+        "500":
+          description: "Invitation failed"
+
+  /api/users/{id}:
+    delete:
+      operationId: deactivate-a-collaborator
+      summary: "Deactivate a collaborator"
+      description: "Soft deactivation of the account; the user is not deleted."
+      tags:
+        - Administration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "Collaborator deactivated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdMessageResponse"
+        "400":
+          description: "Invalid request"
+        "403":
+          description: "Action not allowed"
+        "404":
+          description: "User not found"
+        "500":
+          description: "Deactivation failed"
+
+  /api/users/{id}/role:
+    patch:
+      operationId: change-a-collaborator-role
+      summary: "Change a collaborator role"
+      description: "A user cannot change their own role. Owners cannot assign internal roles or target another company."
+      tags:
+        - Administration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeRoleRequest"
+      responses:
+        "200":
+          description: "Role updated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoleChangeResponse"
+        "400":
+          description: "Invalid request"
+        "403":
+          description: "Action not allowed"
+        "404":
+          description: "User not found"
+        "500":
+          description: "Update failed"
+
+  /api/users/{id}/status:
+    patch:
+      operationId: change-a-collaborator-status
+      summary: "Activate or deactivate a collaborator"
+      description: "The server does not require `is_active`; an empty body is treated as false. Send it explicitly."
+      tags:
+        - Administration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeStatusRequest"
+      responses:
+        "200":
+          description: "Status updated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusChangeResponse"
+        "400":
+          description: "Invalid request"
+        "403":
+          description: "Action not allowed"
+        "404":
+          description: "User not found"
+        "500":
+          description: "Update failed"
+
+  /api/admin/users/{id}/role:
+    patch:
+      operationId: admin-change-a-user-role
+      summary: "Admin change a user role"
+      description: "Same handler and rules as the tenant route; `company_id` selects the target company."
+      tags:
+        - Administration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeRoleRequest"
+      responses:
+        "200":
+          description: "Role updated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoleChangeResponse"
+        "400":
+          description: "Invalid request"
+        "403":
+          description: "Action not allowed"
+        "404":
+          description: "User not found"
+        "500":
+          description: "Update failed"
+
+  /api/admin/users/{id}/status:
+    patch:
+      operationId: admin-change-a-user-status
+      summary: "Admin activate or deactivate a user"
+      description: "Same handler and rules as the tenant route; `company_id` selects the target company."
+      tags:
+        - Administration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeStatusRequest"
+      responses:
+        "200":
+          description: "Status updated"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusChangeResponse"
+        "400":
+          description: "Invalid request"
+        "403":
+          description: "Action not allowed"
+        "404":
+          description: "User not found"
+        "500":
+          description: "Update failed"
+
+  # --- Current company ---
+  /api/companies/me:
+    get:
+      operationId: retrieve-current-company
+      summary: "Retrieve the current company"
+      description: |
+        `org_size` and `org_type` are enum name strings. `deployment_mode` is derived from the deployment token, which the backend leaves empty in summaries, so it can read `not_configured` even when a token exists.
+      tags:
+        - Administration
+      responses:
+        "200":
+          description: "Company profile"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentCompany"
+        "403":
+          description: "Missing tenant context"
+        "404":
+          description: "Company not found"
+        "500":
+          description: "Upstream failure"
+    put:
+      operationId: update-current-company
+      summary: "Update the current company"
+      description: "Updates name, size and type. The avatar cannot be changed here. Empty size or type leaves the existing value unchanged."
+      tags:
+        - Administration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCompanyRequest"
+      responses:
+        "200":
+          description: "Updated company profile"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentCompany"
+        "400":
+          description: "Invalid body or enum value"
+        "403":
+          description: "Missing permission"
+        "404":
+          description: "Company not found"
+        "500":
+          description: "Update failed"
+
+  # --- Topology ---
+  /api/topology:
+    get:
+      operationId: retrieve-topology
+      summary: "Retrieve the infrastructure topology"
+      description: |
+        Read directly from the graph database, not proxied through Brain. Alias routes `/api/topology/latest` and `/api/infrastructure/topology` return the same data.
+        Only admin and superadmin may override the tenant with `company_id`; for other roles it is ignored. The viewer role has no access.
+      tags:
+        - Pentest Operations
+      parameters:
+        - name: company_id
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "Topology"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Topology"
+        "400":
+          description: "Missing company context"
+        "500":
+          description: "Query failed"
+        "503":
+          description: "Topology service unavailable"
+
+  /api/topology/latest:
+    get:
+      operationId: retrieve-latest-topology
+      summary: "Retrieve the latest topology (alias)"
+      description: "Alias of the topology route with identical behavior."
+      tags:
+        - Pentest Operations
+      parameters:
+        - name: company_id
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "Topology"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Topology"
+        "400":
+          description: "Missing company context"
+        "500":
+          description: "Query failed"
+        "503":
+          description: "Topology service unavailable"
+
+  /api/infrastructure/topology:
+    get:
+      operationId: retrieve-infrastructure-topology
+      summary: "Retrieve the infrastructure topology (alias)"
+      description: "Alias of the topology route with identical behavior."
+      tags:
+        - Pentest Operations
+      parameters:
+        - name: company_id
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "Topology"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Topology"
+        "400":
+          description: "Missing company context"
+        "500":
+          description: "Query failed"
+        "503":
+          description: "Topology service unavailable"
+
+  /api/admin/topology/latest:
+    get:
+      operationId: admin-retrieve-latest-topology
+      summary: "Admin retrieve the latest topology summary"
+      description: "Requires admin read permission. Returns hosts, relations and a summary; the company override applies to admin and superadmin only."
+      tags:
+        - Administration
+      parameters:
+        - name: company_id
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "Topology summary"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTopology"
+        "400":
+          description: "Missing company context"
+        "500":
+          description: "Query failed"
+        "503":
+          description: "Topology service unavailable"
+
+  /api/admin/companies/{id}/agent-token/revoke:
+    post:
+      operationId: admin-revoke-company-deployment-token
+      summary: "Admin revoke company deployment token"
+      description: "Invalidates the active deployment token of the target company. Registered agents keep their secrets, and a verification cache can delay effect by up to 30 minutes."
+      tags:
+        - Agent Operations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: "Deployment token revoked"
+        "400":
+          description: "Invalid company ID"
+        "403":
+          description: "Missing admin permission"
+        "404":
+          description: "Company not found"
+        "500":
+          description: "Revocation failed"
 
 components:
   securitySchemes:
@@ -933,17 +1608,17 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: Access Token returned by /auth/login
+      description: "Access token returned by /api/auth/login. Event-stream clients may also pass it as a `token` query parameter on any JWT route; prefer the Authorization header elsewhere."
     AgentDeploymentToken:
       type: http
       scheme: bearer
-      bearerFormat: ag_<43+ URL-safe chars>
-      description: One-time company deployment token used only on /api/agents/register
+      bearerFormat: ag_ + URL-safe characters
+      description: "Company deployment token for /api/agents/register; reusable until rotation or revocation"
     AgentSecret:
       type: http
       scheme: bearer
       bearerFormat: agent_secret
-      description: Per-agent operational secret returned by /api/agents/register
+      description: "Per-agent operational secret returned by /api/agents/register"
 
   schemas:
     # --- Auth & User ---
@@ -963,12 +1638,20 @@ components:
       properties:
         access_token:
           type: string
-        expires_in:
-          type: integer
-          description: Seconds until expiration
-        token_type:
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
           type: string
-          example: Bearer
+
+    IdMessageResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        message:
+          type: string
 
     SetupPasswordRequest:
       type: object
@@ -976,11 +1659,12 @@ components:
       properties:
         token:
           type: string
-          description: Invitation token received by email.
+          description: "Invitation token received by email."
         password:
           type: string
           format: password
           minLength: 8
+          description: "At least 8 characters with an uppercase letter, a digit and a special character."
 
     SetupPasswordResponse:
       type: object
@@ -989,7 +1673,7 @@ components:
           type: string
         agent_token:
           type: string
-          description: One-time company deployment token displayed once.
+          description: "Owner only; company registration token displayed once, reusable until rotation or revocation. Empty string for other users."
           pattern: "^ag_[A-Za-z0-9_-]{43,}$"
         expires_in:
           type: integer
@@ -1011,9 +1695,10 @@ components:
         company_id:
           type: string
           format: uuid
+        company_name:
+          type: string
         avatar_url:
           type: string
-          nullable: true
 
     UserRole:
       type: string
@@ -1052,6 +1737,12 @@ components:
           type: string
         token_balance:
           type: integer
+        org_size:
+          type: integer
+          description: "Numeric protobuf enum value."
+        org_type:
+          type: integer
+          description: "Numeric protobuf enum value."
 
     CreateCompanyRequest:
       type: object
@@ -1074,7 +1765,7 @@ components:
           type: string
         plan_id:
           type: string
-          enum: [starter, pro, scale]
+          description: "Accepted as a free string; the current backend ignores plan metadata."
 
     OnboardCompanyResponse:
       type: object
@@ -1109,6 +1800,12 @@ components:
           type: string
         role:
           type: string
+        company_id:
+          type: string
+        avatar_url:
+          type: string
+        is_active:
+          type: boolean
 
     AdminCreateUserRequest:
       type: object
@@ -1133,10 +1830,10 @@ components:
         token:
           type: string
           pattern: "^ag_[A-Za-z0-9_-]{43,}$"
-          description: Company deployment token.
+          description: "Company deployment token."
         name:
           type: string
-          description: Friendly agent name.
+          description: "Friendly agent name."
           example: prod-node-01
 
     AgentRegisterResponse:
@@ -1147,7 +1844,7 @@ components:
           format: uuid
         agent_secret:
           type: string
-          description: Operational secret returned once and persisted by the agent.
+          description: "Operational secret returned once and persisted by the agent."
 
     AgentStatusUpdateRequest:
       type: object
@@ -1155,7 +1852,10 @@ components:
       properties:
         status:
           type: string
-          enum: [IDLE, RUNNING, ERROR, OFFLINE]
+          description: "Not validated by the Gateway. Ordinary values are IDLE, RUNNING, ERROR and OFFLINE; UPLOAD_COMPLETE starts ingestion and is stored as IDLE."
+        payload_key:
+          type: string
+          description: "Object name of the uploaded payload, used with UPLOAD_COMPLETE."
 
     AgentUploadLinkResponse:
       type: object
@@ -1166,6 +1866,8 @@ components:
         method:
           type: string
           example: PUT
+        object_name:
+          type: string
 
     AgentRecord:
       type: object
@@ -1217,7 +1919,7 @@ components:
         agent_token:
           type: string
           pattern: "^ag_[A-Za-z0-9_-]{43,}$"
-          description: New deployment token displayed once.
+          description: "New deployment token displayed once."
 
     # --- Scans & Vulns ---
     Scan:
@@ -1225,56 +1927,107 @@ components:
       properties:
         id:
           type: string
-          format: uuid
-        target:
+        temporal_workflow_id:
+          type: string
+        target_image:
           type: string
         status:
           type: string
-          enum: [PENDING, RUNNING, COMPLETED, FAILED]
-        created_at:
+        started_at:
           type: string
-          format: date-time
+          description: "May be an empty string."
+        completed_at:
+          type: string
+        company_name:
+          type: string
+        debug_bundle:
+          type: string
+        crew_report_json:
+          type: string
+        crew_report_markdown:
+          type: string
 
     CreateScanRequest:
       type: object
-      required: [target]
       properties:
-        target:
+        target_image:
           type: string
-          example: "https://example.com"
+          example: "registry.example.com/app:1.0"
+        scope:
+          type: string
+          example: topology
+        target_node_ids:
+          type: array
+          items:
+            type: string
+        target_label:
+          type: string
+        ip_count:
+          type: integer
+        api_count:
+          type: integer
+        webapp_count:
+          type: integer
+
+    InsufficientFundsResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        estimated_cost:
+          type: integer
+        current_balance:
+          type: integer
+        required_additional:
+          type: integer
 
     CreateScanResponse:
       type: object
       properties:
         scan_id:
           type: string
-          format: uuid
+        status:
+          type: string
 
     Vulnerability:
       type: object
       properties:
         id:
           type: string
-          format: uuid
-        title:
+        vuln_type:
           type: string
         severity:
           type: string
-          enum: [CRITICAL, HIGH, MEDIUM, LOW, INFO]
-        cve_id:
+        target_endpoint:
           type: string
-          nullable: true
+        description:
+          type: string
+        loot_proof:
+          type: string
+        exfiltrated_data: {}
+        source:
+          type: string
+        proof_level:
+          type: string
+        remediation:
+          type: string
+        discovered_at:
+          type: string
+          format: date-time
 
     Evidence:
       type: object
       properties:
         id:
           type: string
-          format: uuid
-        type:
+        vulnerability_id:
           type: string
-        data:
+        payload_used:
           type: string
+        loot_data: {}
+        captured_at:
+          type: string
+          format: date-time
 
     # --- Billing & Finance ---
     BalanceResponse:
@@ -1301,35 +2054,45 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/LedgerEntry"
+        total:
+          type: integer
 
     LedgerEntry:
       type: object
       properties:
         id:
           type: string
+        company_id:
+          type: string
         amount:
           type: integer
-        type:
-          type: string
         reason:
           type: string
-        created_at:
+        scan_id:
           type: string
-          format: date-time
+        created_at:
+          type: object
+          description: "Raw protobuf timestamp."
+          properties:
+            seconds:
+              type: integer
+            nanos:
+              type: integer
 
     UsageStatsResponse:
       type: object
       properties:
-        stats:
+        days:
           type: array
           items:
             type: object
             properties:
               date:
                 type: string
-                format: date
-              tokens:
+              total_consumed:
                 type: integer
+        total_period:
+          type: integer
 
     # --- Platform ---
     HealthStatus:
@@ -1337,17 +2100,17 @@ components:
       properties:
         status:
           type: string
-          example: healthy
-        services:
-          type: object
+          example: ok
 
     RootMetadata:
       type: object
       properties:
+        service:
+          type: string
+          example: aegis-api-gateway
         version:
           type: string
-        environment:
-          type: string
+          example: pre-alpha
 
     # --- Audit Logs ---
     AuditLogResponse:
@@ -1365,17 +2128,29 @@ components:
       properties:
         id:
           type: string
-        action:
-          type: string
-        actor_email:
+        user_id:
           type: string
         company_id:
           type: string
-        metadata:
-          type: object
-        created_at:
+        action:
           type: string
-          format: date-time
+        target_type:
+          type: string
+        target_id:
+          type: string
+        details:
+          type: string
+          description: "JSON-encoded string."
+        ip_address:
+          type: string
+        timestamp:
+          type: object
+          description: "Raw protobuf timestamp."
+          properties:
+            seconds:
+              type: integer
+            nanos:
+              type: integer
 
     # --- Errors ---
     ErrorResponse:
@@ -1383,3 +2158,228 @@ components:
       properties:
         error:
           type: string
+
+    # --- Collaborators & company ---
+    Collaborator:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        company_id:
+          type: string
+        avatar_url:
+          type: string
+        is_active:
+          type: boolean
+
+    InviteCollaboratorRequest:
+      type: object
+      required: [name, email, role]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          $ref: "#/components/schemas/UserRole"
+
+    ChangeRoleRequest:
+      type: object
+      required: [role]
+      properties:
+        role:
+          $ref: "#/components/schemas/UserRole"
+        company_id:
+          type: string
+
+    RoleChangeResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        role:
+          type: string
+        message:
+          type: string
+
+    ChangeStatusRequest:
+      type: object
+      properties:
+        is_active:
+          type: boolean
+        company_id:
+          type: string
+
+    StatusChangeResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        is_active:
+          type: boolean
+        message:
+          type: string
+
+    CurrentCompany:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        owner_id:
+          type: string
+        owner_email:
+          type: string
+        member_count:
+          type: integer
+        avatar_url:
+          type: string
+        org_size:
+          type: string
+        org_type:
+          type: string
+        token_balance:
+          type: integer
+        deployment_mode:
+          type: string
+          enum: [configured, not_configured]
+
+    UpdateCompanyRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        org_size:
+          type: string
+        org_type:
+          type: string
+
+    # --- Topology ---
+    Topology:
+      type: object
+      properties:
+        hosts:
+          type: array
+          items:
+            $ref: "#/components/schemas/TopologyHost"
+
+    TopologyHost:
+      type: object
+      properties:
+        id:
+          type: string
+        hostname:
+          type: string
+        ip_addresses:
+          type: array
+          items:
+            type: string
+        containers:
+          type: array
+          items:
+            $ref: "#/components/schemas/TopologyContainer"
+        processes:
+          type: array
+          items:
+            $ref: "#/components/schemas/TopologyProcess"
+
+    TopologyContainer:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        image:
+          type: string
+        env:
+          type: object
+          additionalProperties:
+            type: string
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+        networks:
+          type: array
+          items:
+            type: string
+        ports:
+          type: array
+          items:
+            $ref: "#/components/schemas/TopologyPort"
+        exposed_ports:
+          type: array
+          items:
+            $ref: "#/components/schemas/TopologyPort"
+        processes:
+          type: array
+          items:
+            $ref: "#/components/schemas/TopologyProcess"
+
+    TopologyProcess:
+      type: object
+      properties:
+        pid:
+          type: integer
+        name:
+          type: string
+        command_line:
+          type: string
+        user:
+          type: string
+
+    TopologyPort:
+      type: object
+      properties:
+        number:
+          type: integer
+        protocol:
+          type: string
+        state:
+          type: string
+
+    AdminTopology:
+      type: object
+      properties:
+        company_id:
+          type: string
+        summary:
+          type: object
+          properties:
+            hosts:
+              type: integer
+            containers:
+              type: integer
+            processes:
+              type: integer
+            relations:
+              type: integer
+        agents:
+          type: array
+          items:
+            type: string
+        hosts:
+          type: array
+          items:
+            $ref: "#/components/schemas/TopologyHost"
+        relations:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              source:
+                type: string
+              target:
+                type: string

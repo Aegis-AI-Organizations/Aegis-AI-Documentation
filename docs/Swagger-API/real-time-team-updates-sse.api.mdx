@@ -1,11 +1,11 @@
 ---
 id: real-time-team-updates-sse
 title: "Real-time team updates (SSE)"
-description: "Stream of events related to user and company lifecycle."
+description: "Server-sent events (event name `message`) with JSON `{event_type, entity_id, entity_name}`; a HEARTBEAT is sent about every 20 seconds. Effective access is owner, admin and superadmin."
 sidebar_label: "Real-time team updates (SSE)"
 hide_title: true
 hide_table_of_contents: true
-api: eJylVc1uI0UQfpXSREKJ5Z9s9rLyCSd4Q9BGimKzSMQ5dGbKM630dA/dPQ5eyxJvgIQ4wQHxFrwVPAJf9djBmxw52T1dXT/f91XVJis45F43UTubjbNZ9KxqckviFdsYyLNRkQuKjtrAnpQtKHd1o+yajF5yvs4ND7N+FlUZsvFdNilqbXWIXiWX9/3Mc2icDYzrTXZ2eio/L6LOphS6yByiejA6VFxk220/qzlWroBNyRFRGhUrHEZKoowiXoRR9xKXyG/FXrLYZK03sKtibMJ4NFKNHioudRgqPVqdwfbzBG68K9pcDjS1K+2drVE9Hc8/zOjN8C2xXTqfc3GSbfuHvuHauFyZyoU4fnf67vSV5w9yTV8BTeOa5PQgQLa9l6zz1uu4Tmmfs/LsJ61UeXd/eD3LK647DA+NNllcN7xLRzBIZjg/JCN86f68d75WEd+/+W7+KslJnnMINHePbMF4bL0F5Q9rGikEQYmltokNDRxSTB2NBJkIpjS5okuI5EmtaXJz9cr7Ef3zx+9//v3Xz/RsfuFs9M7QjVGW5dHCLuy8Yur1Xrrs9QjniLtKl9WgYb+UUmzOBEoq3iuNjFpDn7hMxp0bt1yyDXrFlK8f2BcsR6YGmhYvQ1rYq0iNdyuNnClhzX1qrV5qIKA6XKD9kCv7ebw+rVpj2asHbUAPaRvZGF0yMuuTKJOQpSpZiO6nvoGl0bYkhyKSjzCUuo+OBKHffgIqnulahyBXC9sTNNro6tSAN3CD4Hjf641p7nVZ7tqxdlZHlG2UL3mATA3TXjUp8UCNe2LfUTrnunEemnxy/nFp3JMkIaHmFdoo0tVBHRJpp43IeWW1aBlouWVIkS8+TqlQURH/CFTy2EUIDedaGf0JRwkirBjmuA80RQTfeA0ibs8nFxLkOiFFdWuiHkS2Cn3ifKms/tQBRU86VlR6ZVuUSdAO6DqetUAyDZw+7X7OO4z7xDEfnuwivtfwKDnRpcOEkEOq7XqHXEzCzxGnrZuO3I47jLhcFBM6AqXIR1JtoaP81+aQwF9/odke9S9IuhOMATHxt7DPst6NEgBI37N3g7lvQyQFaWlgjNbj8cK+GSLrG69r5dfJlWSLzqWu9Xedehwq5+PAQN+FlHomr2ac9AO9+IAxvKfx6/n8ZuCsWXdJAnpeYjBXe1e3LnZt9Dzq4PBtSoN93WmSZjmkG8TdFDCuYVs0DsKXDi3VIf1LnSdyoT95kmAaDAagQ/QFBgx9lASdHdPb4enwFBnwUsvYuQW3hD3UJjBOeguLibLqjDFNkjW+gK0Iyck0sqr+bxg9czC1mFrMHmqA+Yt9sNsFuOAaPOJq3zFfPt9h3u3oPwiCTQHpcgQxaSI2mPzQyoHFLSsziLrmbgi0DTokiXU2PXk5GzepDNkE/2v1dhsgogtHGG0yq3cFb3YL8y5LC1NsZWXKnuiWJhaM7C6x2GweVOBvvdlu5fMPLRiWJQTwlddYypxW0sFKvpzOgcG/P7Lk0Q==
+api: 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
 sidebar_class_name: "get api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -24,32 +24,38 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Real-time team updates (SSE)"}
-></Heading>
+>
+</Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/admin/teams/stream"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Stream of events related to user and company lifecycle.
+
+
+Server-sent events (event name `message`) with JSON `{event_type, entity_id, entity_name}`; a HEARTBEAT is sent about every 20 seconds. Effective access is owner, admin and superadmin.
 
 <ParamsDetails
   parameters={undefined}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./real-time-team-updates-sse.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./real-time-team-updates-sse.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

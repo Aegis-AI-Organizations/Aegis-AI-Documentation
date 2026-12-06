@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"Script shell","content":{"text/x-shellscript":{"schema":{"type":"string"}}}},"400":{"description":"Token manquant ou ne commençant pas par `ag_`"}}}

@@ -8,8 +8,8 @@
 | **Attack path**          | A chain of relationships in the Neo4j graph from an entry point to a sensitive asset.                              |
 | **Brain**                | Python core service: gRPC business logic, Temporal orchestration, persistence, reporting.                          |
 | **Company / Tenant**     | A customer organization. The isolation unit; identified by `company_id`.                                           |
-| **Deployment token**     | One-time, per-company credential (`ag_<43+ URL-safe chars>`) used only for first agent registration.               |
-| **Digital twin**         | An isolated sandbox replica of (part of) the customer topology, built per scan. All offensive traffic targets it.  |
+| **Deployment token**     | Per-company credential (`ag_<43+ URL-safe chars>`), displayed once, reusable for agent registration until rotation/revocation. |
+| **Digital twin**         | Disposable replica of part of the customer topology; intended offensive target. Isolation and fidelity depend on deployment. |
 | **Evidence**             | Technical proof attached to a vulnerability (`payload_used`, `loot_data` JSONB).                                   |
 | **Finding**              | A candidate or confirmed vulnerability produced by a worker or the Agent Crew.                                     |
 | **Fixer Worker**         | Go worker that turns confirmed findings into remediation proposals (PR-style, non-destructive).                    |
@@ -17,7 +17,7 @@
 | **GitOps / App-of-Apps** | Deployment model where Argo CD syncs the cluster from Git; a root Argo CD application manages child apps.          |
 | **Heartbeat**            | Periodic `POST /api/agents/{id}/status` call that keeps an agent shown as active.                                  |
 | **Ingest Worker**        | Rust worker that normalizes agent telemetry batches into backend records.                                          |
-| **KEDA**                 | Event-driven autoscaler used to scale worker deployments on queue / workflow demand.                               |
+| **KEDA**                 | Event-driven autoscaler; effective worker scaling requires suitable ScaledObjects, metrics and workload settings. |
 | **Ledger**               | Append-only record of token debits/credits per company; backs balance and usage views.                             |
 | **Loot**                 | Data extracted from a target during exploitation, stored as sanitized evidence.                                    |
 | **mTLS**                 | Mutual TLS. Both client and server present and validate certificates (Gateway ↔ Brain).                           |
@@ -29,7 +29,7 @@
 | **Proto**                | The `Aegis-AI-Proto` repository: the single source of truth for gRPC contracts.                                    |
 | **Refresh token**        | HTTP-only cookie used to rotate the JWT access token; revocable server-side.                                       |
 | **Saga / Workflow**      | A durable Temporal workflow; survives pod restarts and network partitions.                                         |
-| **Sandbox / War-room**   | The ephemeral Kubernetes namespace (`aegis-war-room-<scan-id>` / `sandbox-*`) hosting a digital twin.              |
+| **Sandbox / War-room**   | The ephemeral Kubernetes namespace (`aegis-war-room-<scan-id>`) hosting a digital twin.              |
 | **Scan**                 | One penetration-testing execution against a digital twin. Has status, findings, evidence, and a PDF report.        |
 | **SSE**                  | Server-Sent Events. One-way stream from Gateway to Dashboard for live scan / team updates.                         |
 | **Temporal**             | Workflow engine that makes scan orchestration durable and retriable.                                               |

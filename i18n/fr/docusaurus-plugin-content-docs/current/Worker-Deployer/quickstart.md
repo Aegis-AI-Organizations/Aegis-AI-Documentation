@@ -26,9 +26,7 @@ Champs de fidélité de topologie supportés :
 | Sécurité               | `security_context`, `pod_security_context`                                                       |
 | Politique de readiness | `required: true` fait échouer la création de sandbox si le workload n'est jamais prêt            |
 
-Gérés ailleurs : restauration de dump de base de données (activités de seeding
-Brain), réponses d'API externes riches / capture de trafic (runtime du mock
-externe), virtual hosts ingress/TLS (manifests infra).
+Géré ailleurs : virtual hosts ingress/TLS (manifests infra). Brain orchestre le seeding des bases, mais ce worker l'exécute (`SeedTargetDatabases`, PostgreSQL uniquement ; seed synthétique par défaut, assainissement au mieux, anonymisation non garantie). Le runtime du mock externe fournit des réponses d'API externes riches et la capture de trafic. Des archives d'images peuvent être importées, des bundles de debug produits, et des quotas par scan et une LimitRange sont appliqués. La version `main` actuelle ajoute un profil de ressources `jvm` pour les workloads à image simple.
 
 ## Fixtures d'exemple
 
@@ -61,7 +59,7 @@ scripts/sandbox_smoke.sh --scan-id smoke-sqli-001 --cleanup
 ```
 
 Le script refuse de supprimer les namespaces ne commençant pas par
-`aegis-war-room-`.
+`aegis-war-room-`. Il vérifie que le JSON est syntaxiquement valide et tolère les échecs d'attente de readiness : ce n'est donc pas une validation complète de la topologie ni de la disponibilité.
 
 ## Ce à quoi ressemble un bon résultat
 
@@ -83,5 +81,4 @@ kubectl logs -n aegis-war-room-smoke-sqli-001 deploy/vulnerable-webapp
 kubectl get events -n aegis-war-room-smoke-sqli-001 --sort-by=.lastTimestamp
 ```
 
-`ImagePullBackOff` signifie que l'image de l'app vulnérable référencée par la
-fixture doit être publiée ou retaguée.
+`ImagePullBackOff` peut venir d'une image non publiée à publier ou retaguer, mais aussi d'identifiants de registre, d'une faute de tag ou de l'accès réseau.

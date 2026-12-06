@@ -94,19 +94,18 @@ pytest -q
   persistés par le Brain.
 
 Si Temporal est injoignable, le conteneur quitte (mode worker). Si Ollama est
-injoignable, `run_crew_pentest` retourne un échec contrôlé avec un code d'erreur
-clair. Voir [architecture.md](./architecture.md) pour la matrice d'erreurs
-complète.
+injoignable, `run_crew_pentest` retourne `COMPLETED` avec un code d'erreur de repli et aucun nouveau finding Crew : vérifiez `error_code` et le rapport, pas seulement le statut. Voir [architecture.md](./architecture.md) pour le détail.
+
+Le mode par défaut du code source est `cli` ; l'image Docker utilise `worker`. Un lancement Docker en CLI exige des endpoints de modèles explicitement joignables, et les adresses `.svc.cluster.local` ne se résolvent que dans le cluster. Une installation locale exige Nmap ; l'image de `main` l'embarque.
 
 ---
 
 ## Déploiement en production
 
 L'image est publiée sur `ghcr.io/aegis-ai-organizations/aegis-ai-agent-crew`
-comme paquet GHCR **public**, afin que les nouveaux clusters puissent la tirer
-sans dépendre du cache d'image local au nœud ni d'`imagePullSecrets`.
+sur GHCR. La visibilité du paquet, la réussite de la publication, le tag réellement déployé, la santé du déploiement et la réconciliation Argo CD ne sont pas vérifiés ici ; contrôlez-les avant de compter sur des pulls sans `imagePullSecrets`.
 
-- **Épingler un tag de release immuable** (ex. `v2.0.8`) dans les manifests
+- **Épingler un tag de release** (un tag versionné n'est pas intrinsèquement immuable ; préférez un digest) (ex. `v2.0.8`) dans les manifests
   Kubernetes de production. Ne jamais déployer `latest`.
 - Valeurs par défaut runtime : `CREWAI_MODE=worker`,
   `CREWAI_TASK_QUEUE=CREWAI_TASK_QUEUE`,

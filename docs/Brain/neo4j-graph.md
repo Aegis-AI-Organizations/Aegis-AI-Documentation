@@ -1,37 +1,34 @@
 # Neo4j Topology Graph
 
-Neo4j stores infrastructure and security relationships that are easier to analyze as a graph than as isolated rows.
+Neo4j stores the infrastructure topology discovered by agents, where relationships are easier to analyze as a graph than as isolated rows. The graph is written by the Ingest worker from the topology payload an agent uploads.
 
-## Graph Purpose
+## Implemented schema
 
-- Represent hosts, containers, services, images, namespaces, vulnerabilities, and evidences.
-- Connect agent-discovered topology with scan findings.
-- Support attack-path and impact analysis.
-- Provide context for remediation and report generation.
+| Node | Description |
+| --- | --- |
+| `Host` | Machine discovered by an agent |
+| `Container` | Runtime workload on a host |
+| `Process` | Process observed on a host or in a container |
+| `Network` | Container network |
+| `Route` and `RouteEndpoint` | Observed network routes and their endpoints |
+| `DatabaseSchema` | Database metadata discovered by active introspection |
 
-## Typical Nodes
+| Relationship | Meaning |
+| --- | --- |
+| `RUNS_CONTAINER` | Host runs a container |
+| `RUNS_PROCESS` | Host or container runs a process |
+| `CONNECTED_TO` | Container attached to a network |
+| `DEPENDS_ON` | Dependency between workloads |
+| `ROUTE_FROM`, `ROUTE_TO` | Route endpoints |
+| `USES_DATABASE` | Workload uses a database schema |
 
-| Node            | Description                                |
-| --------------- | ------------------------------------------ |
-| `Company`       | Tenant owner of the graph data             |
-| `Agent`         | Deployed infrastructure probe              |
-| `Host`          | Machine or node discovered by an agent     |
-| `Container`     | Runtime workload                           |
-| `Service`       | Exposed service or application endpoint    |
-| `Scan`          | Pentest execution                          |
-| `Vulnerability` | Security finding linked to a scan or asset |
+Company, agent, scan and vulnerability nodes, and relationships such as `OWNS`, `FOUND` or `EVIDENCED_BY`, are **not** part of the current ingestion schema. Findings live in PostgreSQL.
 
-## Typical Relationships
+## How the graph is used
 
-| Relationship   | Meaning                           |
-| -------------- | --------------------------------- |
-| `OWNS`         | Company ownership boundary        |
-| `OBSERVED`     | Agent observed an asset           |
-| `RUNS`         | Host runs container or service    |
-| `EXPOSES`      | Workload exposes an endpoint      |
-| `FOUND`        | Scan found a vulnerability        |
-| `EVIDENCED_BY` | Vulnerability has technical proof |
+- The Gateway reads the topology directly from Neo4j for the Dashboard.
+- The graph-driven scan workflow selects targets from it and builds the sandbox topology from it (bounded route-path ranking, not unrestricted attack-path analysis).
 
-## Operational Rule
+## Tenant scoping
 
-Graph data must never bypass tenant scoping. Every query that materializes graph data for the Dashboard, reports, or workers must be constrained by company context.
+Nodes carry tenant properties (`companyId` in Neo4j, `company_id` in SQL and workflows), and identifiers are scoped by company or agent. Every query that materializes graph data for the Dashboard, reports or workers must filter by company context. Treat this as a rule each query must apply, not a property the database enforces on its own.

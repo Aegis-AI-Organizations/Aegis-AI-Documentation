@@ -1,31 +1,27 @@
-# Télémétrie Worker Deployer
+# Télémétrie du worker Deployer
 
-Le Worker Deployer rapporte le cycle de vie de chaque sandbox qu'il gère. Sa
-valeur opérationnelle est une infrastructure traçable et proprement détruite.
+Le worker Deployer rend compte du cycle de vie de chaque sandbox qu'il gère.
 
 ## Signaux à suivre
 
-| Signal                           | Objectif                                                                        |
-| -------------------------------- | ------------------------------------------------------------------------------- |
-| Requêtes de création de sandbox  | Volume d'appels `CreateSandbox` depuis les workflows Brain                      |
-| Cycle de vie du namespace        | `aegis-war-room-<scan_id>` créé / prêt / supprimé                               |
-| Readiness des workloads          | Deployment/StatefulSet disponible vs échoué, par workload                       |
-| Échecs de workload `required`    | Création de sandbox interrompue car un workload requis n'est jamais devenu prêt |
-| Application des network policies | Egress default-deny et services mock externes en place                          |
-| Résultat du teardown             | Namespace supprimé, ou erreurs de cleanup tolérées pour ressources absentes     |
-| Durée                            | Temps de la requête à l'endpoint joignable ; temps de teardown                  |
+| Signal | Rôle |
+| --- | --- |
+| Demandes de création | Volume d'appels `CreateSandbox` des workflows Brain |
+| Cycle de vie du namespace | `aegis-war-room-<scan_id>` créé, prêt, supprimé |
+| Disponibilité des workloads | État par workload |
+| Échecs de workloads `required` | Création abandonnée car un workload requis n'est jamais devenu prêt |
+| Application des network policies | Egress refusé par défaut et services de mock externes en place |
+| Résultat du nettoyage | Namespace supprimé ou conservé |
+| Durée | Délai jusqu'à un endpoint joignable ; délai de suppression |
 
-## Vocabulaire de statut
+## Vocabulaire des statuts
 
-Les mises à jour de statut de déploiement distinguent : `pending`, `ready`,
-`failed`, `deleted`.
+Les états par workload sont `deployed`, `ready`, `not_ready` et `skipped`. Le nettoyage renvoie `CLEANED` ou `RETAINED`.
 
-## Règles opérationnelles
+## Règles d'exploitation
 
-- La création et le teardown de ressources sont idempotents ; les retries ne
-  dupliquent ni n'orphelinent de ressources.
-- Le teardown tolère les ressources déjà absentes.
-- Les erreurs sont actionnables : image pulls non résolues, mounts refusés et
-  échecs de scheduling sont remontés plutôt que retentés aveuglément.
-- Les namespaces de sandbox ne sont jamais supprimés que s'ils commencent par
-  `aegis-war-room-`.
+- Le nettoyage tolère les ressources déjà absentes et ne supprime que les namespaces commençant par `aegis-war-room-`.
+- La création comporte plusieurs étapes et ne s'annule pas seule : un échec peut laisser des ressources, et Brain tente le nettoyage. Ne supposez pas que les retries n'orphelinent jamais de ressources.
+- Demander la suppression d'un namespace n'attend pas sa disparition.
+- `RETAIN_WAR_ROOM_NAMESPACES` conserve les namespaces pour le débogage, et des bundles de debug peuvent être produits.
+- Une disponibilité partielle est possible ; vérifiez l'état de chaque workload.

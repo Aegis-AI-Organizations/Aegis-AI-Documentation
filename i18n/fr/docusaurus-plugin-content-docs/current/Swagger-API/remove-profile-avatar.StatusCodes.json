@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"Avatar supprimé","content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string"}},"title":"MessageResponse"}}}},"500":{"description":"Échec de la mise à jour"}}}

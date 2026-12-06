@@ -1,0 +1,69 @@
+---
+id: download-agent-install-script
+title: "Télécharger le script d’installation de l’agent"
+description: "Renvoie un script d’installation Linux/systemd généré qui intègre le token fourni. Le handler vérifie seulement que le token n’est pas vide et commence par `ag_` ; il ne l’authentifie pas."
+sidebar_label: "Télécharger le script d’installation de l’agent"
+hide_table_of_contents: true
+hide_title: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Télécharger le script d’installation de l’agent"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/install.sh"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Renvoie un script d’installation Linux/systemd généré qui intègre le token fourni. Le handler vérifie seulement que le token n’est pas vide et commence par `ag_` ; il ne l’authentifie pas.
+Le token circule dans l’URL et est écrit dans du texte shell exécutable : n’utilisez que des tokens légitimes, gardez l’URL secrète et inspectez le script avant de l’exécuter.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./download-agent-install-script.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./download-agent-install-script.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./download-agent-install-script.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+

@@ -1,77 +1,55 @@
-# Configuration du Service de Messagerie & Routage
+# Configuration du service e-mail et du routage
 
-Ce document décrit comment configurer, mettre à jour et gérer les services de messagerie sortants (transactionnels) et entrants (redirections) pour Aegis AI.
+Cette page décrit comment Brain envoie les e-mails (invitations et messages d'activation) et comment le routage entrant peut être géré. Les noms de fournisseurs, quotas et le routage Cloudflare sont des **exemples gérés par l'opérateur** : le dépôt n'établit pas quel fournisseur, quels alias ou quelles boîtes sont actuellement actifs.
 
 ---
 
-## 1. Variables d'Environnement (SMTP Sortant)
+## 1. Comment Brain choisit un transport
 
-Le composant `brain` gère l'envoi d'e-mails (tels que les invitations d'équipe et les notifications) en utilisant les paramètres SMTP standards. En production, ces variables sont chargées depuis le secret Kubernetes `aegis-env`.
+Au démarrage, la fabrique d'e-mail choisit un transport dans cet ordre :
 
-| Nom de la Variable         | Description                                                    | Valeur par défaut / Exemple                             |
-| :------------------------- | :------------------------------------------------------------- | :------------------------------------------------------ |
-| `ONBOARDING_EMAIL_ENABLED` | Active ou désactive les fonctionnalités d'envoi d'e-mails.     | `true`                                                  |
-| `SMTP_HOST`                | Adresse de l'hôte du fournisseur SMTP.                         | `smtp.resend.com`                                       |
-| `SMTP_PORT`                | Port du fournisseur SMTP.                                      | `587`                                                   |
-| `SMTP_USERNAME`            | Nom d'utilisateur pour l'authentification SMTP.                | `resend` (Pour Resend, toujours textuellement `resend`) |
-| `SMTP_PASSWORD`            | Mot de passe ou clé API pour l'authentification.               | `re_123456789...` (Votre clé API Resend)                |
-| `SMTP_USE_TLS`             | Active la connexion sécurisée via STARTTLS.                    | `true`                                                  |
-| `SMTP_FROM_EMAIL`          | Adresse d'expédition validée (doit correspondre aux SPF/DKIM). | `onboarding@aegis-ai.fr`                                |
+1. Si `AEGIS_EMAIL_API_KEY` est défini, elle utilise l'**API e-mail HTTP** (`AEGIS_EMAIL_API_URL`), quel que soit l'environnement.
+2. Sinon, si l'environnement est `production`, elle **lève une erreur**.
+3. Sinon elle bascule sur **SMTP** (Mailpit en développement local).
 
-### Procédure de modification des paramètres SMTP (Moins de 5 minutes)
+| Variable | Description |
+| :--- | :--- |
+| `AEGIS_EMAIL_API_KEY` | Clé d'API du fournisseur e-mail HTTP ; sa présence sélectionne le transport HTTP |
+| `AEGIS_EMAIL_API_URL` | Endpoint de l'API e-mail HTTP |
+| `FRONTEND_BASE_URL` | URL de base utilisée pour construire les liens d'activation |
+| `ONBOARDING_EMAIL_ENABLED` | Active les e-mails d'onboarding ; la valeur par défaut du code est `false`, définissez-la explicitement |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Connexion SMTP de repli |
+| `SMTP_USE_TLS` | À `true`, la connexion utilise `SMTP_SSL` (TLS implicite), **pas** STARTTLS |
+| `SMTP_FROM_EMAIL` | Présent dans la configuration et les manifests, mais la fabrique inspectée ne le transmet pas au service |
 
-1. Modifiez le fichier `.env` dans le dépôt `Aegis-AI-Infra` avec les nouvelles coordonnées SMTP.
-2. Injectez les variables locales dans le secret Kubernetes du cluster :
+L'expéditeur effectif est la valeur par défaut du service, `Aegis AI Team <team@aegis-ai.fr>`. Modifier `SMTP_FROM_EMAIL` ne le change pas. Le port 587 avec STARTTLS n'est pas ce que fait `SMTP_USE_TLS=true`.
+
+### Modifier les paramètres d'envoi
+
+1. Mettez à jour les valeurs dans le fichier d'environnement `Aegis-AI-Infra` ou le secret Kubernetes qui alimente `brain-mvp`.
+2. Redémarrez le déploiement :
    ```bash
-   ./scripts/setup-env.sh mvp
+   kubectl rollout restart deployment/brain-mvp -n aegis-system
    ```
-3. Effectuez un redémarrage progressif du composant `brain` :
-   ```bash
-   kubectl rollout restart deployment brain-mvp
-   ```
+
+Ne relancez pas `./scripts/setup-env.sh mvp` uniquement pour changer des identifiants e-mail. Ce script est un bootstrap large et mutant : il régénère aussi les certificats, installe des contrôleurs, modifie l'état de synchronisation, exécute des étapes de schéma et de base et recrée le Job de seed.
+
+### Écart de configuration connu
+
+L'API e-mail HTTP utilise HTTPS (TCP 443), mais la règle d'egress explicite de Brain vers l'extérieur dans la network policy ne liste que SMTP sur TCP 587. Vérifiez l'egress effectif avant de vous appuyer sur le fournisseur HTTP dans le cluster.
 
 ---
 
-## 2. Routage d'E-mails Cloudflare (Entrant)
+## 2. Courrier entrant (exemple Cloudflare Email Routing)
 
-Tous les e-mails entrants envoyés à `@aegis-ai.fr` sont interceptés par Cloudflare et redirigés vers des adresses personnelles sans héberger de serveur de messagerie.
+Le courrier entrant peut être redirigé par Cloudflare Email Routing sans serveur de messagerie. Son activation, ainsi que les alias et boîtes de destination, se configurent dans Cloudflare et ne sont pas vérifiables depuis le dépôt.
 
-### Modifier les adresses de redirection ou les alias
-
-Pour modifier les cibles de redirection (par exemple, rediriger `team@aegis-ai.fr` vers un autre administrateur) :
-
-1. **Connectez-vous** au tableau de bord Cloudflare et sélectionnez la zone **`aegis-ai.fr`**.
-2. Cliquez sur **Email** > **Email Routing** dans le menu de gauche.
-3. **Ajoutez la nouvelle adresse de destination** dans l'onglet **Destination addresses** si elle n'est pas encore validée. Validez-la en cliquant sur le lien reçu dans l'e-mail de confirmation.
-4. Revenez sur l'onglet **Routes**, cliquez sur **Modifier** en face de l'adresse personnalisée `team` et mettez à jour l'adresse de destination avec la nouvelle adresse validée.
-5. Cliquez sur **Enregistrer**.
+Pour changer une destination, vérifiez la nouvelle adresse dans la page **Email Routing** de la zone, puis modifiez la route et enregistrez.
 
 ---
 
-## 3. Quotas & Limites des Forfaits Gratuits
+## 3. Quotas et changement de fournisseur
 
-### Resend (Forfait Gratuit)
+Les quotas, la rétention et les limites de routage évoluent et relèvent de la documentation actuelle du fournisseur. Ne vous fiez pas à des chiffres copiés ici.
 
-- **Limite mensuelle** : 3 000 e-mails par mois.
-- **Limite journalière** : 100 e-mails par jour.
-- **Validation de domaine** : Obligatoire (via les enregistrements CNAME pour DKIM et MX/TXT pour le sous-domaine de rebond `bounces`).
-
-### Routage d'E-mails Cloudflare (Gratuit)
-
-- **Limites** : Nombre d'adresses de redirection et de messages redirigés illimités.
-- **Stockage des données** : Aucun stockage (les e-mails sont transférés en direct et ne sont pas conservés sur Cloudflare).
-
----
-
-## 4. Changer de Fournisseur de Messagerie (ex: Resend vers Brevo / SendGrid)
-
-Pour changer de fournisseur SMTP sortant, modifiez la zone DNS dans Cloudflare et mettez à jour les variables :
-
-1. **Générez les enregistrements SPF et DKIM** depuis le tableau de bord de votre nouveau fournisseur.
-2. **Ajoutez les enregistrements** dans le DNS Cloudflare (en supprimant les anciennes lignes Resend).
-3. **Mettez à jour les identifiants SMTP** dans vos variables d'environnement `.env` (ex: modifiez `SMTP_HOST` par `smtp-relay.brevo.com` ou `smtp.sendgrid.net`).
-4. **Mettez à jour le secret** et redémarrez le brain :
-   ```bash
-   ./scripts/setup-env.sh mvp
-   kubectl rollout restart deployment brain-mvp
-   ```
+Pour changer de fournisseur, ajoutez d'abord les enregistrements SPF et DKIM du nouveau fournisseur, mettez à jour les identifiants, vérifiez que la livraison fonctionne, et seulement ensuite retirez les anciens enregistrements DNS. Les supprimer d'abord peut interrompre la livraison. Aucune durée n'est garantie pour cette opération.

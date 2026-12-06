@@ -6,6 +6,7 @@
     "docusaurus": "NODE_OPTIONS='--dns-result-order=ipv4first' docusaurus",
     "start": "NODE_OPTIONS='--dns-result-order=ipv4first' docusaurus start",
     "build": "NODE_OPTIONS='--dns-result-order=ipv4first' docusaurus build",
+    "build:local": "DOCS_USE_COMMITTED_CONTENT=true npm run build",
     "swizzle": "docusaurus swizzle",
     "deploy": "NODE_OPTIONS='--dns-result-order=ipv4first' docusaurus deploy",
     "clear": "docusaurus clear",
@@ -16,7 +17,7 @@
     "test:run": "vitest run",
     "coverage": "vitest run --coverage",
     "typecheck": "tsc",
-    "gen-api-docs": "docusaurus gen-api-docs all",
+    "gen-api-docs": "node scripts/localize-openapi.mjs && docusaurus clean-api-docs all && docusaurus gen-api-docs all",
     "clean-api-docs": "docusaurus clean-api-docs all"
   },
   "dependencies": {
@@ -39,6 +40,7 @@
     "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^16.3.0",
     "@vitest/coverage-v8": "^3.2.4",
+    "js-yaml": "4.1.1",
     "jsdom": "^26.1.0",
     "typescript": "~5.6.2",
     "vitest": "^3.2.4"

@@ -1,11 +1,11 @@
 ---
 id: generate-presigned-upload-url-user
 title: "Generate presigned upload URL (User)"
-description: "Requires User JWT."
+description: "Requires a user JWT only; no permission scope is checked. The object key is prefixed with the company."
 sidebar_label: "Generate presigned upload URL (User)"
 hide_title: true
 hide_table_of_contents: true
-api: eJydVttuGzcQ/ZXBBihsQRcnQV/0VCV1XBdJa9hyCjQKAmp3tGLMJTckV7YiGOgfFCj61D4U/Yv+VfsJPbNcKYqd9KF+sbgk53LOmRlusoJD7nUdtbPZODvnd432HOgysKdvf5gOs34WVRmy8avszKi4cL7KXvezWnlVcWQvO5vMYoHrteeFvsEVLcbeNezXWIR8yZXKxpssrms5FqLXtsxu+3e8f9/+UIYKxJBH59eULNIBD8thn9RKReVDn3ilC7Y5H2a3CAYB184GDuLj0dGR/PvY8uX5cyrZsleRC4SUOxvZRjmo6troXMnB0dsgpzf3I3bztwgIF2vvavZRJ1+NN59MKx1/k1D5xD7f1ILyG23vb8uuqmojnx5+WWW36a+fAe6lK/C15DYSFZdYjFStRwFYqZJHTW2cKgYSFmBnv9ry0waaLWOsw3gkV4aKSx2GSo+yuyyceVc0uSzo2K60d7YCVHQwfX5BD4ePiS1EkHMB7Pv7lmHYuFyZpQvxvtXnskVf84qNq1uDHxlfaUXfldreENzfrBOvgfPG67huU3jCyrOfNJL1q9f72xfCViJk/9AOWAluK0NZz9tD+JJ+PIOkFaSQQe73wp7kOYdAU3fFljzHxlsuaL6mkYITJIyYM2FHA5XWp44tdRPBlyandALJXas1Tc5O71l/QP/88fuff//1M+2OP4UyvTOEYrMsl2Z2ZqdLpl7vrslej7CO2FvqcjmALqU6FcqCQNCSIahW1mTUGtWMzfZwMuMWC7ZBr5jy9Zx9wbJkqrsaH87saUT1OSm0QC3U3KfG6oUGACrBEh2FXNmP3fVp1Rgptbk2YIc0Ss0YXUq99imyqghBQq7CPGraAk+NA7Ykqa3WRhhK2g8eCEC//QRQPNMLHYJszWxPwGiiq6Sa6Qxm4Bz3e70xTb0uS2QrZitnNSoD+fuSB4jUMG1F0wYeqHbX7BOjU65qlJGha+evFsZdSxDiarr0rCKd7uUhnjppRM6XVou4gZZbhNbz05fHVKBXEd8AlTwmD6HmXCuj32MpToQUwxy3jo7hwddeg4fzJ5On4uRFixRVjYl6gJalUCzOl8rq9wkoutZxSaVXtkGaBOmAroOLBkhOikqDje7fk4QxemfMh4edx2caFiUmOnFoFrJoc3vRIRdb3aNbhqaqE7mJO0LPFMGERKAkeUWqKXSU39rsE/jrL3SxRf0LkuIEY13Lndmdqru+AgDpR/ZuMPVNiKQgLQ2MUXk8ntmHQ0R95nWlMBzElESLwqVU+V2hHoSl83FgIO9CUn0kty641Q/04oMOcUvjN9Pp2cBZs05BAnpeoDcvt6bOXUxVtOt7MPi4DYN9lTRJFzmkG8TcMWBc42xROwhfCrRU+/QvdN6SC/3JlRamwWAAOkRfXqbfSwnQ2TE9Hh4NjxABRqB0nXNwSxfRNy0Yh72ZRUNZpcNoJu3pbrZBctKMurGcIN5xcGzRtJi7aXNnNHRjQcZQBR5lLnX3vtrtod119O85Qd+GdBnzed02xBpjAFrZO3HSDWAZ6kGXklIaWCTj+UCeHId3W+Tmw6j+zOMk9fiIQhuheUk37m/nchqRrzDiJZ9uSErKH8YkxojMKzm12cxV4Etvbm/lc3q9yOQpdFBzg3fDeKFM4P+I8P88YD6TwhWv9x9UK2UaOdTOxZXyWiJqByESYFVgnkmo6ZZ0pjru3br3xhEru/fEyfEUjP0LwraAWA==
+api: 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
 sidebar_class_name: "get api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -24,36 +24,46 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Generate presigned upload URL (User)"}
-></Heading>
+>
+</Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/storage/upload-url"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Requires User JWT.
 
-<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
+
+Requires a user JWT only; no permission scope is checked. The object key is prefixed with the company.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
 <ParamsDetails
   {...require("./generate-presigned-upload-url-user.ParamsDetails.json")}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./generate-presigned-upload-url-user.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./generate-presigned-upload-url-user.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

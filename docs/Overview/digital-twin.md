@@ -1,17 +1,23 @@
 # Digital Twin & Test Targets
 
-Aegis never runs offensive traffic against customer production. Every scan targets
-a **digital twin**: an isolated, disposable replica built from the topology the
-agent discovered.
+The intended offensive test target is a **digital twin**: a disposable replica
+built from the topology the agent discovered, not the customer's production
+system. Isolation depends on the actual namespace, network policies, runtime and
+worker target validation.
 
 ## Why a twin
 
 - Exploitation, loot extraction, and LLM-driven payloads carry risk. Running them
-  against a replica removes blast-radius concerns.
+   against a replica reduces exposure; it does not eliminate escape or egress risks.
 - The twin is reproducible, so a scan can be re-run and compared.
 - The twin is cheap to destroy, so each scan starts clean.
 
 ## Lifecycle
+
+The replica is not a byte-for-byte backup. Private images, credentials, data,
+external dependencies and incomplete discovery can prevent faithful reconstruction.
+Use synthetic data and mocked external services; inspect the rendered workloads,
+egress restrictions and teardown result before using a new environment.
 
 ```mermaid
 flowchart LR

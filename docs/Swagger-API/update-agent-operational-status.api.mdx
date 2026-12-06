@@ -1,11 +1,11 @@
 ---
 id: update-agent-operational-status
 title: "Update agent operational status"
-description: "Sends a heartbeat and telemetry status update. Requires Agent Secret in Authorization header."
+description: "Sends a heartbeat or notifies upload completion. Send `status: UPLOAD_COMPLETE` with `payload_key` (the `object_name` of the uploaded payload) to start ingestion. Requires the agent secret in the Authorization header."
 sidebar_label: "Update agent operational status"
 hide_title: true
 hide_table_of_contents: true
-api: eJy1Vs1uGzcQfhViAxS2oB8nuelU2ZFTF44jSHIKNPaB2h1JjLnkluTKVgQBfYMCRU/toehb9K3aR+g35FqW7bS3+mCRy+H8fPPNDDdZQT53qgrKmqyfTcgUXkixJOnCjGQQ0hQikKaSglsLH2SovairQgbqijH9UCtHXgwWZIKYUO4oCGXEoA5L69RnyXpZW0Gum7WzIBc+63/MorzPrtuZp7x2KqzxdZMdwyw5vozt9RbHlXQSpsn5KGCwgZuqgC7FDlcSsu3MJUeKrB9cTdCaL6mUWX+ThXXFN3xwyiwgObeulAFf6hpatmyDL5MPx7ZY842nunJrArzlI1lVWuUxqN4nz4htnpuys0+Uh0dOfcwScBxw5WxFLijy8Xb6/gVHydQl3zx7cz7Ednx5cXF28Rar4Xj8fozf96en52cXw+x6G//Ynq+s8Unxq6Mj/nmS3v30FcLXeU7ez2ut1xlrANJLWzCs1nMEEd1+1pOV6smYst5GFdte4zVnz63uc1M7DdllCJXv9/hKV9JC+a5UPUg+dmTkbFHnkRxDs1LOmpIJdDA9n4iX3deCDPKUU3GYbdv7mqFY21zqJfx7rvWcj8QbWpG2VVT4SPlKSXGxUOZOwPzdGrr3+DfhNCbo9lm4ywtbzxpi8X4WhfAlLU7vafXtd9Nnfg0izGJqb8gIVEjtDNCfrUVPwggiglMRf+bU+IGNwztZVpr2eZLosGX2z210TwWWyAaMtRicibdI7a1ci8Ho7JkjL8Tfv//2x19//iR24idgt7NajLQ0xJeuzJWZLkm0Wk9VtloC+4CzpVosO2BxLCaTk0CylnDapXrXck1O4DAKJzV2Pifj1YpEvp6RK4i3JCotA2vpXpmzIFAbKwWXRcwKtUVt1FwBK5kQDFb4XJrH5tpiVWtDTs6URiLRftCvtAJdc2gIJEsBJ0FfZkE7NjRIalSZ4EqMOnyXw37xggH69UeA4ki8U97z0ZVpMRh1sGWsmhHUwDjut1p9MXVqsUC0rLa0RgVEraVbUAeeahL3/IqOe1HZW3Ip+VMqK+tA2Fvrbuba3rITbGq6dNx5z/biYEsNiwLlS6OY6EDLzn20fPJhKFDTUtAdUMlDsuArypXU6jO2bISToonCvaEhLLjKKeRhfDw4YSPvIlKirHVQHbQ9icKxbiFN08u9uFVhKRZOmhphClAH6TqY1EByUJQK2Wh+jhPGbUEh7x42Fk8VNLJP4q1F4+BNjO1dg1yIJYKO6+uySslNuRPou0wYnxLIQd4IWRcq8Frp/QT+8jNPooT6V3EUIWNN274yO1Y3PYbH3ffkbGfqao95B2opYIwipf6VedmF1yOnSonpx6rYW9S4SE2iqekDj2kXOhr0LjjUV3xrQpE/4Ivzyof7NH4znY461uh1chLQ0xyde3mvamxDqqJdD4TC19ENcmXipJjkoK5ndUPAuIZsUVkQnwt0IffTP1d5TC74x1ciTJ1OB+lgfiEDWnxgB63pi9fdo+4RPKC54gY1Rm7FBEMwgnHYujJoKKskjGYSpbM0H0E5bkbNeE4Q73IwNOhvRM1cezImmhHBA69EHnkCNve+3p2h3TXp3zOCHg7qUkBiYu/kkQWu7ElcxjEn4uB6KHUEvBtfj7rj5mHS///voDRUAsq1hxbI7b9BZtMM3Y94bDAqaexi0Y+Pnod3BI9AFttsZtLTpdPbLX/G8HD8mMJyJZ2SM54OmM6F8rzGcJ9L7ek/Yj9ooikOxb952nyUZs2MkLrmHZY3tE6vs+01pFK40Xo6OEk2OlO+/nDx2auK5/LuKTJ6P+GJOmteZ6Ut+I6Tt/zCwv9o2MY44vSO3zYZxtmiBng4TzqZI/LxTH8yw6OnXwwNGEeJWKLA+T7S2K442O32H/Kz7iA=
+api: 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
 sidebar_class_name: "post api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -24,36 +24,46 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Update agent operational status"}
-></Heading>
+>
+</Heading>
 
 <MethodEndpoint
   method={"post"}
   path={"/api/agents/{id}/status"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Sends a heartbeat and telemetry status update. Requires Agent Secret in Authorization header.
 
-<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
+
+Sends a heartbeat or notifies upload completion. Send `status: UPLOAD_COMPLETE` with `payload_key` (the `object_name` of the uploaded payload) to start ingestion. Requires the agent secret in the Authorization header.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
 <ParamsDetails
   {...require("./update-agent-operational-status.ParamsDetails.json")}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./update-agent-operational-status.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./update-agent-operational-status.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

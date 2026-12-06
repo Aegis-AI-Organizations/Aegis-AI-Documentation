@@ -1,12 +1,13 @@
 # End-to-End Lifecycle
 
-This page follows one customer from onboarding to a remediated vulnerability, and
-names the service responsible for each step.
+This page describes the intended path from onboarding to findings and remediation
+proposals, and names the responsible services. Scan integration and remediation
+are still in progress; see [Project Status](./project-status.md).
 
 ## 1. Company onboarding
 
 1. An Aegis admin (or the post-payment onboarding flow) creates the company,
-   its owner user, and a one-time **deployment token** — atomically, in Brain.
+   its owner user, and the initial **deployment token** — in Brain.
 2. The owner receives an invitation and activates the account through
    `POST /api/auth/setup-password`. The response returns the clear deployment
    token **once**; only its SHA-256 hash is stored.
@@ -73,13 +74,14 @@ Key points:
 
 - The workflow is **durable**: Temporal replays it across pod restarts, so a
   crashed worker does not lose scan state.
-- Activities are **idempotent** so retries never duplicate tenant data.
+- Activities can be retried; idempotency must be verified for each side effect.
+  Temporal durability alone does not guarantee exactly-once writes.
 - The **Agent Crew** runs three Ollama-backed agents — `Planner` (llama3.1:8b),
   `Guider` (whiterabbitneo), `Executor` (deepseek-coder-v2) — and is
   **non-destructive in V1**: it validates `constraints` and fails before any
   model call if destructive behavior is requested.
-- Offensive traffic reaches only the **Deployer-built digital twin**, never
-  customer production.
+- Offensive traffic must stay within the **Deployer-built digital twin**.
+  Verify target validation and network egress controls for the deployment.
 
 ## 5. Results and reporting
 
@@ -95,8 +97,10 @@ Key points:
 1. A confirmed finding plus context is handed to the **Fixer Worker**.
 2. The Fixer produces a **patch proposal**, preferring pull-request-style changes
    over direct mutation, and records actor, tenant, finding, and generated change.
-3. Nothing is applied automatically; approval stays with the operator through the
-   Dashboard.
+3. This is not a general-purpose automatic correction service. The Fixer contains
+   a SQL-injection patch/validation/PR path, but provider and scanner integration
+   determine whether it is usable. Do not assume a complete Dashboard approval
+   flow or automatic merge into production.
 
 ## 7. Metering and audit
 

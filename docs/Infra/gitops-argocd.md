@@ -46,27 +46,26 @@ scripts/
   teardown-env.sh            # Cluster cleanup
 ```
 
-Each service folder holds an Argo CD `application.yaml` and a `values.yaml`.
-Runtime configuration lives in `values.yaml` and Kubernetes secrets — never in
-Git.
+Each first-party service folder holds an Argo CD `application.yaml` and a `values.yaml`; shared infrastructure also uses upstream charts and manifests. Non-secret configuration is versioned in `values.yaml`; secret values must not be committed. A Deployer worker Application and kind development roots (`dev`) and production roots also exist.
 
 ## Tech stack
 
 | Component       | Technology               | Version                |
 | --------------- | ------------------------ | ---------------------- |
-| Orchestration   | Kubernetes               | 1.28+                  |
+| Orchestration   | Kubernetes               | kind node image `v1.30.4` in dev; verify other versions |
 | GitOps          | Argo CD                  | stable                 |
-| Autoscaling     | KEDA                     | 2.x                    |
+| Autoscaling     | KEDA                     | chart `2.19.0`         |
 | Certificates    | cert-manager             | 1.x                    |
-| Ingress         | Nginx Ingress Controller | —                      |
-| Workflow engine | Temporal                 | Helm 0.x               |
+| Edge routing    | Cloudflare edge proxy (Nginx)  | declared in `cloudflared` manifests |
+| Workflow engine | Temporal                 | chart `0.74.0`         |
 | Database        | PostgreSQL (Bitnami)     | 16                     |
-| Sandbox runtime | gVisor (`runsc`)         | `sandbox-*` namespaces |
+| Sandbox runtime | gVisor (`runsc`), optional | `aegis-war-room-*` namespaces |
 
 ## Bootstrap the MVP environment
 
 ```bash
-# From the Aegis-AI-Infra repository root
+# From the Aegis-AI-Infra repository root. This is a broad, mutating bootstrap
+# (certificates, controllers, sync state, schema and seed steps), not a harmless refresh.
 ./scripts/setup-env.sh mvp
 
 # Access the Argo CD UI
@@ -79,14 +78,14 @@ kubectl -n argocd get secret argocd-initial-admin-secret \
 ```
 
 Public HTTPS access to the MVP is routed through a **Cloudflare Tunnel**
-(`cloudflared`) into the in-cluster reverse proxy, then to the Nginx ingress.
+(`cloudflared`) into the in-cluster edge Nginx reverse proxy, which routes directly to the services; there is no separate ingress-controller hop in the declared configuration. The production bootstrap has an explicit context guard and confirmation. The MVP and production roots describe the same Argo Application: do not apply both as independent installations.
 
 ## Common operations
 
 ```bash
 kubectl get applications -n argocd
 kubectl get pods -n aegis-system
-kubectl logs -n aegis-system deploy/aegis-api-gateway
+kubectl logs -n aegis-system deploy/api-gateway-mvp
 ```
 
 ## Operating rules
@@ -95,5 +94,6 @@ kubectl logs -n aegis-system deploy/aegis-api-gateway
   environments Argo CD manages.
 - Keep secrets in Kubernetes secrets, populated by `scripts/setup-env.sh` from a
   local `.env`, not committed.
+- Auto-sync describes configured reconciliation, not verified live behavior or immediate rollout. The CrewAI worker image declared in current main is `v2.0.86`; this is configuration, not proof of what is deployed.
 - Prefer additive changes to `values.yaml`; review breaking changes across
   dependent services.

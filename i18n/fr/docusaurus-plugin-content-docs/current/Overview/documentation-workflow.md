@@ -8,8 +8,8 @@ qu'il décrit, dans chaque dépôt de service, puis agrégé ici au moment du bu
 
 | Source                             | Ce qu'elle produit                                         | Emplacement                                             |
 | ---------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------- |
-| `docusaurus-plugin-openapi-docs`   | Les 40+ pages de référence REST `Swagger-API/*`            | Générées depuis `openapi.yaml` vers `docs/Swagger-API/` |
-| `docusaurus-plugin-remote-content` | Un fichier par service, récupéré depuis le `main` du dépôt | `docs/<Service>/…` (en) et `i18n/fr/…/<Service>/…` (fr) |
+| `docusaurus-plugin-openapi-docs`   | Référence REST/SSE en anglais et français | Contrat `openapi.yaml`, textes français `openapi.fr.json` |
+| `docusaurus-plugin-remote-content` | Fichiers sélectionnés depuis le `main` du propriétaire | `docs/<Service>/…` (en) et `i18n/fr/…/<Service>/…` (fr) |
 | Pages écrites à la main            | Tout le reste (Vue d'ensemble, quickstarts, guides…)       | Commitées directement dans `docs/` et `i18n/fr/…`       |
 
 ### Fichiers synchronisés à distance
@@ -21,16 +21,15 @@ Aujourd'hui il s'agit surtout de l'`architecture.md` de chaque service (plus
 `infrastructure-keda.md` pour Infra).
 
 :::warning
-Le plugin distant **écrase les copies locales à chaque build**. Éditer un fichier
+Le plugin distant **écrase les copies locales lors des builds normaux**. Éditer un fichier
 synchronisé à distance dans ce dépôt n'a aucun effet durable — modifiez-le dans le
 dossier `docs/{en,fr}/` du dépôt de service propriétaire. Les copies commitées ici
 sont en fait un cache.
 :::
 
-`Aegis-AI-Agent-Crew` n'est actuellement **pas** synchronisé (ses `docs/` ne sont
-pas publics sur `main`) ; ses pages du portail sont maintenues à la main jusqu'à
-ce que les deux blocs commentés de `docusaurus.config.ts` puissent être
-réactivés.
+`Aegis-AI-Agent-Crew` n'est actuellement **pas** synchronisé : ses deux blocs de
+plugin sont commentés dans `docusaurus.config.ts`. Ses pages sont maintenues à
+la main ; réactiver les imports nécessite de vérifier les sources et leur publication.
 
 ## Structure du dépôt
 
@@ -62,9 +61,10 @@ Aegis-AI-Documentation/
    dépôt du service. À la fusion sur `main`, `docs-sync.yml` déclenche un rebuild
    du portail (voir [Pipeline CI/CD](./ci-cd.md)). Ajoutez le fichier au bloc de
    ce service dans `docusaurus.config.ts` s'il est nouveau.
-3. **Référence API** — éditez `openapi.yaml`, puis régénérez :
+3. **Référence API** — éditez `openapi.yaml` et le dictionnaire français
+   `openapi.fr.json`, puis régénérez les deux langues :
    ```bash
-   npm run clean-api-docs all && npm run gen-api-docs all
+    DOCS_USE_COMMITTED_CONTENT=true npm run gen-api-docs
    ```
 
 ## Internationalisation
@@ -78,7 +78,10 @@ La locale par défaut est `en` ; `fr` est une traduction complète.
   squelettes `code.json`, `navbar.json`, `footer.json` et `current.json` ;
   remplissez les valeurs `message`. Les traductions existantes sont préservées à
   la ré-exécution.
-- La référence API est en anglais uniquement, par choix.
+- La référence API est générée dans les deux langues. `operationId`, routes,
+  noms de champs JSON, valeurs d'énumération et exemples de payloads ne sont pas
+  traduits. Le générateur refuse les textes sans traduction plutôt que de publier
+  silencieusement une version anglaise.
 
 ## Développement local
 
@@ -91,4 +94,16 @@ npm run serve                 # servir le site construit
 ```
 
 `npm run build` effectue des requêtes réseau en direct pour chaque entrée
-remote-content ; un 404 sur l'une d'elles fait échouer le build.
+remote-content ; un 404 sur l'une d'elles fait échouer le build. Les fichiers
+importés sont conservés pour les vérifications après build ; un prochain build
+normal peut toujours les remplacer depuis le `main` distant.
+
+Pour prévisualiser des changements avant leur arrivée sur `main`, arrêtez le
+serveur de développement, recopiez les fichiers FR/EN vérifiés des dépôts
+propriétaires dans leurs snapshots existants du portail, puis lancez
+`npm run build:local` et `npm run serve`. Ce build explicite conserve les snapshots,
+sans téléchargement ni suppression après build. Ce n'est pas la commande de publication.
+
+Fusionnez d'abord les sources propriétaires, puis utilisez un build normal du
+portail pour vérifier l'intégration distante réelle. Modifier seulement un
+snapshot ne constitue toujours pas une correction durable.
