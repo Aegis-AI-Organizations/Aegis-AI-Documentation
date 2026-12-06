@@ -1,28 +1,36 @@
-# Télémétrie du Dashboard
+# Données opérationnelles du Dashboard
 
-Le Dashboard se concentre pour l'instant sur l'état opérationnel de l'API plutôt
-que sur de l'analytics côté client.
+Le Dashboard affiche l'état du backend plutôt qu'un service analytique générique
+distinct. Les vues disponibles dépendent du rôle authentifié.
 
-## Signaux visibles par l'utilisateur
+| Vue | Source / comportement |
+| --- | --- |
+| Agents | `GET /api/agents/status` ; résumé chargé au montage, pas après chaque heartbeat |
+| Scans | API de liste/détail, flux SSE et polling toutes les 2,5 secondes |
+| Vulnérabilités et preuves | API de vulnérabilités des scans et de preuves |
+| Topologie | API de graphe et flux d'événements de topologie |
+| Rapports | Endpoint de téléchargement PDF |
+| Facturation | Solde, ledger et statistiques de consommation |
+| Administration | Gestion des utilisateurs/entreprises et entrées d'audit enregistrées |
 
-| Signal                                  | Source                                                                           |
-| --------------------------------------- | -------------------------------------------------------------------------------- |
-| Compteurs d'agents et dernier heartbeat | `GET /api/agents/status`                                                         |
-| Liste des scans et statuts              | `GET /api/scans`, flux SSE de scan                                               |
-| Détails de vulnérabilité                | `GET /api/scans/{id}/vulnerabilities`, `GET /api/vulnerabilities/{id}/evidences` |
-| Solde et ledger de facturation          | Routes de l'API de facturation                                                   |
-| Activité d'audit                        | Route d'audit admin                                                              |
+Le SSE met à jour l'état local des hooks ; ne présumez ni une synchronisation
+continue d'un store global de scans Zustand, ni un flux arbitraire de logs workers.
+Rechargez le résumé des agents pour actualiser compteurs et dernières remontées.
 
-## Logging frontend
+## Risque de journalisation actuel
 
-Le logging de développement se limite au cycle de vie des connexions et au
-diagnostic d'erreurs. Les valeurs sensibles telles que JWT, cookies de refresh,
-tokens de déploiement et secrets agent ne doivent jamais être loguées.
+Les hooks de flux de scans inspectés ajoutent le JWT d'accès à l'URL EventSource
+et journalisent cette URL sans garde réservée au développement. Considérez les
+exports de console et logs d'accès/proxy comme potentiellement sensibles. Le
+stockage du token en mémoire ne supprime pas cette voie de divulgation distincte.
 
-## Instrumentation future recommandée
+N'incluez jamais cookies de rafraîchissement, tokens de déploiement, secrets agent
+ou query strings non masquées dans les exports de support. C'est une règle
+d'exploitation, pas une garantie que le code retire déjà toute valeur sensible.
 
-- vues de page au niveau route, sans secrets ;
-- compteurs d'erreurs API par famille de routes ;
-- santé des connexions SSE ;
-- visibilité de la version de build frontend et de la config runtime ;
-- audit des actions utilisateur uniquement via les audit logs backend.
+## Affichage des correctifs
+
+La révision `main` récupérée ajoute le champ de vulnérabilité facultatif
+`remediation` et son affichage conditionnel dans le panneau de détail. Afficher
+une proposition ne signifie ni appliquer automatiquement un correctif, ni
+approuver une fusion, ni disposer d'un workflow de remédiation complet.

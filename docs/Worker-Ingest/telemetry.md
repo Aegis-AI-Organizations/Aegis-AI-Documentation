@@ -1,14 +1,15 @@
 # Ingest Worker Telemetry
 
-## Recommended Metrics
+## Emitted today
 
-- payloads received;
-- payloads rejected by schema or size;
-- processing latency;
-- retry count;
-- storage write failures;
-- queue depth when a queue is used.
+Logs cover startup and configuration, ClickHouse initialization retries, and the Neo4j node and statement counts with elapsed time. No metrics endpoint was found.
 
-## Logs
+The general event helper logs `SystemEvent` contents with Debug formatting, so "no raw payload logging" is a policy to follow, not behavior the code enforces.
 
-Logs should include tenant-safe identifiers and object keys, not raw payload content unless explicitly enabled in a local debug environment.
+## Recommended metrics
+
+- payloads processed and rejected;
+- processing latency and retry count;
+- storage write failures.
+
+Logs should carry tenant-safe identifiers and object keys, not raw payload content.

@@ -1,9 +1,8 @@
 # Aegis AI — Introduction
 
-Aegis AI is an **offensive security control plane**: a platform that continuously
-maps a customer's infrastructure, runs automated, LLM-assisted penetration tests
-against a safe replica of that infrastructure, and turns confirmed findings into
-remediation proposals.
+Aegis AI is an **offensive security platform in development**. Its target workflow
+maps customer infrastructure, tests a disposable replica and turns evidence-backed
+findings into remediation proposals. A pilot is not a production-readiness guarantee.
 
 The platform is built as a set of specialized microservices that communicate over
 gRPC and a single REST/SSE edge. This portal is the architectural source of truth
@@ -16,15 +15,17 @@ engagements, infrastructure drifts: new services are exposed, dependencies age,
 and configuration changes. Aegis AI targets that gap with a system that:
 
 - keeps a live model of the customer topology through a lightweight agent;
-- launches reproducible pentest workflows on demand or on a schedule;
+- orchestrates pentest workflows, with availability depending on the deployed workers;
 - combines deterministic vulnerability checks with LLM-driven payload generation;
-- runs every offensive action against an **isolated digital twin**, never the
-  production system;
-- produces evidence-backed reports and remediation patches.
+- directs offensive actions at a **digital twin**, subject to sandbox and network controls;
+- produces evidence-backed reports; automated remediation remains in progress.
+
+Read [Project Status](./project-status.md) before installation. Replica fidelity,
+permissions, network isolation and supported tests must be checked for each pilot.
 
 ## How it works, in one paragraph
 
-A customer organization is onboarded and receives a one-time **deployment token**.
+A customer organization is onboarded and receives a **deployment token**, displayed once.
 An **Agent** (Rust) is installed on their infrastructure; it registers through the
 **API Gateway** (Go), then streams topology and heartbeats. From the **Dashboard**
 (React), an operator starts a scan. The **Brain** (Python) orchestrates the scan as
@@ -64,4 +65,5 @@ TypeScript) deployed on Kubernetes with a GitOps pipeline.
 | Look up a term                           | [Glossary](./glossary.md)                                       |
 | Check what is implemented today          | [Project Status](./project-status.md)                           |
 | Deploy the platform                      | [Infrastructure · Getting Started](../Infra/getting-started.md) |
-| Call the public API                      | [API Reference](../Swagger-API/aegis-ai-gateway-api.info.mdx)   |
+| Install the customer-side agent          | [Agent installation](../Agent/install-infrastructure.md)       |
+| Call the public API                      | [API Reference](/docs/Swagger-API/aegis-ai-gateway-api)          |

@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"Flux SSE établi","content":{"text/event-stream":{"schema":{"type":"string"}}}},"500":{"description":"Impossible d’ouvrir le flux"}}}

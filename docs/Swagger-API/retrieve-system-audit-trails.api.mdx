@@ -1,11 +1,11 @@
 ---
 id: retrieve-system-audit-trails
 title: "Retrieve system audit trails"
-description: "Logs of every security-sensitive action across the platform."
+description: "Audit entries recorded by the backend. Effective access is admin and superadmin only; a denial by the backend returns HTTP 500."
 sidebar_label: "Retrieve system audit trails"
 hide_title: true
 hide_table_of_contents: true
-api: eJylVuFuG0UQfpXRVUKtZTtpK6TKv0hLWlK1JYpNkWiqaHM3vttmb/fY3XNwrUi8ARLiF/xAvAVvBY/AN3tn140TFcGv5DyzM7PffPPNrrKCQ+51E7Wz2SR74cpAbk68YL+kwHnrdVyOAtugo14wqVw88ce7EChWTI1Rce58Pc6GWVRlyCZvsoOi1laH6FWK+3aYNcqrmiN7sa8yiw+ky13dKLs80wUOayng+xaJ8RHyimuVTVZZXDbiimDaltnV1XBz2uhax08e1DZyyR6mgueqNTGbfL6/HcbN54H/UxyEwdU8h8bZwEGcH+zvy5+PUT1oCx3JCLYGqCBE7hDNRnFVTWN0noDaexfEf7Wb3J2/41wONt417KPusknILS/lvZLadeQ6fPo0UN/Fd5i1gf3ZLbatht1k7thxoykqX3I8636/3X5L4IKj0ibs2obXoH4+/foVsc1dwQWtTyGAbs5UUaBVN8SQ7LrmEFXd3JRB2K3Qq6xQkUfiKjTEmWh43V0MzqGNYE6yuKjMDdS56dRJzx4Yr8SOIakcQMjKxMlGxQofe0omak/JoVHqOhjKfrGep9YjX1bF2ITJ3p5q9FhxqcNY6b3Fgx2Qjr0r2m6QD+1Ce2drkJHuzl5M6f74IfDDlXMu7mUyJh9iI7RxuTKVC3HyaP/R/k7kF2KmLyEfxjUp6FaCTKZlrSmp7MesPPuDVu745u22eSoT0NF022kDqZSznlL5Pk9O+KX75+m6Zc+/ne0UeZDn4AHN3AVb8hxbb0GW8yUB31jhiiWUQHqhgUPKue6ZYEoHR/QMRLhUSzo4PtqJfof+/v23P/768yfauD/BtHtn6Ngoy3Lo1J7aGbRzMLgecjAg3elqpctqhGlN7LM5E1pS8VpTyagle4IxOXdhoGQi1JDpfHnOHjqFzy2FplN7FAkisNCouZN3HlJr9VwDAdXhEh2FXNmP8w1p0RrLXp1rg/aQUNoYXWLUECGyqglVqpKl0UNSFoBqONiSRHJSjDCWe9+5Iwj9+iNQ8UwvdQhiOrUDQaONDn1DLccIg+Q4PxhMaOZ1iQFKYWtndcS1jQjGCJUa3iyqVHigxl2y71o647pxHpy8dP5ibtylFCGpZpVnFelo6x6SqedG5LyyWrgMtNw8pMxPXh8SJEAR/wBU8thlCA3nWhn9Hp+SRLpimOM6EWSBfeM1GnHy+OCJJHmZkKIaS0SPsAcU5sT5Uln9vgOKLnWsqPTKtrgmgTto191pCyTTah1S/+dxh/GQOObje33GpxoRpSZ65qAQ8pHu9rJHLibiYwWFtm665na9w3bKhTGha6Bc8oKS5sj/UNKtBv7yM03XqH9GMp3oWL/HTu2G1r2UAED6jr0bzXwbIilQC0sqx+jx5NTeH6PqY69rhUeHhJJqMbnUjX4/qXdD5TzUD/wu5KoP5NSUE3/AFx+wWtdt/Go2Ox45a5ZdkYCe5xD/ah3qBAqdxmgjdQj4MJXBvu44SdMc1A0S7jA9h9gWjQPxZUJLtd3+uc5Tc8E/OZJgGo1GaIfwCx0w9FoKdHZCD8f7431UwHMtsnOC3tI0+jaBcW9waqEoi84ZapK8+wcDKCdq1D9bOog3PTi0UC3mfmVd2wf9LoABzwotpvXEfLGxQe/69m8lwaYAdbFG+83WQPnBlS2PE8aahN5TWAL++iO6XNfG1Yd3z/9+aXZrIGIU9/C7CHZ/61W/M99kaWfCd2trYsPI8hLranWuAn/jzdWV/Ny9+2QpFTqoc8PYwXNlAg+zC15ef6sulGklf1qQtxxYP0//je/mDfrB+a18eC3eaTmiclYFdpzU2J0SsWq2T+28JSXK5kXx7HCGJv4D0A8pdQ==
+api: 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
 sidebar_class_name: "get api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -24,36 +24,46 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Retrieve system audit trails"}
-></Heading>
+>
+</Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/admin/audit-logs"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Logs of every security-sensitive action across the platform.
 
-<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
+
+Audit entries recorded by the backend. Effective access is admin and superadmin only; a denial by the backend returns HTTP 500.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
 <ParamsDetails
   {...require("./retrieve-system-audit-trails.ParamsDetails.json")}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./retrieve-system-audit-trails.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./retrieve-system-audit-trails.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

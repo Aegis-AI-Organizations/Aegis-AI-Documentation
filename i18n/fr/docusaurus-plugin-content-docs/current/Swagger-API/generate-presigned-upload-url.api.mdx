@@ -1,0 +1,68 @@
+---
+id: generate-presigned-upload-url
+title: "Générer une URL d’upload présignée"
+description: "Renvoie une URL PUT MinIO pour l’ingestion de télémétrie. Le secret agent est requis."
+sidebar_label: "Générer une URL d’upload présignée"
+hide_table_of_contents: true
+hide_title: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Générer une URL d’upload présignée"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/api/agents/{id}/upload-url"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Renvoie une URL PUT MinIO pour l’ingestion de télémétrie. Le secret agent est requis.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./generate-presigned-upload-url.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./generate-presigned-upload-url.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./generate-presigned-upload-url.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+

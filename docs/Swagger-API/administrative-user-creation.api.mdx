@@ -1,11 +1,11 @@
 ---
 id: administrative-user-creation
 title: "Administrative user invitation"
-description: "Invite a user with a specific role for any company."
+description: "Creates a pending user and sends an activation invitation. An optional legacy `password` field is accepted but should not be sent."
 sidebar_label: "Administrative user invitation"
 hide_title: true
 hide_table_of_contents: true
-api: eJylVs1uGzcQfpUBAxSJoB8nuQQ61Xac1EWCGpaSArWDgNodrRjvkluSK0cRDOQNChQ9tYeib9G3ah+h33BX8jrOrT54tcvhzMdvvpnhVuUcMm/qaJxVU/XceM5iuaHMs45MmprAnq5NXFGoOTNLk5F3JQdaOk/awtJVNZ5jNVRRF0FNL9RhXhlrQvQ6uX03VJ5/bjjEI5dv1HSbXhEpV9PoGx6qzNnINsqSruvSZGnj5EMQUFsVshVXWn7FTc2A6RYfAFMNe44ulNUV4xMsTYlnrUO4dj4XKwBWEiUhfW9ygVR7V7OPhoM4TptvAwC7sYW62bn72so+wL3FocL5X7Et4kpNn910AL5ixrapBHpoAEULa/i4ey5MWcLsvebCBGGXs5U1mWFZxI7aeaHAXVv2PfOsNEIlFsRn5EYW14avYYVjRxMFi3qDvJ4LrJs7xNw/6M3tnpTX46SMtL1NKkzEyHOonQ0tnU8OHsvjrrhkTyesPPmtOK4cYqrahZhSJoSpSWJgIsqTc+Oxll/Ti61qPHKhVjHWYTqZ6NqMEztjbSbrJ7C9G/DMu7zJ5IVO7Np4ZytQQw/nr2b0ePyU2ELEGeePQELfN1yXLtPlCrCmzw6eHdzz/EqW6TmvuXR1ctoLoG7eCeqs8SZuEuwj1p79YSPHu3jXX56JtFvO+kb7LAgc4SCZ4X2RjCTd6ccL5yuNulHf/zi/B/IwyzgEmrsrtuQ5Nt5yTosNTTSC4IgFdCZ5kDo7v63Qk4+6qlvBtmXRE2xbDbcfbovg9lur9rui7kusV0MGGUin3SlMskmHp/QSIrnWGzo8O713rgf0759//PXP37/Q3vwYDQRh6azUlmXTpb208xXTYPCly8GA8B6xtjLFagSMSyHRZkwQw4p3bYtKvYFepc2JcevGLZdsg1kzZZsF+5zllakudRQvY7q0p5HQWtYGmCllmYfUWDROcK/bjERHIdP2brwhrZsSpaxRyBAGGbREVHTBQDakyLoioNQFi8SGaL1IZVvy1FY6fISxnPvBA2Ho989gxTO9NiHI0qUdCBtNdJUUIJ3BDYJj/2Awpbk3RcE+ua2cNRHHLrUveASkJdNOrwl4oNqhnbRimnOFToRqgAyulqW7FhASar6SUqfT3jkkUqfKrpthH9hyy5AiH789oVxHTfwRrGSxjZAGjy7NJ7xKEMlKyRx3gU4QwdfeIBHnR4fHEuR1YoqqpoxmhNGiUaHOF9qaTy1R7UgrvLYNjtmNtIczkWzqckPqHkctx0PimI0fdRFfGHgUTPTSoTfJSzrb6465mEoOUy00Vd0mt80dYbaJYkKbQDnkFekmN1F+m7KfwN9+pdmO9W9I+gIy1o3GS7uXddfEQCD9xN6N5r4JkTSkZcAxip6nl/bxGKjPvKm03yRXghY9g9qm0/WIh2GFmTIqoe9cjvpEds046Qd68QEzfZfG7+bzs5GzuCokkKCelxgBq52rcxfbMto3WTh8mmCwr1pN0iyDdIO4OwGNG9jmtYPwpUIL3U+/3DskudCfbEk0jUYjpEP0hQyU9FYAOjulp+OD8QEQ8NJIw5MpRzNcNBIZjwaX0o/WrTG6SbJW7R0Ekut1vZbifQ5OLPolc9fkvphE3RTqt8hu37f7NfS7Lv29IJhRkC5HJCb1YhmF0EofRu82hcbT7Keo4P+iN25vr1L/9y7Xzp+ISpygvcmk6A697eb0xf6m0k5qTDUZmLKw3S504De+vLmRz5gsXgYhfq61N3ohvR5zEBtY5xhnMiOvGCbquIU/mkt4MS8bgXHvVigzdH99OPthJtNv0d0uK5fLHq+vZRjh/1Sl61Aq/HT9lG9bhVlRNChKrLc+5e8/6vPe8g==
+api: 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
 sidebar_class_name: "post api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -24,36 +24,46 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Administrative user invitation"}
-></Heading>
+>
+</Heading>
 
 <MethodEndpoint
   method={"post"}
   path={"/api/admin/users"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Creates a pending user and sends a one-time activation email. No temporary password is accepted or stored.
 
-<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
+
+Creates a pending user and sends an activation invitation. An optional legacy `password` field is accepted but should not be sent.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
   <Translate id="theme.openapi.request.title">Request</Translate>
 </Heading>
 
 <ParamsDetails
   parameters={undefined}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./administrative-user-creation.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./administrative-user-creation.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

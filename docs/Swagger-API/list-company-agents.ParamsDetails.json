@@ -1,0 +1,1 @@
+{"parameters":[{"name":"company_id","in":"query","required":false,"schema":{"type":"string","format":"uuid"},"description":"Optional company scope for privileged users."}]}

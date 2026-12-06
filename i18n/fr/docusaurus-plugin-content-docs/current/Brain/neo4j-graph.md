@@ -1,41 +1,34 @@
 # Graphe de topologie Neo4j
 
-Neo4j stocke les relations d'infrastructure et de sécurité plus faciles à analyser
-sous forme de graphe que sous forme de lignes isolées.
+Neo4j stocke la topologie d'infrastructure découverte par les agents, dont les relations sont plus faciles à analyser sous forme de graphe que de lignes isolées. Le graphe est écrit par le worker Ingest à partir du payload de topologie envoyé par un agent.
 
-## Objet du graphe
+## Schéma implémenté
 
-- Représenter hôtes, conteneurs, services, images, namespaces, vulnérabilités et
-  preuves.
-- Relier la topologie découverte par l'agent aux vulnérabilités des scans.
-- Supporter l'analyse de chemins d'attaque et d'impact.
-- Fournir du contexte pour la remédiation et la génération de rapports.
+| Nœud | Description |
+| --- | --- |
+| `Host` | Machine découverte par un agent |
+| `Container` | Workload d'exécution sur un hôte |
+| `Process` | Processus observé sur un hôte ou dans un conteneur |
+| `Network` | Réseau de conteneurs |
+| `Route` et `RouteEndpoint` | Routes réseau observées et leurs extrémités |
+| `DatabaseSchema` | Métadonnées de base de données découvertes par introspection active |
 
-## Nœuds typiques
+| Relation | Signification |
+| --- | --- |
+| `RUNS_CONTAINER` | L'hôte exécute un conteneur |
+| `RUNS_PROCESS` | L'hôte ou le conteneur exécute un processus |
+| `CONNECTED_TO` | Conteneur rattaché à un réseau |
+| `DEPENDS_ON` | Dépendance entre workloads |
+| `ROUTE_FROM`, `ROUTE_TO` | Extrémités d'une route |
+| `USES_DATABASE` | Le workload utilise un schéma de base |
 
-| Nœud            | Description                                |
-| --------------- | ------------------------------------------ |
-| `Company`       | Tenant propriétaire des données du graphe  |
-| `Agent`         | Sonde d'infrastructure déployée            |
-| `Host`          | Machine ou nœud découvert par un agent     |
-| `Container`     | Charge de travail runtime                  |
-| `Service`       | Service ou endpoint applicatif exposé      |
-| `Scan`          | Exécution de pentest                       |
-| `Vulnerability` | Vulnérabilité liée à un scan ou à un asset |
+Les nœuds Company, Agent, Scan et Vulnerability, et les relations comme `OWNS`, `FOUND` ou `EVIDENCED_BY`, ne font **pas** partie du schéma d'ingestion actuel. Les vulnérabilités sont dans PostgreSQL.
 
-## Relations typiques
+## Utilisation du graphe
 
-| Relation       | Signification                            |
-| -------------- | ---------------------------------------- |
-| `OWNS`         | Frontière de propriété entreprise        |
-| `OBSERVED`     | Un agent a observé un asset              |
-| `RUNS`         | Un hôte exécute un conteneur ou service  |
-| `EXPOSES`      | Une charge expose un endpoint            |
-| `FOUND`        | Un scan a trouvé une vulnérabilité       |
-| `EVIDENCED_BY` | Une vulnérabilité a une preuve technique |
+- La Gateway lit la topologie directement dans Neo4j pour le Dashboard.
+- Le workflow de scan piloté par le graphe y choisit ses cibles et en construit la topologie du sandbox (classement borné de chemins de routes, pas une analyse illimitée de chemins d'attaque).
 
-## Règle opérationnelle
+## Cloisonnement par tenant
 
-Les données du graphe ne doivent jamais contourner le cloisonnement tenant. Toute
-requête qui matérialise des données de graphe pour le Dashboard, les rapports ou
-les workers doit être contrainte par le contexte entreprise.
+Les nœuds portent des propriétés de tenant (`companyId` dans Neo4j, `company_id` en SQL et dans les workflows), et les identifiants sont rattachés à l'entreprise ou à l'agent. Toute requête qui expose des données du graphe au Dashboard, aux rapports ou aux workers doit filtrer par contexte d'entreprise. C'est une règle que chaque requête doit appliquer, pas une propriété garantie par la base elle-même.

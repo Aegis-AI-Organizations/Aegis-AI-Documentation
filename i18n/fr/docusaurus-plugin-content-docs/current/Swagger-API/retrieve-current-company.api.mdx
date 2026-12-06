@@ -1,0 +1,60 @@
+---
+id: retrieve-current-company
+title: "Récupérer l’entreprise courante"
+description: "`org_size` et `org_type` sont des noms d’énumération en texte. `deployment_mode` est dérivé du token de déploiement, que le backend laisse vide dans les résumés ; il peut donc valoir `not_configured` même si un token existe."
+sidebar_label: "Récupérer l’entreprise courante"
+hide_table_of_contents: true
+hide_title: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Récupérer l’entreprise courante"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/api/companies/me"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+`org_size` et `org_type` sont des noms d’énumération en texte. `deployment_mode` est dérivé du token de déploiement, que le backend laisse vide dans les résumés ; il peut donc valoir `not_configured` même si un token existe.
+
+<ParamsDetails
+  parameters={undefined}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./retrieve-current-company.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./retrieve-current-company.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+

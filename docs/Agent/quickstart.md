@@ -8,20 +8,11 @@ The Aegis Agent is a lightweight Rust probe installed inside a customer infrastr
 2. A valid deployment token in the format `ag_<43+ URL-safe chars>`.
 3. Outbound HTTPS access from the host to the Gateway.
 
-## Run with Docker
+## Install
 
-```bash
-docker run -d \
-  --name aegis-agent \
-  --restart unless-stopped \
-  --read-only \
-  --cap-drop=ALL \
-  -e GATEWAY_URL="https://api.aegis-ai.fr" \
-  -e DEPLOYMENT_TOKEN="<YOUR_DEPLOYMENT_TOKEN>" \
-  -e AGENT_NAME="$(hostname)-aegis-agent" \
-  -v aegis-agent-state:/var/lib/aegis-agent \
-  ghcr.io/aegis-ai/aegis-agent:latest
-```
+Follow [Agent installation](./install-infrastructure.md) for the maintained Docker,
+systemd and Helm commands. Review the permissions and persistence requirements
+for your chosen method before launching the agent.
 
 The deployment token is only used for the first registration. The Gateway returns an `agent_id` and an `agent_secret`; the agent then uses that secret for heartbeats and upload URLs.
 
@@ -31,13 +22,18 @@ In the Dashboard, open the security dashboard and check the agent status panel:
 
 - `Agents deployed` should increase after registration.
 - `Active` should increase after the first heartbeat.
-- `Last seen` should update regularly.
+- Reload/remount the panel to update `Last seen` and counts; this summary currently loads on mount.
 
-For a local health check, query the agent health endpoint:
+For a native agent running on this host, query its local health endpoint:
 
 ```bash
 curl http://127.0.0.1:8081/health
 ```
+
+The minimal Docker example does not publish this port: container loopback is not
+the host's loopback. Use the container logs and Dashboard status for that method.
+Health can return 503 when its Ingest dependency is unavailable, even if the agent
+process is running. It does not establish Gateway registration or upload success.
 
 ## Local Development
 
@@ -53,4 +49,7 @@ cargo run
 
 ## Token Security
 
-The deployment token is secret and is displayed only once after account activation or token rotation. If it leaks, revoke or rotate it from the Dashboard settings before deploying new agents.
+The deployment token is secret and displayed once after activation or rotation.
+Manage it from **Agents**, not Settings. Revoke/rotate a leaked token before
+deploying new agents. Keep a valid token available if rejected runtime credentials
+require re-registration; do not assume registration tokens are consumed after one use.

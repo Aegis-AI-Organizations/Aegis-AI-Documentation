@@ -1,11 +1,11 @@
 ---
 id: retrieve-platform-health-status-k-8-s
 title: "Retrieve platform health status (K8s)"
-description: "Performs a shallow check of the API Gateway."
+description: "Shallow liveness check of the Gateway process only; it does not check dependencies."
 sidebar_label: "Retrieve platform health status (K8s)"
 hide_title: true
 hide_table_of_contents: true
-api: eJydVctu4zYU/ZULBSgSw4/MZFN4VSf1pGknAyN2p0DjWdDytUSEIlWSsuMxAvQPChRdtYuif9G/aj+h50qK4yS7rmySV/dxzuHhLllySL0uo3Y2GSYT9ivni0CKQq6McRtKc07vyK0o5kyjyRVdqsgbte0n3SSqLCTD22RiVJTvkk/dJHBaeR232MfKcyidDYywXfL29FR+npecbkPkgnQgV7JXsqtM8vDQTQqOuVsiJOOIYqWKORaDnJXBP6nk1+ylgV1SeYOzPMYyDAcDVeq+4kyHvtIDRL4Y0rtllcqCxnatvbMF20jHs/dTetM/I7aYJeXlSfLQPcyMxMalyuQuxNdZ38sRfc1rNq6sEz5LvtaKPmTa3hPK32+R+wCrKUAuGozOWXn2o0pm3SVxW3JbXQauw7Be1EHYaf68A/QqYv/bH2av+hqlKYdAM3fHljzHylte0mJLA4UimAhN1XBrjF3X1NFIkZEASKM94UL+q+xH9O+ff/z1z9+/0D78wtnonSGIwtaKmdu5nUE8nc7LlJ2O8C7CynWW98pGfcqmTGAg5xAbQZBRW/aEw0aFdRq3WrENes2UbhfslyxLprLVYn9uryKV3q01WqYaau5SZfVKAwDVwBIdhVTZ5+W6tK6MhRgX2oAd0jayMTpjNNalyKogNKkyFmq7pCzw1Aiw2ZOGQ1/GPjoSgH7/GaB4pmsdghzNbUfAqKIDbehlgjQoju87nSHNvM4yTCtpC2d1xNRG+Yx76NQwPYqmbjxQ6TbsG0ZnXJTOQ4Ub5+9WuLzShJSa5Z5VpKuDOaRSK43IaW61qBdouVWoK198HNNSRUV8D1TS2FQIJadaGf0ZSykipBjm+FhojAq+9Bo83JyPLqTIdY0UFZWJuhfZKtwG5zNl9ecGKNromFPmla0wJkE6oOt4WgHJ0bLQYKP9OW8w7hLHtH/SVnynkVF6oksHN5BFPdt1i1ysdZ+iTlWUDbkNd2R0KoIJDYEy5B2paqmj/NfmkMDffqXpI+pfkFxOMAbEJN/c7lXdGoe454/sXW/mqxBJQVoaGOPm8XBu3/TR9cTrQvltnUq6xcWl5ua3F/U45M7HnoG8lzLqW/lqyrV+oBcfNFyzHfWb2WzSc9ZsmyYBPa/gu/ljqhsXm1u0NzYkPKvbYF80mqRpCukGSTcGjFvELksH4csFzdQh/Sud1uRCf/JJDVOv1wMdoi8wYOijNOjskM76p/1TdMArLa5zA25pGn1Vg3HSmVsYyroJhpnU0dgBWxGSEzOyqnjyoj0HYwvTYvZQA8JfeH/r+zjgAjzi6PHGfLU/g9219B8UgTFDuhxBTG2IJXweWjmIuOGIgPWTyVDzGFEAwhVU+92X4eSlR+7qeSCY//G+NvYfcQcHKClG3Y67a5/D26R9DvGayLskO7vdQgX+3puHB9n+qQKfzWu8Vl6rhbj77afDB/ZyPMPE/wGGyNEi
+api: eJy1Vtty2zYQ/ZUdZqa1VV2cy0Nqv1RN3MRt2vFYSvMQdRKIXEmISYABQNmqxj/R6Xt/sZ/QswBFy3aeMlO/WCSxt7NnD3ab2ZqdCtqasyI7zhwHp3nNg7pUYWFdNVixKsNq4IMKjR9cDp4PfNbPCva507XYwWqyUmVpr6jUazbsPeUrzi/JLiismF6pwFdqQ7WzuXy0ptyckA5UWPZkbGiPF1yzKdjkmv0QMYJa+uz4fXbeppL90c88543TYYP3eHLsa2s849g2e3J0JP/uZnY/tvbkGmO0WSJAbk1gE8RK1XWp84jD6JMX023mkVal5FfY1Axndv6J8wBDeANqQafACZq9cx4YxgB8raq6jKaX2c0NStIhPr6OoE6S4Y389bOKw8pKD5YcY6iwwsMo4Z9J6W7NThDZZo0r8W0VQu2PRyNV66HipfYDpYcL96A9580cxXV9eHvx5kTALu2mQvmk1kqXaq5L4EpV4wPNmRBKLzQX2U1/PxyilTZX5cr68CDOG/lCL0Gf0tbR9alZa2dN/H2w1op+W2pzTefOXm8Os5u9hk4E7ITnj6wcu3Ej9XeYSnABIR7D8zwewpv04yfwQ6GT2c/vpg/yGuex98FesiEwvHGGC5pvSJAbKQRCUUhsSKfgbwDXHauK8lLjyVMFzFTpLdVKGATAPCn6GN19pM8NO/BLOYUGsgO7SZkNIQ9ytgl8Au7xAh9kFKQo6/SfkWiE1hb4wKXnqxU7HgLsbLxE0Jddd6YS5StwUMsP9J20euDVgjFhSDAPwp/76LywVS0Z7zEiIYWZaxGSlPzICcXg4gQYNl7NS6bGBF2izpAKgoHjtU1z1BUz4Rygf1UNsP7gk/kDUrMbxAPUKRjIlw5/ocl3S4jDqM3CxqzaoRzLRxqfdYMyPj97EPbRI+rOvYB+OFsSBMqwnJ6ZmZmizb3efV+9HvF1bSFVkQc7df3W08XpZArGFDSZnBL0r7YamQ5n5gy6aI2B4iSbl8qv5la5Ip5OBaFTNFc5ulWQ6IMG0Yc0TgON/sx5pdYabUnaKtobfaVe861R9InpLcFHwFlp71GvpDEzj1DzJAfKM9OjixbBXQJip42vkaZ41o6SHA7TYUwH9MTnyqSjCxsviilXtXXo15V1lwt5AylvyrAzUzipTQEV9X3itZZbgVPdXW2O4aK1+FUZ5AP+LZVppwuGDaprK2s5nog9V2hYLDrPrZMoguOXyv73n7//okkrUfRNnF+U3d4UM3P3+T7Ku24ez8zjIUhx7nSlIBZi1esdR41IYkdxzOnAQx3CQK7R4hBJPBGrCcekCIT3Aj0yF+MLXgCz1SCVlFt7qVluVVQVcP/MIT2+TUjycVyy8kyVLXhIQlKXHLSY6HQTx1HmArGfxow7TBIDvESGege0G+zp6IpfoDNahHFgtFuO9iPygsOOoaoANovG4Z1LJ+PFD8ZObMV73gAJ1enSAnfRRrhKhCOMdyGIqxI5PpMcL5AwNo9KBzRS8nuHlgCeQsfrviNMHxVHOib/0QI1oO10dk4Hj4+O4u9KG0B3eDtkScZ9/BhfnGCUc+bIG73TGk+vp9Nzevbk+4Rucu9ogeheJAoQL26zakyXVyTbYDAAj8+wjziRsd+l19Yc09Ph4+ERHYyT0Jk4/4jb311mrfL2qejUIc3fYW9mIF7r5AjCFT21Sw9uAhE+o6pb3etYfmpwFTK3K8y9TePOloHtSMvX1uUP+1+hr2gfYznbiwTm1FgvA4YgKjAEMVTK7J24aPfPTiEp7T9tVXTwy3N/eF+Ut7eb3P+1iqaLK/B1GCEzHS+3CM22XdTeZ+2ihp0mLkd4s93OMXJvXXlzI6/jppAW17VyWnovT/CUFoG42V3ypt1Yarnz1qpsJPKD/VR2p25jfHU6BZ7/ARoLKG0=
 sidebar_class_name: "get api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -24,32 +24,38 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Retrieve platform health status (K8s)"}
-></Heading>
+>
+</Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/health"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Performs a shallow check of the API Gateway.
+
+
+Shallow liveness check of the Gateway process only; it does not check dependencies.
 
 <ParamsDetails
   parameters={undefined}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./retrieve-platform-health-status-k-8-s.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./retrieve-platform-health-status-k-8-s.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

@@ -1,6 +1,9 @@
 # Format du token agent
 
-Le token de déploiement est l'identifiant à usage unique utilisé pour enregistrer un nouvel agent Aegis.
+Le token de déploiement est l'identifiant de l'entreprise pour enregistrer ses
+agents. Il est affiché en clair une seule fois, mais n'est pas consommé par un
+enregistrement : plusieurs agents peuvent l'utiliser jusqu'à sa rotation ou sa
+révocation. Chaque agent enregistré utilise ensuite son propre secret d'exécution.
 
 ## Format
 
@@ -37,3 +40,7 @@ Après l'enregistrement, l'agent reçoit un `agent_secret`. Ce secret est utilis
 Une rotation invalide l'ancien token de déploiement et affiche le nouveau token une seule fois.
 
 Une révocation supprime le token de déploiement actif. Aucun nouvel agent ne peut s'enregistrer tant qu'un nouveau token n'a pas été généré.
+
+Les agents déjà enregistrés conservent leurs secrets d'exécution indépendants.
+Rotation et révocation du token ne révoquent pas ces secrets ; le cache de
+vérification Gateway ne constitue pas une garantie d'invalidation immédiate.

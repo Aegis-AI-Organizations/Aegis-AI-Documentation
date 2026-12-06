@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["name"],"properties":{"name":{"type":"string"},"org_size":{"type":"string"},"org_type":{"type":"string"}},"title":"UpdateCompanyRequest"}}}}}

@@ -4,23 +4,29 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const apiSidebarDoc = (item, { basePath }) => ({
+  type: "doc",
+  id: [basePath, item.id].filter(Boolean).join("/"),
+  className: item.api ? `api-method ${item.api.method}` : undefined,
+});
+
 const config: Config = {
   markdown: {
     mermaid: true,
   },
-  title: "Aegis AI | Intelligence & Orchestration",
-  tagline: "The offensive control plane for modern security operations.",
+  title: "Aegis AI — Documentation",
+  tagline: "Guides, architecture and API reference for Aegis AI.",
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
-  url: "https://aegis-ai-organizations.github.io",
+  url: "https://docs.aegis-ai.fr",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: "/Aegis-AI-Documentation/",
+  baseUrl: "/",
 
   // GitHub pages deployment config.
   organizationName: "Aegis-AI-Organizations", // Usually your GitHub org/user name.
-  projectName: "Aegis-Documentation", // Usually your repo name.
+  projectName: "Aegis-AI-Documentation",
 
   onBrokenLinks: "warn",
   onBrokenMarkdownLinks: "warn",
@@ -50,6 +56,17 @@ const config: Config = {
             sidebarOptions: {
               groupPathsBy: "tag",
               categoryLinkSource: "tag",
+              sidebarGenerators: { createDocItem: apiSidebarDoc },
+            },
+          },
+          aegisFr: {
+            specPath: "openapi.fr.generated.json",
+            outputDir: "i18n/fr/docusaurus-plugin-content-docs/current/Swagger-API",
+            template: "templates/api-fr.mustache",
+            sidebarOptions: {
+              groupPathsBy: "tag",
+              categoryLinkSource: "tag",
+              sidebarGenerators: { createDocItem: apiSidebarDoc },
             },
           },
         },
@@ -329,7 +346,7 @@ const config: Config = {
         docs: {
           sidebarPath: "./sidebars.ts",
           editUrl:
-            "https://github.com/Aegis-AI-Organizations/Aegis-Documentation/tree/main/",
+            "https://github.com/Aegis-AI-Organizations/Aegis-AI-Documentation/tree/main/",
           docItemComponent: "@theme/ApiItem", // Added for OpenAPI Swagger UI
         },
         blog: false, // Disabling the blog
@@ -344,10 +361,11 @@ const config: Config = {
 
   themeConfig: {
     // Replace with your project's social card
-    image: "img/docusaurus-social-card.jpg",
+    image: "img/logo.svg",
     colorMode: {
-      defaultMode: "dark", // Using dark mode by default for SOC analysts
-      respectPrefersColorScheme: true,
+      defaultMode: "dark",
+      respectPrefersColorScheme: false,
+      disableSwitch: true,
     },
     navbar: {
       title: "Aegis AI",
@@ -358,8 +376,7 @@ const config: Config = {
       items: [
         { type: "localeDropdown", position: "right" },
         {
-          type: "docSidebar",
-          sidebarId: "docsSidebar",
+          to: "/",
           position: "left",
           label: "Documentation",
         },
@@ -370,7 +387,7 @@ const config: Config = {
           label: "API Reference",
         },
         {
-          href: "https://github.com/Aegis-AI-Organizations/Aegis-Documentation",
+          href: "https://github.com/Aegis-AI-Organizations/Aegis-AI-Documentation",
           label: "GitHub",
           position: "right",
         },
@@ -430,7 +447,7 @@ const config: Config = {
           items: [
             {
               label: "Official Website",
-              href: "https://www.aegis.ai",
+              href: "https://aegis-ai.fr",
             },
             {
               label: "Project GitHub",
@@ -447,5 +464,17 @@ const config: Config = {
     },
   } satisfies Preset.ThemeConfig,
 };
+
+// Keep imported guides available for post-build checks; previews can skip downloads.
+config.plugins = config.plugins?.map(plugin =>
+  Array.isArray(plugin) && plugin[0] === "docusaurus-plugin-remote-content"
+    && typeof plugin[1] === "object" && plugin[1] !== null
+    ? [plugin[0], {
+        ...plugin[1],
+        noRuntimeDownloads: process.env.DOCS_USE_COMMITTED_CONTENT === "true",
+        performCleanup: false,
+      }]
+    : plugin,
+);
 
 export default config;

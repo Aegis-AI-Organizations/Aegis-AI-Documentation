@@ -1,61 +1,102 @@
-# Agent d'infrastructure Aegis AI
+# 🦀 Architecture de l'Agent Hôte : le capteur de collecte
 
-L'agent Aegis est un service Rust déployé dans l'infrastructure cliente. Il découvre la topologie locale, s'enregistre auprès de l'API Gateway, envoie des statuts périodiques et téléverse ses payloads de télémétrie via des URL de stockage présignées.
+L'**Agent Aegis AI** est le capteur de collecte sur site de la plateforme. Écrit
+en **Rust** (runtime asynchrone Tokio), il est déployé dans l'environnement d'un
+client, découvre la topologie locale et diffuse sa télémétrie en sortie vers le
+Cœur Aegis en HTTPS via l'API Gateway, avec des uploads présignés vers le stockage objet.
 
-## Responsabilités
+---
 
-- S'enregistrer une seule fois avec le token de déploiement d'une entreprise.
-- Persister localement le `agent_id` et le `agent_secret` retournés.
-- Envoyer des heartbeats à la Gateway.
-- Collecter la topologie hôte, processus, conteneurs et Kubernetes lorsque les permissions le permettent.
-- Téléverser des payloads sans exposer d'identifiants de stockage permanents.
-- Exposer une API locale de santé et d'administration pour les probes et les scans manuels.
+## 🏗️ Principes de conception
 
-## Flux d'exécution
+L'Agent est conçu pour une **empreinte minimale**, la **fiabilité** et la
+**sûreté** :
+
+1. **Connexion sortante à la plateforme** : enregistrement, heartbeats et demandes
+   d'URL d'upload passent par la Gateway. Un serveur HTTP local fournit santé et
+   déclenchement de scan ; conservez son écoute sur la boucle locale.
+2. **Privilèges selon le déploiement** : le service Linux utilise un compte dédié ;
+   l'installeur peut l'ajouter au groupe Docker. Le chart Helm utilise des namespaces
+   hôte et le socket Docker. Aucun de ces déploiements n'est intrinsèquement sans privilèges.
+3. **Masquage à la source** : `redaction/` fournit des filtres de valeurs sensibles ;
+   vérifiez leur couverture sur les payloads réels avant la collecte de données client.
+
+---
+
+## 🔐 Modèle de sécurité
+
+- **HTTPS et identifiants bearer** : `client.rs` utilise un client HTTP avec
+  rustls. Il ne configure pas de certificat client mTLS. Ce canal est distinct
+  de la connexion mTLS entre Gateway et Brain.
+- **Deux identifiants, deux durées de vie** :
+
+  | Identifiant          | Sert à                        | Stockage                                  |
+  | -------------------- | --------------------------- | --------------------------------------- |
+   | Token de déploiement | Enregistrement de chaque agent | Variable `DEPLOYMENT_TOKEN`, affiché une fois, valide jusqu'à rotation/révocation |
+  | Secret agent         | Requêtes Gateway suivantes    | Persisté localement (fichier `.agent_secret`) |
+
+  Le format du token de déploiement est `ag_<43+ caractères URL-safe>` ; seul son
+  hash est stocké côté serveur et il est affiché une seule fois dans le Dashboard.
+- **Endpoint de santé contraint** : un serveur HTTP de santé écoute sur
+  `127.0.0.1:8081` par défaut (`HEALTH_BIND_ADDR` / `HEALTH_PORT` pour changer).
+  Ne pas l'exposer publiquement.
+
+---
+
+## 🌊 Flux d'exécution
 
 ```mermaid
-sequenceDiagram
-    participant Agent
-    participant Gateway as API Gateway
-    participant Brain
-    participant Storage as Stockage objet
-    participant Dashboard
-
-    Agent->>Gateway: POST /api/agents/register
-    Gateway->>Brain: RegisterAgent(token, name)
-    Brain-->>Gateway: agent_id + agent_secret
-    Gateway-->>Agent: agent_id + agent_secret
-    Agent->>Agent: Persiste .agent_secret
-    loop Heartbeat
-        Agent->>Gateway: POST /api/agents/{id}/status
-        Gateway->>Brain: UpdateAgentStatus(id, RUNNING)
-        Dashboard->>Gateway: GET /api/agents/status
-    end
-    Agent->>Gateway: GET /api/agents/{id}/upload-url
-    Gateway->>Brain: GetUploadLink(id, filename)
-    Gateway-->>Agent: URL PUT présignée
-    Agent->>Storage: PUT payload de topologie
+graph LR
+    Target[Inventaire hôte] --> Agent[Agent Aegis · Rust]
+    Agent -- "HTTPS enregistrement + heartbeat + lien upload" --> Gateway[API Gateway]
+    Agent -- "PUT présigné" --> Storage[Stockage objet]
+    Gateway --> Brain[Orchestrateur Brain]
+    Agent -- "UPLOAD_COMPLETE + clé objet" --> Gateway
+    Brain -- "Workflow Temporal" --> Ingest[Worker Ingest]
+    Ingest -- "téléchargement" --> Storage
+    Ingest --> Stores[(ClickHouse et Neo4j)]
 ```
 
-## Modèle d'authentification
+1. **Enregistrement** unique avec le token de déploiement de l'entreprise ;
+   réception et persistance d'un `agent_id` + `agent_secret`.
+2. **Découverte** de la topologie hôte, processus, conteneurs et Kubernetes
+   (`discovery.rs`, `extractor/`) selon les permissions.
+3. **Upload** de la topologie par URL présignée ; heartbeats HTTPS authentifiés.
+4. **Exposition** d'un serveur HTTP local pour la santé et les scans manuels.
 
-L'agent utilise deux identifiants avec des durées de vie différentes :
+Après l'upload de topologie, l'agent envoie `UPLOAD_COMPLETE` avec la clé d'objet retournée ; Brain démarre ensuite l'ingestion. Le PUT présigné n'utilise pas le secret d'exécution. Des identifiants rejetés peuvent entraîner un réenregistrement.
 
-| Identifiant          | Utilisation                           | Stockage                                                   |
-| -------------------- | ------------------------------------- | ---------------------------------------------------------- |
-| Token de déploiement | Premier enregistrement uniquement     | Fourni via `DEPLOYMENT_TOKEN`                              |
-| Secret agent         | Heartbeats et demandes d'URL d'upload | Persisté dans `.agent_secret` ou dans le fichier configuré |
+La découverte inspecte également les schémas de bases via des connexions actives PostgreSQL/MySQL et peut exporter certaines images via `docker save`. Les archives sont exportées avant le masquage de topologie ; `AEGIS_EXPORT_LOCAL_IMAGES=false` désactive ces tentatives. Vérifiez permissions et payloads réels, pas uniquement la présence des modules de masquage.
 
-Le token de déploiement suit le format `ag_<43+ caractères URL-safe>`. Seul son hash est stocké côté serveur, et le token en clair n'est affiché qu'une seule fois dans le Dashboard.
+---
 
-## API locale de l'agent
+## 🧩 Carte des modules
 
-L'agent expose des endpoints locaux :
+| Module          | Responsabilité                                       |
+| --------------- | ------------------------------------------------- |
+| `client.rs`     | Requêtes HTTPS Gateway et uploads présignés vers le stockage |
+| `discovery.rs`  | Inventaire hôte / conteneurs / Kubernetes           |
+| `extractor/`    | Transforme l'état système brut en enregistrements   |
+| `redaction/`    | Filtrage de topologie ; couverture à vérifier sur les payloads réels |
+| `database.rs`   | Découverte active et introspection de schémas de bases |
+| `config.rs`     | Configuration et persistance locale des identifiants |
+| `health.rs`     | Santé HTTP locale avec sonde de dépendance Ingest |
+| `server.rs`     | Surface d'admin locale (santé, scan de topologie manuel) |
 
-| Route                  | Méthode | Usage                                        |
-| ---------------------- | ------- | -------------------------------------------- |
-| `/health`              | `GET`   | Probe de disponibilité                       |
-| `/admin/system/health` | `GET`   | Vérification de santé administrative         |
-| `/admin/system/scan`   | `POST`  | Déclenche un scan de topologie et son upload |
+---
 
-Le serveur de santé écoute sur localhost par défaut. Ne l'exposez pas publiquement.
+## ⚙️ Configuration
+
+| Variable                     | Requis            | Description                                      |
+| ---------------------------- | ----------------- | --------------------------------------------- |
+| `GATEWAY_URL`                | Non               | Endpoint du Cœur Aegis. Défaut `https://api.aegis-ai.fr`. |
+| `DEPLOYMENT_TOKEN`           | Oui au 1er lancement | Token d'entreprise, réutilisable jusqu'à rotation/révocation. |
+| `AGENT_NAME`                 | Non               | Nom lisible affiché dans le Dashboard.          |
+| `AGENT_ALLOW_HTTP`           | Local uniquement  | `true` active le HTTP simple pour le dev local. |
+| `AGENT_SECRET_FILE_OVERRIDE` | Non               | Chemin personnalisé pour les identifiants persistés. |
+| `HEALTH_BIND_ADDR`           | Non               | Adresse d'écoute de l'endpoint de santé (défaut `127.0.0.1`). |
+| `HEALTH_PORT`                | Non               | Port de l'endpoint de santé (défaut `8081`).    |
+
+---
+
+*Ingénierie du capteur hôte Aegis AI — 2026*

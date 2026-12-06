@@ -2,8 +2,8 @@
 
 Aegis AI is an event-driven microservices platform on Kubernetes. Public traffic
 enters through a single edge (Dashboard + API Gateway). All business logic lives in
-the Brain, which orchestrates workers through Temporal. Every internal hop is
-authenticated.
+the Brain, which orchestrates workers through Temporal. Internal authentication
+coverage depends on the service and deployment; it is not blanket mTLS.
 
 ```mermaid
 flowchart TB
@@ -72,7 +72,7 @@ flowchart TB
 | ---------------------------- | ---------------------------- | ----------------------------------------------------------- |
 | Browser → Gateway            | HTTPS REST + SSE             | JWT access token; refresh via HTTP-only cookie.             |
 | Agent → Gateway              | HTTPS REST + presigned `PUT` | Deployment token for registration, agent secret afterwards. |
-| Gateway → Brain              | gRPC over mTLS               | Client cert validated; tenant identity in gRPC metadata.    |
+| Gateway → Brain              | gRPC over mTLS               | Required by the Gateway client; Brain must enable TLS and load valid certificates. |
 | Brain → Temporal             | Temporal SDK                 | Durable workflows survive pod restarts.                     |
 | Temporal → Workers           | Task queues                  | One queue per worker class (e.g. `CREWAI_TASK_QUEUE`).      |
 | Brain → PostgreSQL           | SQLAlchemy 2.0               | All tenant-owned relational data.                           |
@@ -99,5 +99,5 @@ flowchart TB
 - Business logic stays in Brain; the Gateway stays thin and policy-focused.
 - Workers are stateless, isolated, and replaceable; they only receive work through
   backend orchestration.
-- Offensive traffic only ever targets a Deployer-provisioned digital twin.
+- Offensive traffic must target a Deployer-provisioned digital twin; validate target restrictions and egress policies before a pilot.
 - Configuration and secrets come from Kubernetes secrets / config maps, never Git.

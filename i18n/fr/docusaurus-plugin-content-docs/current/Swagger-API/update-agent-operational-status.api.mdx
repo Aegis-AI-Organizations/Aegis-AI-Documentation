@@ -1,0 +1,68 @@
+---
+id: update-agent-operational-status
+title: "Mettre à jour l’état d’un agent"
+description: "Envoie un heartbeat ou notifie la fin d’un upload. Envoyez `status: UPLOAD_COMPLETE` avec `payload_key` (le `object_name` du payload envoyé) pour démarrer l’ingestion. Nécessite le secret agent dans l’en-tête Authorization."
+sidebar_label: "Mettre à jour l’état d’un agent"
+hide_table_of_contents: true
+hide_title: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Mettre à jour l’état d’un agent"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/api/agents/{id}/status"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Envoie un heartbeat ou notifie la fin d’un upload. Envoyez `status: UPLOAD_COMPLETE` avec `payload_key` (le `object_name` du payload envoyé) pour démarrer l’ingestion. Nécessite le secret agent dans l’en-tête Authorization.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./update-agent-operational-status.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./update-agent-operational-status.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./update-agent-operational-status.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+

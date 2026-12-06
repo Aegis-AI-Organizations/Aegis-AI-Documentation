@@ -1,6 +1,9 @@
 # Agent Token Format
 
-The deployment token is the one-time credential used to register a new Aegis Agent.
+The deployment token is the company's credential for registering Aegis agents.
+Its clear value is displayed once, but it is not consumed by registration:
+multiple agents can use it until rotation or revocation. Each registered agent
+then uses its own runtime secret.
 
 ## Format
 
@@ -37,3 +40,7 @@ After registration, the agent receives an `agent_secret`. This secret is used fo
 Token rotation invalidates the previous deployment token and displays the new token once.
 
 Token revocation removes the active deployment token. No new agent can register until a new token is generated.
+
+Already-registered agents keep their independent runtime secrets. Token rotation
+or revocation is not runtime-secret revocation; Gateway verification caching must
+not be confused with a guarantee of immediate cache invalidation.

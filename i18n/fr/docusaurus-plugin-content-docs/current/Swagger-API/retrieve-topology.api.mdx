@@ -1,0 +1,69 @@
+---
+id: retrieve-topology
+title: "Récupérer la topologie de l’infrastructure"
+description: "Lue directement dans la base de graphe, sans passer par Brain. Les routes alias `/api/topology/latest` et `/api/infrastructure/topology` renvoient les mêmes données."
+sidebar_label: "Récupérer la topologie de l’infrastructure"
+hide_table_of_contents: true
+hide_title: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Récupérer la topologie de l’infrastructure"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/api/topology"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Lue directement dans la base de graphe, sans passer par Brain. Les routes alias `/api/topology/latest` et `/api/infrastructure/topology` renvoient les mêmes données.
+Seuls admin et superadmin peuvent remplacer le tenant avec `company_id` ; pour les autres rôles il est ignoré. Le rôle viewer n’a pas accès.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./retrieve-topology.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./retrieve-topology.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./retrieve-topology.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+

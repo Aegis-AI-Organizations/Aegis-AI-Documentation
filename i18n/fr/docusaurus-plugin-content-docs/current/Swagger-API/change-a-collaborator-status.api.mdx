@@ -1,0 +1,68 @@
+---
+id: change-a-collaborator-status
+title: "Activer ou désactiver un collaborateur"
+description: "Le serveur n’exige pas `is_active` ; un corps vide est traité comme false. Envoyez-le explicitement."
+sidebar_label: "Activer ou désactiver un collaborateur"
+hide_table_of_contents: true
+hide_title: true
+api: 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
+sidebar_class_name: "patch api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Activer ou désactiver un collaborateur"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"patch"}
+  path={"/api/users/{id}/status"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Le serveur n’exige pas `is_active` ; un corps vide est traité comme false. Envoyez-le explicitement.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./change-a-collaborator-status.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./change-a-collaborator-status.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./change-a-collaborator-status.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+

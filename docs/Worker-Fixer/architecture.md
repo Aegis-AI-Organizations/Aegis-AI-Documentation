@@ -1,31 +1,16 @@
 # Fixer Worker Architecture
 
-The Fixer Worker is the remediation component. Its role is to transform confirmed findings into safe remediation proposals or controlled changes.
+The Fixer is a **prototype Go library**, not a deployed autonomous remediation engine. The executable only prints startup messages, and no Temporal worker is wired.
 
-## Responsibilities
+## What the library does
 
-- Consume confirmed vulnerabilities and remediation context.
-- Produce patch suggestions or infrastructure changes.
-- Keep every action auditable.
-- Avoid making destructive changes without workflow authorization.
+Given a repository and a vulnerability, it can clone the repository, apply one of **two** supported SQL string-replacement patches, validate the result with an injected scanner interface, commit, push and open a pull request or merge request. GitHub and GitLab providers exist, but nothing wires them at runtime. Results are `pr_opened` or `failed_validation`, with the branch, the pull request URL and logs.
 
-## Current Boundary
+## Not implemented
 
-The Fixer should be treated as a backend worker, not a public API. Customer-facing approvals, audit history, and permissions must be handled through Brain and the Dashboard.
+- Terraform, CloudFormation or Kubernetes hotfix engines and drift reconciliation;
+- a bundled scanner (it is an interface);
+- a cryptographic audit trail or an idempotence guarantee;
+- KEDA, RBAC or secret-manager integration (any such claim is unverified).
 
-## Remediation Flow
-
-```mermaid
-flowchart LR
-    Finding[Confirmed Finding] --> Brain
-    Brain --> Fixer[Fixer Worker]
-    Fixer --> Patch[Patch Proposal]
-    Patch --> Audit[Audit Log]
-```
-
-## Safety Rules
-
-- Prefer pull-request style remediation over direct mutation.
-- Record actor, tenant, finding, and generated change.
-- Keep secrets out of patches and logs.
-- Validate generated changes before presenting them to users.
+The implementation clones into temporary directories, so do not assume secrets never touch disk.

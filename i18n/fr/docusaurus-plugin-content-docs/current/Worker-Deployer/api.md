@@ -1,27 +1,19 @@
-# API du Worker Deployer
+# API du worker Deployer
 
-Le Deployer n'expose pas d'API REST publique. Il est censé être appelé en interne
-par le Brain ou l'orchestration de workflow.
+Le Deployer n'expose pas d'API REST. Il enregistre des activités Temporal que Brain appelle via ses workflows.
 
-## Opérations internes
+## Activités
 
-| Opération          | Objectif                                    |
-| ------------------ | ------------------------------------------- |
-| Déployer un worker | Créer une ressource de worker ou de sandbox |
-| Obtenir le statut  | Retourner l'état de déploiement courant     |
-| Terminer un worker | Supprimer les ressources temporaires        |
+| Activité | Entrée | Rôle |
+| --- | --- | --- |
+| `CreateSandbox` | `SandboxRequest` | Crée le namespace du scan et les workloads décrits par la topologie |
+| `SeedTargetDatabases` | `SeedDatabaseRequest` | Alimente les cibles PostgreSQL (seed synthétique par défaut ou données fournies) |
+| `DestroySandbox` | ID du scan | Supprime le namespace du scan |
 
-## Entrées requises
+Il n'y a pas d'activité de lecture de statut. `CreateSandbox` renvoie le namespace, les endpoints, un résumé des workloads et des références de debug, pas des identifiants de worker.
 
-- identifiant de tenant ou de workflow ;
-- type de worker ;
-- métadonnées de cible ;
-- limites de ressources ;
-- politique de namespace ou de sandbox.
+## Notes
 
-## Sorties requises
-
-- id du worker ;
-- statut ;
-- références de ressources Kubernetes ;
-- détails d'erreur en cas d'échec de déploiement.
+- Les workloads à image simple acceptent un `resource_profile` (la version `main` actuelle ajoute un profil `jvm`).
+- Le seeding ne gère que PostgreSQL ; l'assainissement est au mieux et ne garantit pas l'anonymisation.
+- La task queue des activités est `DEPLOYER_TASK_QUEUE`.

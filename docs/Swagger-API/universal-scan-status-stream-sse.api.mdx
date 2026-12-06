@@ -1,11 +1,11 @@
 ---
 id: universal-scan-status-stream-sse
 title: "Universal scan status stream (SSE)"
-description: "Universal scan status stream (SSE)"
+description: "Events named `message` with JSON `{scan_id, status}`. The JWT may also be passed as a `token` query parameter for EventSource clients; URLs can leak into logs."
 sidebar_label: "Universal scan status stream (SSE)"
 hide_title: true
 hide_table_of_contents: true
-api: eJyNVc1uI0UQfpXSREKJ5Z9scln5hBO8IWgjrNi7SMQ5tMflmVZ6uofuHgevZYk3QEKc4IB4C94KHoGvZsbGm1w42T1dXT/f91XVNokqC8nwIZmwjRwifVuyV1E7G5LHbuI5lPjLMNkmF+fn8rPkkHpdik0yTKbTMeGdWhgdcl4mu133hcUHq9fsgzIUUmUJtrEK+PGsCjrF+7OkmxQcc7eEdcYRx1LFHIeBvAiDxhafA3txhXy3SeUNLPIYyzAcDFSp+4ozHfpKD9YXycskJt4tq1QONLZr7Z0tUDCdzt5P6U3/ktiunE95eZbsuse+4dq4VJnchTh8e/72/JXn93JNX/GajStrp0cBkt2jZJ1WXsdNnfYVK89+VEl9D4/H19M056JB+thom8RNyW06gkFthvOiNsKX5s875wsV8f2b72avkhylKYdAM/fEljzHylte0mJDA4UgKDHTtqZOA4c6po5GgowEUxrd0o2K/Kw2NJrcvvJ+Qv/88fuff//1Mx3Mr52N3hmaGGVZHs3t3M5ypk7npctOh3COuMt1lvegv5WUYlMmUJJDXI0gyagNe8Jlbdy4casV2wCBUbpZsF+yHJlKo6J46dPc3kYqvVtr5Ew11tylyuqVBgKqwSW6RpufxevSujIW3bDQBvSQRoMYozNGZl2Kol5kqTIWorukLADVMLAZuUMT9aXukxNB6LefgIpnutMhyNXcdgSNKjrwhlzaDsT7TmdIM6+zDOWK28JZHVG2UT7jHjI1THvV1IkHKt0z+4bSGRel89Dks/NPK+OeJQkJNcvRRpFuj+qQSK02Iqe51aJloOVWoY58/XFMSxUV8Y9AJY1NhFByqpXRn3CUIMKKYY77QGNE8KXXIOL+anQtQe5qpKioTNS9yFahT5zPlNWfGqDoWcecMq9shTIJ2gFdp9MKSI6WhQYb7c9Vg3GXOKb9szbiOw2PkhPdOEwIOdS13bXIxVr4KeJURdmQ23BHRqeimNAQKEU+kaqWOsp/bY4J/PUXmu5R/4KkO8EYEBN/c3uQdTtKACB9z971Zr7CXFWQlgbGaD0ezu2bPrKeeF0ov6ldSbboXGpav+3U05A7H3sG+l5KqRfyasq1fqAXH3SIexq/ns0mPWfNpkkS0PMK4zvfu7p3sWmjw6iDw8s6DfZFo0mappBuEHdjwLiB7bJ0EL50aKaO6V/ptCYX+pMnNUy9Xg90iL7AgKGPkqCzQ7rsn/fPkQGvtIyde3BL0+irGoyzztxioqwbY0yT2hpfwFaE5GQaWVX8N4wOHIwtphazhxpg/mIftLsAF1yAR1ztO+bLwx3mXUv/URBsCkiXI4ipJ2KJyQ+tHFn8r4X22YQ8zPCIPhpgOMm0bVPetsvuIak7WSZ8s+6wGmTryM12u1CBP3iz28nnHypwI+sDsCmvsXu5XiZHa/RmPEP2/wLmLsEh
+api: eJzVVs1u20YQfpUBA7S2KsmOkx5qX6ombuogTQRLaQ5xEK/IkbQwucvuLmWrgl+i6L2v2EfoN7sULdtBD7nVMCCSO//zzbezyWzNTgVtzVmRHWeN0St2XpUDnysz8EGFxuPHsaoG3nPWzwr2udO1qEDhdMUmeDKq4oIuK/ZeLfiSrnVY0uvJu7d0uRFLn3XRp2Tt9nJI0yXT6w9TqtSaVOktzZhqBfsFKU+KLoO9YnNJvzfs1jhxMB/Y0dw6ih4ntnE5U15qcX9C78/feIIfKlldkTbBUmkXfoh4g1r47PhjNoYk+0Dvtgn77FM/c+xrPDJENtnR4aH83M9wMjkl6KlZqf2SC1jMLSyZIKKBb8IBS0RtkeSjz5dcqXi8rhkmcKTNIrvFXz/7/otOojLltikLMjZIQdAZA3+ig+yXVvqz4IAAahWWeDlQtT6Q6vqD1nk/8+ykgUh4kzWuhNQyhNofH4jwUPFC+4HSw7l71MlxgwxzeqUCX6MtqOgJFVyXdl0hPVIrpUs106UOa6oaH0OEKz3XEmR/1x28lTZX5dL68MjPGzmhlyhaaeto+tSstLMmPu+ttKK3C21uaOzszXo/u/0kWeWNg+OY1k+sHLtRIzX4+Gn3eCKFT63cFer6ILFJjaIY3mdRCF/Sw8/WVQptzQDNR2GP8hzgpghMchwah+bQbE2xCwqOkDPiHiaAtnDYIvQO6QJz0uG/cW4NKbOOI+JsE/iEasdzHAQMjiRlnf4jgpiWrAoccOn5esmOh+hFNlrA6cuueVPx8hV1UIvP9J0gYeDVHNO2RIB5EHg9rM4LW9US8Q5gUqVkYlOFJCR/4ASBMHGCGjYeQ8XUmKBL5BlSQlBwvAJIoultMhPOUfSvygHan31Sf4R5doMoQB0NAptJ+AtNvp9CnExt5jZGpUMpYYzkkEZn3RyNxmeP3D55Qp3cC5CJsyWNS2VYpC/MhRF+7PUe2ur1iG9qC7KKOKhLFVDe6ltP56eTKRBTUCQrU9QWFOiHF+YsgFOM4TwknZfKL2dWuSJKp4TQKZqpHN0qSOhDA+hDGqV5R39mvFQrjbaguZDxgk6xlXrNd0rRJoa7BB5Rzkp7LzQ7lIyeIOdJjipfmB6dtxXcBiB62vgaYYpl7dqrYpiEMR2gm0h0UXRuy9Je05Sr2jr069q6q7l8AZk3ZdiqKUhqU4B5fZ94pQs2uDJi3l1ujmGi1fhVGcQD/C2UaacLig2yazNrMZ6APVNoWEw6z60TL1LHL6X9z99//UmTlqLomzi/SFsnhF+Y++8Pq7zt5vGFeToEKMZOVwpkIVq93nHkiER2FMec9jzYIQxKXOTFPoI4Eq0Jx6AIgPdSekQuyuc8R82Wg5RSbu2VBtdoaUnAnTUD9fg2IInHMa5Xz1TZgtMl7pKBtiZAq9xdcZS5gO9nMeKuJgkBXjyD3APaDfR0cMUT4IwWYRwY7RbRfqy81GGLUFWgNvPG4ZtLkmCA/AqIndiKd6yhJFSnOw3YRRthKgGOMN6FVFyViPG5xHiOgKnUlQ5opMT3AS1BeQqkhP8OMH1kHOGY7EcN5IC209mY9p4eHsbnShuUbv9uyBKN+3gYP5xglHPmiBu95RpPv0ynY3p+9EOqbjKPtQfefdwHSM/vompMF1cE22AwAI7PsJw4obHfpNfWHNOz4dPhIe2NEtGZOP/w299eZi3z9qno2CHN337vwoC8VskQiCtaajcg3ARCfLL5dbzXofzU4CpkjmtP/+Eicm8Jwaak5bQ1+ePuKfgV7WOsZzuegJzaaQ4YgsjAIMRQKbMj8X67xEbOaHOh9kLeA0XuP2Tkzd1O93/YaNMNGHdPXAI63pKxxpt2NfyY4b6KtyM4U37TeohVKa5kON9sZpjk9668vZXPMSxZp9Bt5bRAKi5XUIj7RVy8rnjdLkK1XKUrVTZdHPd2YNnJupX11ekUffoXwKxeEg==
 sidebar_class_name: "get api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -24,32 +24,38 @@ import Translate from "@docusaurus/Translate";
   as={"h1"}
   className={"openapi__heading"}
   children={"Universal scan status stream (SSE)"}
-></Heading>
+>
+</Heading>
 
 <MethodEndpoint
   method={"get"}
   path={"/api/scans/stream"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Universal scan status stream (SSE)
+
+
+Events named `message` with JSON `{scan_id, status}`. The JWT may also be passed as a `token` query parameter for EventSource clients; URLs can leak into logs.
 
 <ParamsDetails
   parameters={undefined}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./universal-scan-status-stream-sse.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./universal-scan-status-stream-sse.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

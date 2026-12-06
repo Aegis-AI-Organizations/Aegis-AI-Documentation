@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`Aegis-AI-Agent-Crew` provides the CrewAI-based pentest orchestration image for Aegis. The image must run inside the Aegis Kubernetes cluster and coordinate three local Ollama-backed agents: `Planner`, `Guider`, and `Executor`.
+`Aegis-AI-Agent-Crew` provides the CrewAI-based pentest orchestration image for Aegis. The image must run inside the Aegis Kubernetes cluster and coordinate three local Ollama-backed agents: the orchestrator, the cyber expert and the command executor.
 
 The service is not the platform orchestrator. `Aegis-AI-Brain` remains responsible for scan workflows through Temporal. `Aegis-AI-Worker-Deployer` remains responsible for sandbox deployment and cleanup. Agent Crew is a specialized Temporal worker that Brain calls during the pentest phase.
 
@@ -100,9 +100,9 @@ Output:
   "summary": "CrewAI pentest completed.",
   "findings": [],
   "agent_trace": {
-    "planner": "Planner reasoning summary.",
-    "guider": "Guider risk assessment summary.",
-    "executor": "Executor tool summary."
+    "orchestrator": "Orchestrator summary.",
+    "cyber_expert": "Cyber expert risk assessment summary.",
+    "command_executor": "Command executor tool summary."
   },
   "final_report_markdown": "# CrewAI Pentest Report\n\nThe scan completed with evidence-backed findings and remediation guidance."
 }
@@ -145,9 +145,10 @@ The worker validates constraints before running the crew. If an input requests d
 ## Error Handling
 
 - If Temporal cannot be reached, the container exits in worker mode.
-- If Ollama cannot be reached, `run_crew_pentest` returns a controlled failure with a clear error code.
+- If Ollama cannot be reached, `run_crew_pentest` returns `COMPLETED` with the fallback error code `OLLAMA_UNREACHABLE_FALLBACK` and no new Crew findings. Inspect `error_code` and the report content as well as the status: `COMPLETED` can mean a deterministic fallback without model execution. Runtime exceptions return a generic `CREW_EXECUTION_FAILED`.
 - If a model times out, the response identifies the failed agent.
-- If model output is not valid, the worker attempts one local normalization pass before failing with a schema validation error.
+- If model output cannot be converted, the report can yield no structured findings while the narrative output is retained. There is no explicit single-normalization-then-fail routine.
+- Tools check the supplied host and port against the scan scope, findings are verified against recorded tool outputs, and Nmap is bundled in the image. These are application-level checks, not a proven egress boundary: the HTTP reachability tool follows redirects. CLI runs set no scope. Langfuse tracing is optional.
 - If the sandbox endpoint cannot be reached, the worker returns a reachability finding or partial failure depending on where the failure occurs.
 
 ## Testing Strategy

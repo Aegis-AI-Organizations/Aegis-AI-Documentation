@@ -8,20 +8,11 @@ L'agent Aegis est une sonde Rust légère installée dans l'infrastructure clien
 2. Un token de déploiement valide au format `ag_<43+ caractères URL-safe>`.
 3. Un accès HTTPS sortant depuis l'hôte vers la Gateway.
 
-## Lancer avec Docker
+## Installer
 
-```bash
-docker run -d \
-  --name aegis-agent \
-  --restart unless-stopped \
-  --read-only \
-  --cap-drop=ALL \
-  -e GATEWAY_URL="https://api.aegis-ai.fr" \
-  -e DEPLOYMENT_TOKEN="<VOTRE_TOKEN_DE_DEPLOIEMENT>" \
-  -e AGENT_NAME="$(hostname)-aegis-agent" \
-  -v aegis-agent-state:/var/lib/aegis-agent \
-  ghcr.io/aegis-ai/aegis-agent:latest
-```
+Consultez [Installation de l'agent](./install-infrastructure.md) pour les commandes
+Docker, systemd et Helm maintenues. Vérifiez les permissions et la persistance
+nécessaires à la méthode choisie avant le lancement.
 
 Le token de déploiement sert uniquement au premier enregistrement. La Gateway retourne ensuite un `agent_id` et un `agent_secret`; l'agent utilise ce secret pour les heartbeats et les URL d'upload.
 
@@ -31,13 +22,18 @@ Dans le Dashboard, ouvrez le tableau de bord sécurité et consultez le panneau 
 
 - `Agents déployés` doit augmenter après l'enregistrement.
 - `Actifs` doit augmenter après le premier heartbeat.
-- `Dernière remontée` doit se mettre à jour régulièrement.
+- Rechargez/remontez le panneau pour actualiser `Dernière remontée` et les compteurs ; le résumé charge actuellement au montage.
 
-Pour une vérification locale :
+Pour un agent natif exécuté sur cet hôte, vérifiez l'endpoint de santé local :
 
 ```bash
 curl http://127.0.0.1:8081/health
 ```
+
+L'exemple Docker minimal ne publie pas ce port : la boucle locale du conteneur
+n'est pas celle de l'hôte. Utilisez les logs du conteneur et le statut du Dashboard.
+La santé peut renvoyer 503 si sa dépendance Ingest est indisponible, même lorsque
+le processus fonctionne. Elle ne prouve ni l'enregistrement Gateway, ni le succès des uploads.
 
 ## Développement local
 
@@ -53,4 +49,7 @@ cargo run
 
 ## Sécurité du token
 
-Le token de déploiement est secret et n'est affiché qu'une seule fois après l'activation du compte ou une rotation. S'il fuit, révoquez-le ou faites une rotation depuis les paramètres du Dashboard avant de déployer de nouveaux agents.
+Le token de déploiement est secret et affiché une fois après activation ou rotation.
+Gérez-le depuis **Agents**, pas les paramètres. Révoquez/renouvelez un token ayant
+fuité avant de déployer de nouveaux agents. Gardez un token valide si des identifiants
+d'exécution rejetés imposent un réenregistrement ; il n'est pas consommé par un seul usage.

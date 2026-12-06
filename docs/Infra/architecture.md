@@ -1,37 +1,37 @@
-# Infrastructure Architecture
+# Aegis AI Infrastructure: MVP Architecture
 
-Aegis runs as a set of services on Kubernetes. Public traffic reaches the Dashboard and Gateway, while backend services communicate through internal service endpoints and gRPC.
+**Scope:** declared MVP configuration. The repository files do not establish what is currently deployed in production.
+**Orchestration:** Kubernetes, with GitOps through Argo CD (app-of-apps).
+
+`Aegis-AI-Infra` declares the deployment as YAML manifests and Helm values. Environments include Docker Compose, kind (`dev-core`, `dev-full`), the MVP and a production overlay.
+
+## Platform logic flow
+
+Public traffic reaches the platform through a Cloudflare Tunnel and an edge Nginx reverse proxy, which routes directly to the services.
 
 ```mermaid
-flowchart LR
-    User[User Browser] --> Dashboard
-    Dashboard --> Gateway[API Gateway]
-    Agent[Aegis Agent] --> Gateway
-    Gateway --> Brain
-    Brain --> Temporal
-    Brain --> Postgres[(Postgres)]
-    Brain --> Neo4j[(Neo4j)]
-    Brain --> Redis[(Redis)]
-    Brain --> Storage[(Object Storage)]
-    Temporal --> Workers[Worker Pods]
+graph TD
+    User([Analyst]) --> Edge[Cloudflare Tunnel and edge proxy]
+    Edge --> Gateway[API Gateway]
+    Edge --> Dashboard[Dashboard]
+    Gateway --> Brain[Brain]
+    Gateway --> Data[(PostgreSQL, Redis, Neo4j, MinIO)]
+    Brain --> Temporal[Temporal]
+    Temporal --> Workers[Pentest, Ingest, Deployer, CrewAI workers]
+    Brain --> PG[(PostgreSQL)]
+    KEDA[KEDA] --> Workers
 ```
 
-## Core Components
+The Gateway is not limited to the Brain: it is configured with PostgreSQL, Redis and Neo4j, and its egress allows PostgreSQL, Temporal, the Brain, Redis and Neo4j. The ingestion path also uses MinIO, ClickHouse and Neo4j.
 
-| Component   | Role                                           |
-| ----------- | ---------------------------------------------- |
-| Dashboard   | Browser UI                                     |
-| API Gateway | REST/SSE edge and policy layer                 |
-| Brain       | gRPC business service and orchestration        |
-| Agent       | Customer-side infrastructure probe             |
-| Workers     | Scan, ingest, deploy, or remediation execution |
-| Redis       | cache, rate limiting, transient state          |
-| Neo4j       | topology and relationship graph                |
-| Temporal    | workflow orchestration                         |
+## Network posture
 
-## Operating Principles
+Network policies are declared with Cilium (see [network policies](./cilium-network.md)). PostgreSQL accepts the Gateway, the Brain and Temporal. Sandboxes get default-deny egress from the Deployer, with DNS and external-mock exceptions and declared topology flows; they do not receive general Internet access.
 
-- Keep public ingress limited to Dashboard, Gateway, and documented health endpoints.
-- Keep tenant identity attached to every backend operation.
-- Use secrets and config maps instead of hard-coded credentials.
-- Treat workers as isolated and replaceable execution units.
+## Transport security
+
+mTLS is partial, not cluster-wide: it covers specific Gateway to Brain gRPC links, and the worker values explicitly disable Temporal TLS. See [mTLS](./security-mtls.md).
+
+## Continuous delivery (GitOps)
+
+Argo CD watches the repository and reconciles the configured applications. Rollout health depends on the controller and on each workload; generic probes default to disabled and workers disable them, so do not assume universal readiness checks.

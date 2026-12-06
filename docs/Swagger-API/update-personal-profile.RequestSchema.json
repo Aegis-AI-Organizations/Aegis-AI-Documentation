@@ -1,14 +1,1 @@
-{
-  "title": "Body",
-  "body": {
-    "required": true,
-    "content": {
-      "application/json": {
-        "schema": {
-          "type": "object",
-          "properties": { "name": { "type": "string", "example": "Jane Doe" } }
-        }
-      }
-    }
-  }
-}
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["name"],"properties":{"name":{"type":"string"},"avatar_url":{"type":"string"}}}}}}}

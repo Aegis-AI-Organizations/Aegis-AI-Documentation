@@ -1,12 +1,14 @@
 # CI/CD Pipeline
 
-Every Aegis repository runs the same reusable-workflow pipeline on GitHub Actions.
-Deployment to Kubernetes is not done by CI directly — CI publishes artifacts and
-Argo CD reconciles the cluster from Git (see [GitOps & Argo CD](../Infra/gitops-argocd.md)).
+Aegis repositories use reusable GitHub Actions workflows, with triggers and jobs
+specific to each repository. Kubernetes delivery follows the GitOps model: CI
+publishes artifacts and Argo CD reconciles configured applications from Git
+(see [GitOps & Argo CD](../Infra/gitops-argocd.md)).
 
 ## Per-repository pipeline
 
-`ci-orchestrator.yml` chains three reusable workflows:
+A typical service `ci-orchestrator.yml` chains lint, tests and release. The portal
+uses documentation deployment instead of a container release:
 
 ```mermaid
 flowchart LR
@@ -21,8 +23,10 @@ flowchart LR
 | Build & Test | `build-and-test.yml` | after lint          | Compile, unit/integration tests, coverage        |
 | Release      | `release.yml`        | push to `main` only | Build and publish the container image / artifact |
 
-Runners are ephemeral and tokens are narrowly scoped (`contents`, `packages`,
-`pages`, `id-token` as needed).
+Check the permissions in each workflow. The portal orchestrator currently requests
+write permissions for `contents`, `packages`, `pages` and `id-token`; its Pages
+deployment job declares `contents: read`, `pages: write`, `id-token: write`.
+Ephemeral runners and permission declarations alone are not supply-chain guarantees.
 
 ## Contract sync — `proto-sync.yml`
 
@@ -47,7 +51,7 @@ flowchart LR
 
 ## Documentation sync — `docs-sync.yml`
 
-Each service repo watches `docs/**` and `README.md` on `main`:
+Service repositories with `docs-sync.yml` watch `docs/**` and `README.md` on `main`:
 
 ```mermaid
 flowchart LR
@@ -68,9 +72,10 @@ flowchart LR
 
 Release images land in the container registry. `Aegis-AI-Infra` references image
 tags in per-service `values.yaml`; **Argo CD** (App-of-Apps) syncs the cluster to
-that Git state. There is no `kubectl apply` from CI.
+that Git state. Infrastructure bootstrap scripts are a separate administrative
+operation; this diagram does not certify the state of a running cluster.
 
 ## Shared automation — `aegis-automation.yml`
 
-Present in every repo for org-wide maintenance tasks (branch alignment, metadata,
-housekeeping). It is orthogonal to the build/test/release path above.
+Where present, this workflow handles organization maintenance tasks (branch
+alignment, metadata, housekeeping), separately from build/test/release.

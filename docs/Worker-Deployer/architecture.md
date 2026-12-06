@@ -1,30 +1,28 @@
-# Deployer Worker Architecture
+# Deployer Architecture: Sandbox Rendering Engine
 
-The Deployer Worker provisions controlled worker or sandbox resources for Aegis workflows. It is a backend component and should be driven by Brain orchestration.
+The **Aegis AI Deployer Worker** is a **Go** Temporal worker that builds the per-scan sandbox in Kubernetes and tears it down afterwards. See [the API](./api.md) for its activities.
 
-## Responsibilities
+## Design
 
-- Create isolated execution resources.
-- Apply least-privilege Kubernetes manifests.
-- Report deployment status back to the orchestrator.
-- Clean up temporary resources after workflow completion.
+1. **Topology supplied by the Brain.** The Deployer renders the topology it receives in `CreateSandbox`; it does not query Neo4j itself.
+2. **Dedicated namespace.** Each scan gets `aegis-war-room-<scan_id>`, not a `sandbox-*` name.
+3. **Orchestration.** The Brain drives it through Temporal activities on `DEPLOYER_TASK_QUEUE`.
 
-## Kubernetes Boundary
+## Isolation as implemented
 
-The deployer must run with narrowly scoped RBAC. It should not have unrestricted cluster-admin permissions in production environments.
+- **NetworkPolicy:** the worker creates ordinary namespaced `networking.k8s.io/v1` NetworkPolicies with default-deny egress, DNS and external-mock exceptions and the declared topology flows. It does not create Cilium cluster-wide policies.
+- **Runtime:** a RuntimeClass is optional (`SANDBOX_RUNTIME_CLASS`). If it is empty or unavailable, the worker falls back to the cluster default runtime, so gVisor is not guaranteed. See [gVisor](../Infra/gvisor-sandbox.md).
+- **Limits:** per-scan ResourceQuota and LimitRange objects are applied.
+- **Fidelity:** rendering covers the supported topology fields (workloads, services, startup, files, resources, security contexts, readiness), not the exact security context of the real target, and not autoscaling groups, ingress or load balancers.
+
+KEDA scaling and the least-privilege RBAC of the worker's service account are deployment configuration, not verified here.
 
 ## Flow
 
 ```mermaid
-flowchart LR
-    Brain[Brain Workflow] --> Deployer[Deployer Worker]
-    Deployer --> K8s[Kubernetes API]
-    K8s --> Worker[Worker Pod]
-    Deployer --> Brain
+graph TD
+    Brain[Brain workflow] -- "CreateSandbox(topology)" --> Deployer[Deployer worker]
+    Deployer -- "render" --> K8s[Kubernetes namespace]
+    K8s --> Sandbox[Sandbox workloads]
+    Deployer -- "endpoints and summary" --> Brain
 ```
-
-## Failure Handling
-
-- Resource creation should be idempotent.
-- Cleanup should tolerate missing resources.
-- Status updates must distinguish pending, ready, failed, and deleted resources.

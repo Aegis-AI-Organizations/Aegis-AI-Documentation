@@ -4,18 +4,18 @@ import { describe, expect, it } from "vitest";
 import Home from "./index";
 
 describe("documentation homepage", () => {
-  it("renders the hero content and CTA links", () => {
+  it("offers direct paths to installation, architecture and the API", () => {
     render(<Home />);
 
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByText("Autonomous", { exact: false }),
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: /Install the agent/ }),
+    ).toHaveAttribute("href", "/docs/Agent/install-infrastructure");
     expect(
-      screen.getByRole("link", { name: "Platform Documentation" }),
-    ).toHaveAttribute("href", "/docs/Overview/introduction");
+      screen.getByRole("link", { name: /Understand the architecture/ }),
+    ).toHaveAttribute("href", "/docs/Overview/system-architecture");
     expect(
-      screen.getByRole("link", { name: "Interactive API (Swagger)" }),
+      screen.getByRole("link", { name: /API reference/ }),
     ).toHaveAttribute("href", "/docs/Swagger-API/aegis-ai-gateway-api");
-    expect(screen.getByText("Microservices Core")).toBeInTheDocument();
   });
 });

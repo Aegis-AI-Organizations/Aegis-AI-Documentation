@@ -1,11 +1,11 @@
 ---
 id: rotate-session-tokens
-title: "Rotate session tokens"
-description: "Uses the secure refresh cookie to issue a new Access Token."
-sidebar_label: "Rotate session tokens"
+title: "Refresh the access token"
+description: "Uses the `refresh_token` cookie to issue a new access token. No user JWT is required."
+sidebar_label: "Refresh the access token"
 hide_title: true
 hide_table_of_contents: true
-api: eJylVs1u20YQfpUBAxSOoB8nuQQ61Xad1EWCCpaSAo2CYEWOyI2Xu+zuUo4iGOgbFCh6ag9F36Jv1T5Cv1nSimwfe5LInf1m5ptvZrjLCg65103UzmbT7E3gQLFiCpy3nsnz2nOoKHfuSjNFRzqElkmR5Ws6yXMOgRbuiu04G2ZRlSGbvstOWkDYqHOVYN8PM4A0zgI8m+6yp8fH8nPXcwIh76KKXAArdzYCQwxV05gea/IxiPUuC3nFtZJ/cdsw7rvVR84jLjbeNeyj7nypFOKHKOgH1iF6bcvsZpjxp0Yjug/68FjDd8keaHeDnDPCKgK1SM5QutqlCKDk4kMHcN+PuFF1Y+TVKSsP6Bu5omN6JXxd9gzh4EbOao6VK3DYuJDSUrHC00TBdtKXBa8D+w17YX2Xtd7AooqxCdPJRDV6rLjUYaz0ZPP0QS4z74o2lwc6txvtna3BNx0tXs3pyfgZsV07n3PxGMkdYgPauFyZCnFNnx8/P36A/EqO6RvesHFNAj1wkN28l6ihLh23KeyOEOEAj+8Pj+dS5K6Oh0Z7diUc4SCZ4XnVUTvs/7xwvlZQUPbdD4sHQR5qFzKPrbdc0GpLHcPGlVCEFEKDh+TztljCKZ1c0Eso9Vpt6WR28QD9Ef375x9//fP3L7Q3P4OgvTM0M8qyXFrapV2g1QaD+5CDAdostWGly2oEOa8lFZszoSQVQ1VJdmTUlj3hMBl3MG69Zhv0hinfrtgXLI9MjVFRUMa0tBeR0CUbjZj7Rh9C0nqtwUDXMNLpIVf2rr8hbVpj2auVNigPSZsYo0tGZEOKrGpClKpkKfSQlAWhGga2JOnJhBHGkvejR8LQ7z+DFUyZ1xgqcrS0A2Gjja6WKUAzwMA57g8GU1p4XaIpE2ztrI5I2yhf8giRmn5kSVgSeKDGXbPvSrrgunEemrx2/mpt3LUEIa4WlWcV6eIgD/HUayNyXlktWgZbbh2S57O351SoqND9YCWPnYfQcK6V0Z/xKE6kKoY53jo6hwffeI1CXJ6enImT14kpqlsT9QijTqFPnC+V1Z87ouhax4pKr2yLNDEaDcp1NG/B5ElRa1Sj/zntOB4Sx3z8uPf4QgNRYqKXDhNCHlJur3vm0rjCXLehrZuuuF3tCLNWFBO6AkqSV6TaQkf5r81hAX/7lea3rH9Fd8f+0u5l3Y8SEEg/snejhW9DJAVpaXCM1uPp0j4ZI+qZ17Xy2wQl0aJzqWv9vlOPQuV8HBnou5BUn8qtOSf9QC8+6BBvy/jtYjEbOWu2XZCgvt9mPdSlLBu5tx91AHyWwmBfd5qkeQ7pBoE7B41b2BaNg/ClQ0t1WP61zlNxoT+5kmgajUYoh+gLFTD0VgJ0dkrPxsfjY0TAay1j5xK1pXn0bSLj8WBpMVE2nTGmSbLudyIkJ9PIqvrLMNrX4NxiajH3O+fePuh3gSyjGnWU7dTf+3p/hnnXl//ACTYFpMsRhUkTUTYStHJgkZiUDuw4S9oK94fi7stO/7/fGd34j2jBCeaaTvs3Zbvr9+S7TKZ4Jh8e3abEVpGFJSe73UoFfuPNzY28/qlFWWXzgHHltVrJlMcewgVWBdaJ7Kgr3vY7o5FlvFGmlQgefJnI9tpv7tn38wUI+w9ROEtd
+api: eJzNVttuGzcQ/ZXBBmhtVZLlJH2o/FI3cVsXaSpYSvMQFwm1O5JY75IbkitbFfwTRd/7i/2EniFXF1sBWvSpgADtLofDmTNnDmed2ZqdCtqayyIbZs4GFbjn2Xt86gV7w8Zn3axgnztdix2s3mCdwoLpg+OZY794Hw0/UG7tjWYKlrT3DZMiw7ek8hz+KNr06bWlxrOjH95OYEWOPzbacdG/NhN4bB0mY1k3NlCKqiBlCrzDpi5VzhWbsDkRhp4DfCDWoOY+G77LzhuEaILOY3rZL93Mc944HVZYxRvOqa1BKtlwnT0dDOTvYZ6TGER7Ojzn1gR4FENV12Xr+eRXL9brzOcLrpQ8hVXN2G+nv3IesLF2AnPQ6ayER8Jsz9oHp808u79HCjqU8klSuGrDxIIsPR+cHgZ69QC1CuDDU5e0WapSF12yjviuFpgzuPhy8OzQxUO0aKpyuCqoMWqpdKmmJcfIKg4LK0yprY+ZqbDA24mq9YmCi5O2gJmg7ZbspBTrrHElrBYh1H54IsZ9xXPte0r3Z+6AX6NmCnDpO8B+q1b05urVGRUoul3FmrcR6RKlpKrxgaZMOErPdExw/zicVtpclYsU7sNzXskKveQll7aOri/MUjtr4vPRUit6PdfmjkbO3q2Os/s9Do2l2Kme37By7ATAvWrK4QJCNMP7NBrhS3r41rpKgUkZ2uAgrvO9hgHbQ+MM2D9d0Q7m0iKwPl0sEWkPzGFVUV5qvHmqgJkqvaVawYsGYB6d+KHt0Y8NuxWWnEIt0YcotjKr2I7ONoHPqEYNsSANLklZp39LpFiwKrDApefbBTvuC5vO5zj05bY6k0es/rc4qPl7+kJK3fNqxpQvEGAehD+P0Xlhq1oi3mNEQmoGmieEJCQPKoJicHEGDBsvFAadgy5TR0tC2OB4aVuF2CQz5hyg/6ccsPu9T9sPSM2uFw1oK7kgXzL+RJEfphB7T5uZjVFt1EEW6fxy2yjno8uDY588oa3dC+iXsyWNSmVYrK9NUt1O57GvTkcUw26EHoIbAG/1uaeri/EkKvF4fEGQiNpqRArpvRQ1NgaKl/a8VH4xtcol3U4JydWwkRbRBw2i9+l8IzFo5IVaapQFxYWNF3aKr1Rr3m2KPtG9JfgIOKPkQSX7ktET5DzOgfK16dBVi+AmANmnja8RpnjWjjzI0MhOMUZ3QE98rkwyndmytLc04aq2DvW6te5mJl8gck0ZNtsULLUpoLq+S7zUBZucU97b3HBtWdfu+FEZxAP+zZVpuwsb5V5sM2s5nog9VShYTDrPrZNTBMdPpf3Xn3/8TuNWougzeqjq1+aRyj9CeVPN4bU57YMUI6crBbGQXZ3OMGpEEjtKV+ORhzqEXqmXXBwjiKeya5yGBwLhvUCPyGVze0elmaK9t8+gTsgq4OabQnp8G5DE47hk5ZkqW3Cf/mk0wNnPYsRbTBIDvJwM9Q4oN9izpSueQGeUCO3AKLeYdiPygsOGoaoANrPG4ZtLllCA/AaMHduK97wBEqrTpQXuooxwlQhHaO9CEFclYnwuMV4hYCp1pQMKKfG9RUkAT4GU8NsSphtnI9Ax+Y87kAPKTpcjOjodDOJzpQ2gO941WZJxHxfjhzO0cs4ceaM3WuPp+8lkRM+ffpXQTe4dzXC6F4kCxLNdVHtzQCRbr9cDjy8xDzmRsZ+l1tYM6Vn/tD+go/MkdCb2f5xFwm6WgmGXiq06pP477sThbZkcQbiip3bowk0gwmdUtdO9LcsvDK5C5jg8dR9PGg+mDExnWlZbl1/vr0JfUT6WQWt3EphTO80BTRAVWIaeSpk9i+3kBQj359zHOrzeDY//9/E53XmB78IJDHW8FyOq63bae4fpV8NSBpFM5ug08WE4ilMW1tfrKXr3jSvv7+VzHDnS0L1UTsdhEm/wmyaKOCLe8KodfWq5PDG5NhLHwaAtQ9h2Ch39NJ6gMn8DrIeCGg==
 sidebar_class_name: "post api-method"
 info_path: docs/Swagger-API/aegis-ai-gateway-api
 custom_edit_url: null
@@ -23,33 +23,41 @@ import Translate from "@docusaurus/Translate";
 <Heading
   as={"h1"}
   className={"openapi__heading"}
-  children={"Rotate session tokens"}
-></Heading>
+  children={"Refresh the access token"}
+>
+</Heading>
 
 <MethodEndpoint
   method={"post"}
   path={"/api/auth/refresh"}
   context={"endpoint"}
 >
-
+  
 </MethodEndpoint>
 
-Uses the secure refresh cookie to issue a new Access Token.
+
+
+Uses the `refresh_token` cookie to issue a new access token. No user JWT is required.
+The refresh token is not rotated and no replacement cookie is set.
+
 
 <ParamsDetails
   parameters={undefined}
 >
-
+  
 </ParamsDetails>
 
 <RequestSchema
   {...require("./rotate-session-tokens.RequestSchema.json")}
 >
-
+  
 </RequestSchema>
 
 <StatusCodes
   {...require("./rotate-session-tokens.StatusCodes.json")}
 >
-
+  
 </StatusCodes>
+
+
+      

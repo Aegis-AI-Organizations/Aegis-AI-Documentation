@@ -3,7 +3,8 @@
 Aegis AI est une plateforme de microservices événementielle sur Kubernetes. Le
 trafic public entre par une façade unique (Dashboard + API Gateway). Toute la
 logique métier réside dans le Brain, qui orchestre les workers via Temporal.
-Chaque saut interne est authentifié.
+La couverture de l'authentification interne dépend du service et du déploiement ;
+le mTLS n'est pas généralisé à tous les échanges.
 
 ```mermaid
 flowchart TB
@@ -72,7 +73,7 @@ flowchart TB
 | ------------------------------ | ---------------------------- | --------------------------------------------------------------------- |
 | Navigateur → Gateway           | HTTPS REST + SSE             | Access token JWT ; refresh via cookie HTTP-only.                      |
 | Agent → Gateway                | HTTPS REST + `PUT` présigné  | Token de déploiement pour l'enregistrement, puis secret agent.        |
-| Gateway → Brain                | gRPC sur mTLS                | Certificat client validé ; identité tenant dans les métadonnées gRPC. |
+| Gateway → Brain                | gRPC sur mTLS                | Requis par le client Gateway ; Brain doit activer TLS et charger des certificats valides. |
 | Brain → Temporal               | SDK Temporal                 | Workflows durables résistant aux redémarrages de pods.                |
 | Temporal → Workers             | Files de tâches              | Une file par classe de worker (ex. `CREWAI_TASK_QUEUE`).              |
 | Brain → PostgreSQL             | SQLAlchemy 2.0               | Toutes les données relationnelles rattachées au tenant.               |
@@ -100,7 +101,7 @@ flowchart TB
   politiques.
 - Les workers sont sans état, isolés et remplaçables ; ils ne reçoivent du travail
   que par l'orchestration backend.
-- Le trafic offensif ne cible jamais que le jumeau numérique provisionné par le
-  Deployer.
+- Le trafic offensif doit cibler le jumeau numérique provisionné par le Deployer ;
+  vérifiez les restrictions de cibles et les politiques de sortie avant un pilote.
 - La configuration et les secrets proviennent des secrets / config maps
   Kubernetes, jamais de Git.

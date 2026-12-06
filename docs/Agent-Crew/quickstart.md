@@ -94,18 +94,18 @@ pytest -q
   the Brain.
 
 If Temporal is unreachable the container exits (worker mode). If Ollama is
-unreachable, `run_crew_pentest` returns a controlled failure with a clear error
-code. See [architecture.md](./architecture.md) for the full error matrix.
+unreachable, `run_crew_pentest` returns `COMPLETED` with a fallback error code and no new Crew findings: check `error_code` and the report, not only the status. See [architecture.md](./architecture.md) for the details.
+
+Source default mode is `cli`; the Docker image defaults to `worker`. A Docker CLI run needs explicit reachable model endpoints, and `.svc.cluster.local` addresses only resolve inside the cluster. Local installs need Nmap available; the current-main image bundles it.
 
 ---
 
 ## Production deployment
 
 The image is published to `ghcr.io/aegis-ai-organizations/aegis-ai-agent-crew`
-as a **public** GHCR package, so fresh clusters can pull it without relying on
-node-local image cache or `imagePullSecrets`.
+to GHCR. Package visibility, successful publication, the exact deployed tag, deployment health and Argo CD reconciliation are not verified here; check them before relying on pulls without `imagePullSecrets`.
 
-- **Pin an immutable release tag** (e.g. `v2.0.8`) in production Kubernetes
+- **Pin a release tag** (a versioned tag is not inherently immutable; prefer a digest) (e.g. `v2.0.8`) in production Kubernetes
   manifests. Never deploy `latest`.
 - Runtime defaults: `CREWAI_MODE=worker`, `CREWAI_TASK_QUEUE=CREWAI_TASK_QUEUE`,
   `TEMPORAL_HOST=aegis-temporal-mvp-frontend.aegis-system.svc.cluster.local:7233`.

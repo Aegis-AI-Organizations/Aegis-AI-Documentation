@@ -8,8 +8,8 @@ each service repository, and aggregated here at build time.
 
 | Source                             | What it produces                                      | Where it lives                                           |
 | ---------------------------------- | ----------------------------------------------------- | -------------------------------------------------------- |
-| `docusaurus-plugin-openapi-docs`   | The 40+ `Swagger-API/*` REST reference pages          | Generated from `openapi.yaml` into `docs/Swagger-API/`   |
-| `docusaurus-plugin-remote-content` | One file per service, fetched from that repo's `main` | `docs/<Service>/…` (en) and `i18n/fr/…/<Service>/…` (fr) |
+| `docusaurus-plugin-openapi-docs`   | REST/SSE reference pages in English and French       | English contract `openapi.yaml`, French prose `openapi.fr.json` |
+| `docusaurus-plugin-remote-content` | Selected files fetched from each owner's `main`      | `docs/<Service>/…` (en) and `i18n/fr/…/<Service>/…` (fr) |
 | Hand-written pages                 | Everything else (Overview, quickstarts, guides, …)    | Committed directly in `docs/` and `i18n/fr/…`            |
 
 ### Remote-synced files
@@ -21,15 +21,15 @@ Gateway, `workflows.md` for Brain, `security-mtls.md` / `infrastructure-keda.md`
 for Infra).
 
 :::warning
-The remote plugin **overwrites the local copies on every build**. Editing a
+The remote plugin **overwrites local copies on normal builds**. Editing a
 remote-synced file inside this repository has no lasting effect — change it in the
 owning service repo's `docs/{en,fr}/` folder instead. The committed copies here
 are effectively a cache.
 :::
 
-`Aegis-AI-Agent-Crew` is currently **not** remote-synced (its `docs/` are not
-public on `main`); its portal pages are hand-maintained until the two commented
-blocks in `docusaurus.config.ts` can be re-enabled.
+`Aegis-AI-Agent-Crew` is currently **not** remote-synced: its two plugin blocks
+are commented out in `docusaurus.config.ts`. Its portal pages are hand-maintained;
+re-enabling imports requires checking the source files and publication workflow.
 
 ## Repository layout
 
@@ -60,9 +60,10 @@ Aegis-AI-Documentation/
    merge to `main`, `docs-sync.yml` triggers a portal rebuild (see
    [CI/CD Pipeline](./ci-cd.md)). Add the file to that service's block in
    `docusaurus.config.ts` if it is new.
-3. **API reference** — edit `openapi.yaml`, then regenerate:
+3. **API reference** — edit `openapi.yaml` and the French prose dictionary
+   `openapi.fr.json`, then regenerate both languages:
    ```bash
-   npm run clean-api-docs all && npm run gen-api-docs all
+    DOCS_USE_COMMITTED_CONTENT=true npm run gen-api-docs
    ```
 
 ## Internationalization
@@ -74,7 +75,9 @@ The default locale is `en`; `fr` is a full translation.
 - UI strings: `npm run write-translations -- --locale fr` scaffolds
   `code.json`, `navbar.json`, `footer.json`, and `current.json`; fill in the
   `message` values. Existing translations are preserved on re-run.
-- The API reference is English-only by design.
+- The API reference is generated in both languages. `operationId`, routes, JSON
+  field names, enum values and example payloads remain unchanged. The generator
+  rejects untranslated prose rather than silently publishing English fallback.
 
 ## Local development
 
@@ -87,4 +90,13 @@ npm run serve                 # serve the built site
 ```
 
 `npm run build` performs live network fetches for every remote-content entry; a
-404 on any of them fails the build.
+404 on any of them fails the build. Imported files are retained for post-build
+checks; the next normal build can still overwrite them from remote `main`.
+
+To preview owner changes before they reach `main`, stop the development server,
+mirror the reviewed owner FR/EN files into their existing portal snapshots, then
+run `npm run build:local` and `npm run serve`. This opt-in build keeps snapshots:
+no remote downloads or post-build deletion. It is not the publication command.
+
+Merge the owner source changes first, then use a normal portal build to verify
+the actual remote integration. Editing only a snapshot still is not a lasting fix.

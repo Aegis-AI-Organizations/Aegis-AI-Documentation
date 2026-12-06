@@ -2,7 +2,7 @@
 
 ## Objectif
 
-`Aegis-AI-Agent-Crew` fournit l'image Docker d'orchestration pentest CrewAI pour Aegis. L'image doit tourner dans le cluster Kubernetes Aegis et coordonner trois agents locaux basés sur Ollama : `Planner`, `Guider` et `Executor`.
+`Aegis-AI-Agent-Crew` fournit l'image Docker d'orchestration pentest CrewAI pour Aegis. L'image doit tourner dans le cluster Kubernetes Aegis et coordonner trois agents locaux basés sur Ollama : l'orchestrateur, l'expert cyber et l'exécuteur de commandes.
 
 Le service n'est pas l'orchestrateur de plateforme. `Aegis-AI-Brain` reste responsable des workflows de scan via Temporal. `Aegis-AI-Worker-Deployer` reste responsable du déploiement et du cleanup de la sandbox. Agent Crew est un worker Temporal spécialisé appelé par Brain pendant la phase de pentest.
 
@@ -100,9 +100,9 @@ Sortie :
   "summary": "CrewAI pentest completed.",
   "findings": [],
   "agent_trace": {
-    "planner": "Résumé du raisonnement Planner.",
-    "guider": "Résumé de l'évaluation de risque Guider.",
-    "executor": "Résumé des tools Executor."
+    "orchestrator": "Résumé de l'orchestrateur.",
+    "cyber_expert": "Résumé de l'évaluation de risque de l'expert cyber.",
+    "command_executor": "Résumé des tools de l'exécuteur."
   },
   "final_report_markdown": "# CrewAI Pentest Report\n\nLe scan est terminé avec des findings appuyés par preuves et des recommandations de remédiation."
 }
@@ -145,9 +145,10 @@ Le worker valide les contraintes avant d'exécuter la crew. Si une entrée deman
 ## Gestion des erreurs
 
 - Si Temporal est injoignable, le conteneur quitte en mode worker.
-- Si Ollama est injoignable, `run_crew_pentest` retourne un échec contrôlé avec un code d'erreur clair.
+- Si Ollama est injoignable, `run_crew_pentest` retourne `COMPLETED` avec le code de repli `OLLAMA_UNREACHABLE_FALLBACK` et aucun nouveau finding Crew. Inspectez `error_code` et le contenu du rapport en plus du statut : `COMPLETED` peut correspondre à un repli déterministe sans exécution des modèles. Les exceptions d'exécution renvoient un `CREW_EXECUTION_FAILED` générique.
 - Si un modèle timeout, la réponse identifie l'agent en échec.
-- Si la sortie modèle n'est pas valide, le worker tente une normalisation locale une fois puis échoue avec une erreur de validation de schéma.
+- Si la sortie modèle ne peut pas être convertie, le rapport peut ne produire aucun finding structuré tout en conservant la sortie narrative. Il n'existe pas de routine explicite « une normalisation puis échec ».
+- Les outils vérifient hôte et port fournis par rapport au périmètre du scan, les findings sont vérifiés contre les sorties d'outils enregistrées, et Nmap est embarqué dans l'image. Ce sont des contrôles applicatifs, pas une frontière d'egress démontrée : l'outil de joignabilité HTTP suit les redirections. Les exécutions CLI ne définissent aucun périmètre. Le suivi Langfuse est optionnel.
 - Si l'endpoint sandbox est injoignable, le worker retourne un finding de reachability ou un échec partiel selon le point d'échec.
 
 ## Stratégie de tests

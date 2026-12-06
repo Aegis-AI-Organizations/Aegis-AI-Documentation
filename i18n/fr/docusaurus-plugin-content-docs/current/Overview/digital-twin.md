@@ -1,18 +1,25 @@
 # Jumeau numérique & cibles de test
 
-Aegis n'exécute jamais de trafic offensif contre la production du client. Chaque
-scan cible un **jumeau numérique** : une réplique isolée et jetable construite à
-partir de la topologie découverte par l'agent.
+La cible prévue des tests offensifs est un **jumeau numérique** : une réplique
+jetable construite à partir de la topologie découverte, et non la production du
+client. L'isolation dépend du namespace réel, des politiques réseau, du runtime
+et de la validation des cibles par les workers.
 
 ## Pourquoi un jumeau
 
 - L'exploitation, l'extraction de loot et les payloads pilotés par LLM comportent
-  un risque. Les exécuter contre une réplique supprime toute question de rayon
-  d'impact.
+  un risque. Une réplique réduit l'exposition sans éliminer les risques de sortie
+  réseau ou d'évasion.
 - Le jumeau est reproductible : un scan peut être rejoué et comparé.
 - Le jumeau est peu coûteux à détruire : chaque scan repart propre.
 
 ## Cycle de vie
+
+La réplique n'est pas une sauvegarde à l'identique. Images privées, identifiants,
+données, dépendances externes et découverte incomplète peuvent limiter sa fidélité.
+Utilisez des données synthétiques et des services externes simulés ; examinez les
+workloads générés, les restrictions de sortie et le résultat du nettoyage avant
+d'utiliser un nouvel environnement.
 
 ```mermaid
 flowchart LR

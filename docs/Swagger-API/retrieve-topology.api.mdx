@@ -1,0 +1,71 @@
+---
+id: retrieve-topology
+title: "Retrieve the infrastructure topology"
+description: "Read directly from the graph database, not proxied through Brain. Alias routes `/api/topology/latest` and `/api/infrastructure/topology` return the same data."
+sidebar_label: "Retrieve the infrastructure topology"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/Swagger-API/aegis-ai-gateway-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Retrieve the infrastructure topology"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/api/topology"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Read directly from the graph database, not proxied through Brain. Alias routes `/api/topology/latest` and `/api/infrastructure/topology` return the same data.
+Only admin and superadmin may override the tenant with `company_id`; for other roles it is ignored. The viewer role has no access.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./retrieve-topology.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./retrieve-topology.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./retrieve-topology.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

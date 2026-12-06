@@ -1,38 +1,17 @@
-# API Worker Fixer
+# API du worker Fixer
 
-Le Worker Fixer n'expose pas d'API REST publique. C'est un worker backend piloté
-par Brain ou l'orchestration de workflow ; les validations côté client,
-l'historique d'audit et les permissions passent par Brain et le Dashboard.
+Le Fixer est actuellement une **bibliothèque et un prototype** Go, pas un worker Temporal déployé. Il n'expose pas d'API REST et n'enregistre aucune activité Temporal : `cmd/fixer` affiche seulement des messages de démarrage.
 
-## Opérations internes
+## Ce qui existe
 
-| Opération                  | Objectif                                                                       |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| Proposer une remédiation   | Transformer une vulnérabilité confirmée + contexte en proposition de correctif |
-| Obtenir le statut          | Retourner l'état courant d'une tâche de remédiation                            |
-| Abandonner une proposition | Écarter une proposition générée non acceptée                                   |
+Une fonction de remédiation prend un dépôt et une vulnérabilité, et peut le cloner, appliquer un patch, le valider, committer et pousser, puis ouvrir une pull request ou merge request (des fournisseurs GitHub et GitLab existent). Elle renvoie un résultat comme `pr_opened` ou `failed_validation`, avec la branche, l'URL de la pull request et des logs.
 
-## Entrées requises
+Seuls deux motifs de remplacement SQL précis sont gérés. Le scanner utilisé pour la validation est une interface injectée ; aucune implémentation n'est fournie.
 
-- identifiant tenant / workflow ;
-- vulnérabilité confirmée et sa preuve ;
-- contexte de remédiation (asset affecté, type de service, version, emplacement du
-  code ou de la config) ;
-- contraintes (`allow_patch_apply`, `allow_pr_create` — désactivées par défaut).
+## Non implémenté
 
-## Sorties
+Il n'y a ni API propose/status/discard, ni identifiants de proposition ou états `pending`/`ready`, ni champ tenant, ni drapeaux `allow_patch_apply` ou `allow_pr_create`. Le raccordement Temporal, un scanner concret, les identifiants de dépôt et l'orchestration restent à construire.
 
-- id de proposition ;
-- texte de patch ou diff, plus une justification lisible ;
-- référence cible (fichier, manifest ou clé de configuration) ;
-- statut : `pending`, `ready`, `failed` ;
-- détails d'erreur en cas d'échec de génération.
+## Sécurité
 
-## Règles de sécurité
-
-- Privilégier une remédiation style pull request plutôt qu'une mutation directe.
-- Ne jamais appliquer de patch ni pousser de changement Git sauf autorisation
-  explicite du workflow.
-- Enregistrer acteur, tenant, finding et changement généré pour chaque proposition.
-- Garder les secrets hors des patchs et des logs.
-- Valider les changements générés avant de les présenter aux utilisateurs.
+Préférez la remédiation par pull request à la mutation directe, gardez les secrets hors des patchs et des logs, et validez les changements avant de les présenter. L'implémentation clone dans des répertoires temporaires : ne supposez pas que les secrets ne touchent jamais le disque.
