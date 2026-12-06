@@ -42,17 +42,17 @@ The Brain creates the user in `pending_activation`, stores only a hashed one-tim
 
 Current roles are:
 
-| Role             | Typical scope                   |
-| ---------------- | ------------------------------- |
-| `superadmin`     | Platform-wide administration    |
-| `admin`          | Aegis-side administration       |
-| `billing_aegis`  | Platform billing operations     |
-| `technicien`     | Technical support operations    |
-| `support`        | Support and customer assistance |
-| `owner`          | Customer organization owner     |
+| Role             | Typical scope                                    |
+| ---------------- | ------------------------------------------------ |
+| `superadmin`     | Platform-wide administration                     |
+| `admin`          | Aegis-side administration                        |
+| `billing_aegis`  | Platform billing operations                      |
+| `technicien`     | Technical support operations                     |
+| `support`        | Support and customer assistance                  |
+| `owner`          | Customer organization owner                      |
 | `billing_client` | Legacy; no billing API access and not assignable |
-| `operateur`      | Customer technical operator     |
-| `viewer`         | Read-only customer access       |
+| `operateur`      | Customer technical operator                      |
+| `viewer`         | Read-only customer access                        |
 
 ## Security Rules
 

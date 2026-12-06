@@ -1,1 +1,18 @@
-{"responses":{"200":{"description":"Profil mis à jour","content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string"}},"title":"MessageResponse"}}}},"400":{"description":"Corps de requête invalide"},"500":{"description":"Échec de la mise à jour"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Profil mis à jour",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": { "message": { "type": "string" } },
+            "title": "MessageResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Corps de requête invalide" },
+    "500": { "description": "Échec de la mise à jour" }
+  }
+}

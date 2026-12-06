@@ -136,18 +136,18 @@ de topologie. Vérifiez le [périmètre de collecte](./telemetry.md) avant l'ins
 
 ## 4. Configuration d'exécution
 
-| Variable                     | Obligatoire              | Description                                                      |
-| ---------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| `GATEWAY_URL`                | Non                      | URL de la Gateway. Par défaut : `https://api.aegis-ai.fr`.       |
-| `DEPLOYMENT_TOKEN`           | Oui au premier lancement | Token d'enregistrement de l'entreprise, réutilisable jusqu'à rotation/révocation. |
-| `AGENT_NAME`                 | Non                      | Nom lisible affiché dans Aegis. Par défaut : `rust-agent-01`.    |
-| `AGENT_ALLOW_HTTP`           | Local uniquement         | À mettre à `true` uniquement en développement local HTTP.        |
-| `AGENT_SECRET_FILE_OVERRIDE` | Non                      | Chemin personnalisé pour persister `agent_id` et `agent_secret`. |
-| `HEALTH_BIND_ADDR`           | Non                      | Adresse d'écoute du endpoint de santé. Par défaut : localhost.   |
-| `HEALTH_PORT`                | Non                      | Port du endpoint de santé. Par défaut : `8081`.                  |
-| `INGEST_HEALTH_URL`          | Non                      | URL HTTP de la sonde de dépendance utilisée par la santé locale. |
-| `INGEST_HOST` / `INGEST_PORT` | Non                    | Repli de la sonde, par défaut `localhost` / `7233`. |
-| `AEGIS_EXPORT_LOCAL_IMAGES` | Non                      | Valeur exacte `false` pour désactiver les tentatives d'export d'archives d'images locales. |
+| Variable                      | Obligatoire              | Description                                                                                |
+| ----------------------------- | ------------------------ | ------------------------------------------------------------------------------------------ |
+| `GATEWAY_URL`                 | Non                      | URL de la Gateway. Par défaut : `https://api.aegis-ai.fr`.                                 |
+| `DEPLOYMENT_TOKEN`            | Oui au premier lancement | Token d'enregistrement de l'entreprise, réutilisable jusqu'à rotation/révocation.          |
+| `AGENT_NAME`                  | Non                      | Nom lisible affiché dans Aegis. Par défaut : `rust-agent-01`.                              |
+| `AGENT_ALLOW_HTTP`            | Local uniquement         | À mettre à `true` uniquement en développement local HTTP.                                  |
+| `AGENT_SECRET_FILE_OVERRIDE`  | Non                      | Chemin personnalisé pour persister `agent_id` et `agent_secret`.                           |
+| `HEALTH_BIND_ADDR`            | Non                      | Adresse d'écoute du endpoint de santé. Par défaut : localhost.                             |
+| `HEALTH_PORT`                 | Non                      | Port du endpoint de santé. Par défaut : `8081`.                                            |
+| `INGEST_HEALTH_URL`           | Non                      | URL HTTP de la sonde de dépendance utilisée par la santé locale.                           |
+| `INGEST_HOST` / `INGEST_PORT` | Non                      | Repli de la sonde, par défaut `localhost` / `7233`.                                        |
+| `AEGIS_EXPORT_LOCAL_IMAGES`   | Non                      | Valeur exacte `false` pour désactiver les tentatives d'export d'archives d'images locales. |
 
 ## 5. Flux d'enregistrement
 

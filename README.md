@@ -35,6 +35,9 @@ Run `DOCS_USE_COMMITTED_CONTENT=true npm run gen-api-docs` to regenerate the
 English and French reference while preserving reviewed service snapshots.
 Missing French prose fails generation. Generated MDX is never edited manually.
 
+Generated JSON must pass the repository lint: after regeneration run
+`pre-commit run --all-files` until it passes (the first run reformats files).
+
 **Project ID:** AEGIS-CORE-2026
 
 ## 🏗️ System Architecture & Role

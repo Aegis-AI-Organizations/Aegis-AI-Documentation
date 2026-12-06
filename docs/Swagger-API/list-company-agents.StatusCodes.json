@@ -1,1 +1,41 @@
-{"responses":{"200":{"description":"Agent list","content":{"application/json":{"schema":{"type":"object","properties":{"agents":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","format":"uuid"},"company_id":{"type":"string","format":"uuid"},"name":{"type":"string"},"status":{"type":"string"},"last_seen":{"type":"string","format":"date-time","nullable":true},"created_at":{"type":"string","format":"date-time","nullable":true}},"title":"AgentRecord"}}},"title":"AgentListResponse"}}}},"500":{"description":"Failed to list agents"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Agent list",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "agents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string", "format": "uuid" },
+                    "company_id": { "type": "string", "format": "uuid" },
+                    "name": { "type": "string" },
+                    "status": { "type": "string" },
+                    "last_seen": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    }
+                  },
+                  "title": "AgentRecord"
+                }
+              }
+            },
+            "title": "AgentListResponse"
+          }
+        }
+      }
+    },
+    "500": { "description": "Failed to list agents" }
+  }
+}

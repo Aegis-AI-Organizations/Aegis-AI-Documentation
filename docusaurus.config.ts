@@ -61,7 +61,8 @@ const config: Config = {
           },
           aegisFr: {
             specPath: "openapi.fr.generated.json",
-            outputDir: "i18n/fr/docusaurus-plugin-content-docs/current/Swagger-API",
+            outputDir:
+              "i18n/fr/docusaurus-plugin-content-docs/current/Swagger-API",
             template: "templates/api-fr.mustache",
             sidebarOptions: {
               groupPathsBy: "tag",
@@ -466,14 +467,19 @@ const config: Config = {
 };
 
 // Keep imported guides available for post-build checks; previews can skip downloads.
-config.plugins = config.plugins?.map(plugin =>
-  Array.isArray(plugin) && plugin[0] === "docusaurus-plugin-remote-content"
-    && typeof plugin[1] === "object" && plugin[1] !== null
-    ? [plugin[0], {
-        ...plugin[1],
-        noRuntimeDownloads: process.env.DOCS_USE_COMMITTED_CONTENT === "true",
-        performCleanup: false,
-      }]
+config.plugins = config.plugins?.map((plugin) =>
+  Array.isArray(plugin) &&
+  plugin[0] === "docusaurus-plugin-remote-content" &&
+  typeof plugin[1] === "object" &&
+  plugin[1] !== null
+    ? [
+        plugin[0],
+        {
+          ...plugin[1],
+          noRuntimeDownloads: process.env.DOCS_USE_COMMITTED_CONTENT === "true",
+          performCleanup: false,
+        },
+      ]
     : plugin,
 );
 

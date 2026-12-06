@@ -1,1 +1,34 @@
-{"responses":{"200":{"description":"Updated company profile","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"owner_id":{"type":"string"},"owner_email":{"type":"string"},"member_count":{"type":"integer"},"avatar_url":{"type":"string"},"org_size":{"type":"string"},"org_type":{"type":"string"},"token_balance":{"type":"integer"},"deployment_mode":{"type":"string","enum":["configured","not_configured"]}},"title":"CurrentCompany"}}}},"400":{"description":"Invalid body or enum value"},"403":{"description":"Missing permission"},"404":{"description":"Company not found"},"500":{"description":"Update failed"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Updated company profile",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "owner_id": { "type": "string" },
+              "owner_email": { "type": "string" },
+              "member_count": { "type": "integer" },
+              "avatar_url": { "type": "string" },
+              "org_size": { "type": "string" },
+              "org_type": { "type": "string" },
+              "token_balance": { "type": "integer" },
+              "deployment_mode": {
+                "type": "string",
+                "enum": ["configured", "not_configured"]
+              }
+            },
+            "title": "CurrentCompany"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid body or enum value" },
+    "403": { "description": "Missing permission" },
+    "404": { "description": "Company not found" },
+    "500": { "description": "Update failed" }
+  }
+}

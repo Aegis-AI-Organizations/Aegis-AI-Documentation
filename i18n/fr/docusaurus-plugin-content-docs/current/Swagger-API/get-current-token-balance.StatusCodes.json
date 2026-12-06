@@ -1,1 +1,20 @@
-{"responses":{"200":{"description":"Détail du solde","content":{"application/json":{"schema":{"type":"object","properties":{"company_id":{"type":"string"},"balance":{"type":"integer"}},"title":"BalanceResponse"}}}},"500":{"description":"Impossible de récupérer le solde"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Détail du solde",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "company_id": { "type": "string" },
+              "balance": { "type": "integer" }
+            },
+            "title": "BalanceResponse"
+          }
+        }
+      }
+    },
+    "500": { "description": "Impossible de récupérer le solde" }
+  }
+}

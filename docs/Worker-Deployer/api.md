@@ -4,11 +4,11 @@ The Deployer exposes no REST API. It registers Temporal activities that Brain ca
 
 ## Activities
 
-| Activity | Input | Purpose |
-| --- | --- | --- |
-| `CreateSandbox` | `SandboxRequest` | Create the per-scan namespace and the workloads described by the topology |
-| `SeedTargetDatabases` | `SeedDatabaseRequest` | Seed PostgreSQL targets (default synthetic seed or supplied data) |
-| `DestroySandbox` | scan ID | Delete the per-scan namespace |
+| Activity              | Input                 | Purpose                                                                   |
+| --------------------- | --------------------- | ------------------------------------------------------------------------- |
+| `CreateSandbox`       | `SandboxRequest`      | Create the per-scan namespace and the workloads described by the topology |
+| `SeedTargetDatabases` | `SeedDatabaseRequest` | Seed PostgreSQL targets (default synthetic seed or supplied data)         |
+| `DestroySandbox`      | scan ID               | Delete the per-scan namespace                                             |
 
 There is no separate status-query activity. `CreateSandbox` returns the namespace, endpoints, a workload summary and debug references, not worker IDs.
 

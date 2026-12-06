@@ -1,1 +1,27 @@
-{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["token"],"properties":{"token":{"type":"string","pattern":"^ag_[A-Za-z0-9_-]{43,}$","description":"Token de déploiement de l’entreprise."},"name":{"type":"string","description":"Nom lisible de l’agent.","example":"prod-node-01"}},"title":"AgentRegisterRequest"}}}}}
+{
+  "title": "Body",
+  "body": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "required": ["token"],
+          "properties": {
+            "token": {
+              "type": "string",
+              "pattern": "^ag_[A-Za-z0-9_-]{43,}$",
+              "description": "Token de déploiement de l’entreprise."
+            },
+            "name": {
+              "type": "string",
+              "description": "Nom lisible de l’agent.",
+              "example": "prod-node-01"
+            }
+          },
+          "title": "AgentRegisterRequest"
+        }
+      }
+    }
+  }
+}

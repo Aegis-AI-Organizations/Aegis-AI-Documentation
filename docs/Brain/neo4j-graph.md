@@ -4,23 +4,23 @@ Neo4j stores the infrastructure topology discovered by agents, where relationshi
 
 ## Implemented schema
 
-| Node | Description |
-| --- | --- |
-| `Host` | Machine discovered by an agent |
-| `Container` | Runtime workload on a host |
-| `Process` | Process observed on a host or in a container |
-| `Network` | Container network |
-| `Route` and `RouteEndpoint` | Observed network routes and their endpoints |
-| `DatabaseSchema` | Database metadata discovered by active introspection |
+| Node                        | Description                                          |
+| --------------------------- | ---------------------------------------------------- |
+| `Host`                      | Machine discovered by an agent                       |
+| `Container`                 | Runtime workload on a host                           |
+| `Process`                   | Process observed on a host or in a container         |
+| `Network`                   | Container network                                    |
+| `Route` and `RouteEndpoint` | Observed network routes and their endpoints          |
+| `DatabaseSchema`            | Database metadata discovered by active introspection |
 
-| Relationship | Meaning |
-| --- | --- |
-| `RUNS_CONTAINER` | Host runs a container |
-| `RUNS_PROCESS` | Host or container runs a process |
-| `CONNECTED_TO` | Container attached to a network |
-| `DEPENDS_ON` | Dependency between workloads |
-| `ROUTE_FROM`, `ROUTE_TO` | Route endpoints |
-| `USES_DATABASE` | Workload uses a database schema |
+| Relationship             | Meaning                          |
+| ------------------------ | -------------------------------- |
+| `RUNS_CONTAINER`         | Host runs a container            |
+| `RUNS_PROCESS`           | Host or container runs a process |
+| `CONNECTED_TO`           | Container attached to a network  |
+| `DEPENDS_ON`             | Dependency between workloads     |
+| `ROUTE_FROM`, `ROUTE_TO` | Route endpoints                  |
+| `USES_DATABASE`          | Workload uses a database schema  |
 
 Company, agent, scan and vulnerability nodes, and relationships such as `OWNS`, `FOUND` or `EVIDENCED_BY`, are **not** part of the current ingestion schema. Findings live in PostgreSQL.
 

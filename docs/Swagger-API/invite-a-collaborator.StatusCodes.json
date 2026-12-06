@@ -1,1 +1,21 @@
-{"responses":{"201":{"description":"Invitation sent","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"message":{"type":"string"}},"title":"IdMessageResponse"}}}},"400":{"description":"Invalid request body"},"500":{"description":"Invitation failed"}}}
+{
+  "responses": {
+    "201": {
+      "description": "Invitation sent",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "message": { "type": "string" }
+            },
+            "title": "IdMessageResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid request body" },
+    "500": { "description": "Invitation failed" }
+  }
+}

@@ -1,1 +1,24 @@
-{"responses":{"200":{"description":"Status updated","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"is_active":{"type":"boolean"},"message":{"type":"string"}},"title":"StatusChangeResponse"}}}},"400":{"description":"Invalid request"},"403":{"description":"Action not allowed"},"404":{"description":"User not found"},"500":{"description":"Update failed"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Status updated",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "is_active": { "type": "boolean" },
+              "message": { "type": "string" }
+            },
+            "title": "StatusChangeResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid request" },
+    "403": { "description": "Action not allowed" },
+    "404": { "description": "User not found" },
+    "500": { "description": "Update failed" }
+  }
+}

@@ -14,8 +14,9 @@ describe("documentation homepage", () => {
     expect(
       screen.getByRole("link", { name: /Understand the architecture/ }),
     ).toHaveAttribute("href", "/docs/Overview/system-architecture");
-    expect(
-      screen.getByRole("link", { name: /API reference/ }),
-    ).toHaveAttribute("href", "/docs/Swagger-API/aegis-ai-gateway-api");
+    expect(screen.getByRole("link", { name: /API reference/ })).toHaveAttribute(
+      "href",
+      "/docs/Swagger-API/aegis-ai-gateway-api",
+    );
   });
 });

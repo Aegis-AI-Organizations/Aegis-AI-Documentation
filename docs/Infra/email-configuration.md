@@ -12,15 +12,15 @@ At startup the email factory selects a transport in this order:
 2. Otherwise, if the environment is `production`, it **raises an error**.
 3. Otherwise it falls back to **SMTP** (Mailpit in local development).
 
-| Variable | Description |
-| :--- | :--- |
-| `AEGIS_EMAIL_API_KEY` | API key for the HTTP email provider; its presence selects the HTTP transport |
-| `AEGIS_EMAIL_API_URL` | HTTP email API endpoint |
-| `FRONTEND_BASE_URL` | Base URL used to build activation links |
-| `ONBOARDING_EMAIL_ENABLED` | Enables onboarding e-mails; the code default is `false`, so set it explicitly |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP fallback connection |
-| `SMTP_USE_TLS` | When `true`, the connection uses `SMTP_SSL` (implicit TLS), **not** STARTTLS |
-| `SMTP_FROM_EMAIL` | Present in the configuration and manifests, but the inspected factory does not pass it to the service |
+| Variable                                                   | Description                                                                                           |
+| :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| `AEGIS_EMAIL_API_KEY`                                      | API key for the HTTP email provider; its presence selects the HTTP transport                          |
+| `AEGIS_EMAIL_API_URL`                                      | HTTP email API endpoint                                                                               |
+| `FRONTEND_BASE_URL`                                        | Base URL used to build activation links                                                               |
+| `ONBOARDING_EMAIL_ENABLED`                                 | Enables onboarding e-mails; the code default is `false`, so set it explicitly                         |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP fallback connection                                                                              |
+| `SMTP_USE_TLS`                                             | When `true`, the connection uses `SMTP_SSL` (implicit TLS), **not** STARTTLS                          |
+| `SMTP_FROM_EMAIL`                                          | Present in the configuration and manifests, but the inspected factory does not pass it to the service |
 
 The effective sender is the service default, `Aegis AI Team <team@aegis-ai.fr>`. Changing `SMTP_FROM_EMAIL` does not change it. Port 587 with STARTTLS is not what `SMTP_USE_TLS=true` does.
 

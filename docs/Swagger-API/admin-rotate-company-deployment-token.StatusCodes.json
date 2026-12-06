@@ -1,1 +1,25 @@
-{"responses":{"201":{"description":"New deployment token generated","content":{"application/json":{"schema":{"type":"object","properties":{"agent_token":{"type":"string","pattern":"^ag_[A-Za-z0-9_-]{43,}$","description":"New deployment token displayed once."}},"title":"AgentTokenResponse"}}}},"400":{"description":"Missing or invalid company id"},"403":{"description":"Missing admin permission"},"404":{"description":"Company not found"}}}
+{
+  "responses": {
+    "201": {
+      "description": "New deployment token generated",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "agent_token": {
+                "type": "string",
+                "pattern": "^ag_[A-Za-z0-9_-]{43,}$",
+                "description": "New deployment token displayed once."
+              }
+            },
+            "title": "AgentTokenResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Missing or invalid company id" },
+    "403": { "description": "Missing admin permission" },
+    "404": { "description": "Company not found" }
+  }
+}

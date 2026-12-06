@@ -6,11 +6,11 @@ each service repository, and aggregated here at build time.
 
 ## Content sources
 
-| Source                             | What it produces                                      | Where it lives                                           |
-| ---------------------------------- | ----------------------------------------------------- | -------------------------------------------------------- |
-| `docusaurus-plugin-openapi-docs`   | REST/SSE reference pages in English and French       | English contract `openapi.yaml`, French prose `openapi.fr.json` |
-| `docusaurus-plugin-remote-content` | Selected files fetched from each owner's `main`      | `docs/<Service>/…` (en) and `i18n/fr/…/<Service>/…` (fr) |
-| Hand-written pages                 | Everything else (Overview, quickstarts, guides, …)    | Committed directly in `docs/` and `i18n/fr/…`            |
+| Source                             | What it produces                                   | Where it lives                                                  |
+| ---------------------------------- | -------------------------------------------------- | --------------------------------------------------------------- |
+| `docusaurus-plugin-openapi-docs`   | REST/SSE reference pages in English and French     | English contract `openapi.yaml`, French prose `openapi.fr.json` |
+| `docusaurus-plugin-remote-content` | Selected files fetched from each owner's `main`    | `docs/<Service>/…` (en) and `i18n/fr/…/<Service>/…` (fr)        |
+| Hand-written pages                 | Everything else (Overview, quickstarts, guides, …) | Committed directly in `docs/` and `i18n/fr/…`                   |
 
 ### Remote-synced files
 

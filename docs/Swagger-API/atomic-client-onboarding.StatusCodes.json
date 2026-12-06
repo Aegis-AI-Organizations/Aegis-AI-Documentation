@@ -1,1 +1,23 @@
-{"responses":{"201":{"description":"Company and pending owner created","content":{"application/json":{"schema":{"type":"object","properties":{"company_id":{"type":"string"},"owner_id":{"type":"string"}},"title":"OnboardCompanyResponse"}}}},"400":{"description":"Invalid onboarding request"},"500":{"description":"Onboarding failed or caller not allowed (admin or superadmin)"}}}
+{
+  "responses": {
+    "201": {
+      "description": "Company and pending owner created",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "company_id": { "type": "string" },
+              "owner_id": { "type": "string" }
+            },
+            "title": "OnboardCompanyResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid onboarding request" },
+    "500": {
+      "description": "Onboarding failed or caller not allowed (admin or superadmin)"
+    }
+  }
+}

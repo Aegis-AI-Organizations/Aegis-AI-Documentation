@@ -69,18 +69,18 @@ flowchart TB
 
 ## Schémas de communication
 
-| De → Vers                      | Protocole                    | Notes                                                                 |
-| ------------------------------ | ---------------------------- | --------------------------------------------------------------------- |
-| Navigateur → Gateway           | HTTPS REST + SSE             | Access token JWT ; refresh via cookie HTTP-only.                      |
-| Agent → Gateway                | HTTPS REST + `PUT` présigné  | Token de déploiement pour l'enregistrement, puis secret agent.        |
+| De → Vers                      | Protocole                    | Notes                                                                                     |
+| ------------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------- |
+| Navigateur → Gateway           | HTTPS REST + SSE             | Access token JWT ; refresh via cookie HTTP-only.                                          |
+| Agent → Gateway                | HTTPS REST + `PUT` présigné  | Token de déploiement pour l'enregistrement, puis secret agent.                            |
 | Gateway → Brain                | gRPC sur mTLS                | Requis par le client Gateway ; Brain doit activer TLS et charger des certificats valides. |
-| Brain → Temporal               | SDK Temporal                 | Workflows durables résistant aux redémarrages de pods.                |
-| Temporal → Workers             | Files de tâches              | Une file par classe de worker (ex. `CREWAI_TASK_QUEUE`).              |
-| Brain → PostgreSQL             | SQLAlchemy 2.0               | Toutes les données relationnelles rattachées au tenant.               |
-| Brain → Neo4j                  | Bolt                         | Graphe de topologie et de chemins d'attaque.                          |
-| Brain → Redis                  | RESP                         | Cache, rate limiting, état transitoire, diffusion SSE.                |
-| Brain / Agent → Stockage objet | Compatible S3 (MinIO en dev) | Rapports, loot, payloads de topologie.                                |
-| Agent Crew → Ollama            | HTTP                         | ClusterIP interne ; modèles jamais embarqués dans les images.         |
+| Brain → Temporal               | SDK Temporal                 | Workflows durables résistant aux redémarrages de pods.                                    |
+| Temporal → Workers             | Files de tâches              | Une file par classe de worker (ex. `CREWAI_TASK_QUEUE`).                                  |
+| Brain → PostgreSQL             | SQLAlchemy 2.0               | Toutes les données relationnelles rattachées au tenant.                                   |
+| Brain → Neo4j                  | Bolt                         | Graphe de topologie et de chemins d'attaque.                                              |
+| Brain → Redis                  | RESP                         | Cache, rate limiting, état transitoire, diffusion SSE.                                    |
+| Brain / Agent → Stockage objet | Compatible S3 (MinIO en dev) | Rapports, loot, payloads de topologie.                                                    |
+| Agent Crew → Ollama            | HTTP                         | ClusterIP interne ; modèles jamais embarqués dans les images.                             |
 
 ## Magasins de données
 

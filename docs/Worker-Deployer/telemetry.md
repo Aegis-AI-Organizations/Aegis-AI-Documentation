@@ -4,15 +4,15 @@ The Deployer Worker reports the lifecycle of each sandbox it manages.
 
 ## Signals to track
 
-| Signal | Purpose |
-| --- | --- |
-| Sandbox create requests | Volume of `CreateSandbox` calls from Brain workflows |
-| Namespace lifecycle | `aegis-war-room-<scan_id>` created, ready, deleted |
-| Workload readiness | Per-workload state |
+| Signal                       | Purpose                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| Sandbox create requests      | Volume of `CreateSandbox` calls from Brain workflows                    |
+| Namespace lifecycle          | `aegis-war-room-<scan_id>` created, ready, deleted                      |
+| Workload readiness           | Per-workload state                                                      |
 | `required` workload failures | Sandbox creation aborted because a required workload never became ready |
-| Network policy application | Default-deny egress and external-mock services in place |
-| Teardown outcome | Namespace deleted or retained |
-| Duration | Time to a reachable endpoint; time to teardown |
+| Network policy application   | Default-deny egress and external-mock services in place                 |
+| Teardown outcome             | Namespace deleted or retained                                           |
+| Duration                     | Time to a reachable endpoint; time to teardown                          |
 
 ## Status vocabulary
 

@@ -29,13 +29,14 @@ The Agent is built for **minimal footprint**, **reliability**, and **safety**:
   channel with the separate Gateway-to-Brain mTLS connection.
 - **Two credentials, two lifetimes**:
 
-  | Credential        | Used for                     | Storage                                   |
-  | ----------------- | --------------------------- | ---------------------------------------- |
-   | Deployment token  | Registration of each agent   | `DEPLOYMENT_TOKEN` env, displayed once, valid until rotation/revocation |
-  | Agent secret      | Subsequent Gateway requests   | Persisted locally (`.agent_secret` file)  |
+  | Credential       | Used for                    | Storage                                                                 |
+  | ---------------- | --------------------------- | ----------------------------------------------------------------------- |
+  | Deployment token | Registration of each agent  | `DEPLOYMENT_TOKEN` env, displayed once, valid until rotation/revocation |
+  | Agent secret     | Subsequent Gateway requests | Persisted locally (`.agent_secret` file)                                |
 
   The deployment token format is `ag_<43+ URL-safe chars>`; only its hash is
   stored server-side and it is shown once in the Dashboard.
+
 - **Constrained health endpoint**: an HTTP health server binds to
   `127.0.0.1:8081` by default (`HEALTH_BIND_ADDR` / `HEALTH_PORT` to override).
   Do not expose it publicly.
@@ -71,31 +72,31 @@ Discovery also inspects database schemas through active PostgreSQL/MySQL connect
 
 ## 🧩 Module Map
 
-| Module          | Responsibility                                        |
-| --------------- | -------------------------------------------------- |
-| `client.rs`     | HTTPS Gateway requests and presigned object-store uploads |
-| `discovery.rs`  | Host / container / Kubernetes inventory              |
-| `extractor/`    | Turns raw system state into structured records       |
-| `redaction/`    | Topology filtering; coverage must be verified for actual payloads |
-| `database.rs`   | Active database discovery and schema introspection |
-| `config.rs`     | Environment configuration and local credential persistence |
-| `health.rs`     | Local HTTP health with an Ingest dependency probe |
-| `server.rs`     | Local admin surface (health, manual topology scan)   |
+| Module         | Responsibility                                                    |
+| -------------- | ----------------------------------------------------------------- |
+| `client.rs`    | HTTPS Gateway requests and presigned object-store uploads         |
+| `discovery.rs` | Host / container / Kubernetes inventory                           |
+| `extractor/`   | Turns raw system state into structured records                    |
+| `redaction/`   | Topology filtering; coverage must be verified for actual payloads |
+| `database.rs`  | Active database discovery and schema introspection                |
+| `config.rs`    | Environment configuration and local credential persistence        |
+| `health.rs`    | Local HTTP health with an Ingest dependency probe                 |
+| `server.rs`    | Local admin surface (health, manual topology scan)                |
 
 ---
 
 ## ⚙️ Configuration
 
-| Variable                     | Required          | Description                                      |
-| ---------------------------- | ----------------- | --------------------------------------------- |
-| `GATEWAY_URL`                | No                | Aegis Core endpoint. Defaults to `https://api.aegis-ai.fr`. |
+| Variable                     | Required          | Description                                                     |
+| ---------------------------- | ----------------- | --------------------------------------------------------------- |
+| `GATEWAY_URL`                | No                | Aegis Core endpoint. Defaults to `https://api.aegis-ai.fr`.     |
 | `DEPLOYMENT_TOKEN`           | Yes for first run | Company registration token, reusable until rotation/revocation. |
-| `AGENT_NAME`                 | No                | Friendly name shown in the Dashboard.          |
-| `AGENT_ALLOW_HTTP`           | Local only        | `true` enables plain HTTP for local dev.        |
-| `AGENT_SECRET_FILE_OVERRIDE` | No                | Custom path for the persisted credentials.      |
-| `HEALTH_BIND_ADDR`           | No                | Health endpoint bind address (default `127.0.0.1`). |
-| `HEALTH_PORT`                | No                | Health endpoint port (default `8081`).          |
+| `AGENT_NAME`                 | No                | Friendly name shown in the Dashboard.                           |
+| `AGENT_ALLOW_HTTP`           | Local only        | `true` enables plain HTTP for local dev.                        |
+| `AGENT_SECRET_FILE_OVERRIDE` | No                | Custom path for the persisted credentials.                      |
+| `HEALTH_BIND_ADDR`           | No                | Health endpoint bind address (default `127.0.0.1`).             |
+| `HEALTH_PORT`                | No                | Health endpoint port (default `8081`).                          |
 
 ---
 
-*Aegis AI Host Sensor Engineering — 2026*
+_Aegis AI Host Sensor Engineering — 2026_

@@ -6,15 +6,15 @@
 
 Nine `.proto` files define **eight services**; `topology.proto` defines messages only.
 
-| Service | Role |
-| --- | --- |
-| `ScanService` | Start and read scans, `WatchScanStatus`, `UpdateScanStatus`, reports, debug bundle and Crew report fields |
-| `VulnerabilityService` | Findings with `source`, `proof_level` and, in current main, `remediation = 11`; evidences |
-| `AgentService` | Registration, operational-secret verification, upload links, listing and status summary |
-| `AuthService`, `InternalAuthService` | Login, invitation password setup, account and profile operations |
-| `CompanyService` | Onboarding, deployment-token rotation and revocation, company update streams, audit reads |
-| `BillingService` | Balance, ledger, adjustments, preflight and usage |
-| `PingService` | Proves its own RPC path answers, not cluster health |
+| Service                              | Role                                                                                                      |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `ScanService`                        | Start and read scans, `WatchScanStatus`, `UpdateScanStatus`, reports, debug bundle and Crew report fields |
+| `VulnerabilityService`               | Findings with `source`, `proof_level` and, in current main, `remediation = 11`; evidences                 |
+| `AgentService`                       | Registration, operational-secret verification, upload links, listing and status summary                   |
+| `AuthService`, `InternalAuthService` | Login, invitation password setup, account and profile operations                                          |
+| `CompanyService`                     | Onboarding, deployment-token rotation and revocation, company update streams, audit reads                 |
+| `BillingService`                     | Balance, ledger, adjustments, preflight and usage                                                         |
+| `PingService`                        | Proves its own RPC path answers, not cluster health                                                       |
 
 The topology messages describe hosts, containers, processes and ports. Message fields such as payloads, loot and timestamps do not establish cryptographically signed evidence.
 

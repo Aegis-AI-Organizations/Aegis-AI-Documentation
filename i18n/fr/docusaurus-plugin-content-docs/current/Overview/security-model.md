@@ -38,14 +38,14 @@ flowchart LR
 
 ## Identité et authentification
 
-| Acteur                 | Identifiant                          | Durée de vie / traitement                                                    |
-| ---------------------- | ------------------------------------ | ---------------------------------------------------------------------------- |
-| Opérateur (user)       | Access token JWT                     | Courte durée, conservé en mémoire dans le frontend.                          |
-| Session opérateur      | Refresh token                        | Cookie HTTP-only, tourné à chaque refresh, révocable côté serveur.           |
-| Agent (enregistrement) | Token de déploiement `ag_<43+ car.>` | Par entreprise, affiché une fois, réutilisable jusqu'à rotation/révocation ; hash SHA-256 stocké. |
-| Agent (runtime)        | Secret agent                         | Par agent ; haché bcrypt côté serveur ; renvoyé une fois à l'enregistrement. |
+| Acteur                 | Identifiant                          | Durée de vie / traitement                                                                                                        |
+| ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Opérateur (user)       | Access token JWT                     | Courte durée, conservé en mémoire dans le frontend.                                                                              |
+| Session opérateur      | Refresh token                        | Cookie HTTP-only, tourné à chaque refresh, révocable côté serveur.                                                               |
+| Agent (enregistrement) | Token de déploiement `ag_<43+ car.>` | Par entreprise, affiché une fois, réutilisable jusqu'à rotation/révocation ; hash SHA-256 stocké.                                |
+| Agent (runtime)        | Secret agent                         | Par agent ; haché bcrypt côté serveur ; renvoyé une fois à l'enregistrement.                                                     |
 | Gateway → Brain        | Certificat client mTLS               | Requis par le client Gateway. Brain vérifie les certificats client si TLS est activé ; valider montages et configuration réelle. |
-| Token interne          | Vérification `InternalAuthService`   | Whitelist d'intercepteur gRPC pour les contrôles machine à machine.          |
+| Token interne          | Vérification `InternalAuthService`   | Whitelist d'intercepteur gRPC pour les contrôles machine à machine.                                                              |
 
 Tourner ou révoquer un token de déploiement ne **déconnecte pas** les agents déjà
 enregistrés — ils continuent avec leur propre secret agent.

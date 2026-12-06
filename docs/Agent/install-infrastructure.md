@@ -136,18 +136,18 @@ Review [collection scope](./telemetry.md) before installation on a real host.
 
 ## 4. Runtime Configuration
 
-| Variable                     | Required          | Description                                                  |
-| ---------------------------- | ----------------- | ------------------------------------------------------------ |
-| `GATEWAY_URL`                | No                | Gateway URL. Defaults to `https://api.aegis-ai.fr`.          |
-| `DEPLOYMENT_TOKEN`           | Yes for first run | Company registration token, reusable until rotation/revocation. |
-| `AGENT_NAME`                 | No                | Friendly name shown in Aegis. Defaults to `rust-agent-01`.   |
-| `AGENT_ALLOW_HTTP`           | Local only        | Set to `true` only for local HTTP development.               |
-| `AGENT_SECRET_FILE_OVERRIDE` | No                | Custom path for the persisted `agent_id` and `agent_secret`. |
-| `HEALTH_BIND_ADDR`           | No                | Health endpoint bind address. Defaults to localhost.         |
-| `HEALTH_PORT`                | No                | Health endpoint port. Defaults to `8081`.                    |
-| `INGEST_HEALTH_URL`          | No                | Override the HTTP dependency probe used by local health. |
-| `INGEST_HOST` / `INGEST_PORT` | No               | Probe fallback host/port, defaults `localhost` / `7233`. |
-| `AEGIS_EXPORT_LOCAL_IMAGES` | No                | Set exactly `false` to disable attempted local-image archive exports. |
+| Variable                      | Required          | Description                                                           |
+| ----------------------------- | ----------------- | --------------------------------------------------------------------- |
+| `GATEWAY_URL`                 | No                | Gateway URL. Defaults to `https://api.aegis-ai.fr`.                   |
+| `DEPLOYMENT_TOKEN`            | Yes for first run | Company registration token, reusable until rotation/revocation.       |
+| `AGENT_NAME`                  | No                | Friendly name shown in Aegis. Defaults to `rust-agent-01`.            |
+| `AGENT_ALLOW_HTTP`            | Local only        | Set to `true` only for local HTTP development.                        |
+| `AGENT_SECRET_FILE_OVERRIDE`  | No                | Custom path for the persisted `agent_id` and `agent_secret`.          |
+| `HEALTH_BIND_ADDR`            | No                | Health endpoint bind address. Defaults to localhost.                  |
+| `HEALTH_PORT`                 | No                | Health endpoint port. Defaults to `8081`.                             |
+| `INGEST_HEALTH_URL`           | No                | Override the HTTP dependency probe used by local health.              |
+| `INGEST_HOST` / `INGEST_PORT` | No                | Probe fallback host/port, defaults `localhost` / `7233`.              |
+| `AEGIS_EXPORT_LOCAL_IMAGES`   | No                | Set exactly `false` to disable attempted local-image archive exports. |
 
 ## 5. Registration Flow
 

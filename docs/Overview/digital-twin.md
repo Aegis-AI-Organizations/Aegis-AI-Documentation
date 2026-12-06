@@ -8,7 +8,7 @@ worker target validation.
 ## Why a twin
 
 - Exploitation, loot extraction, and LLM-driven payloads carry risk. Running them
-   against a replica reduces exposure; it does not eliminate escape or egress risks.
+  against a replica reduces exposure; it does not eliminate escape or egress risks.
 - The twin is reproducible, so a scan can be re-run and compared.
 - The twin is cheap to destroy, so each scan starts clean.
 

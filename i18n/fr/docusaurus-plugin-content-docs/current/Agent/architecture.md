@@ -30,13 +30,14 @@ L'Agent est conçu pour une **empreinte minimale**, la **fiabilité** et la
   de la connexion mTLS entre Gateway et Brain.
 - **Deux identifiants, deux durées de vie** :
 
-  | Identifiant          | Sert à                        | Stockage                                  |
-  | -------------------- | --------------------------- | --------------------------------------- |
-   | Token de déploiement | Enregistrement de chaque agent | Variable `DEPLOYMENT_TOKEN`, affiché une fois, valide jusqu'à rotation/révocation |
-  | Secret agent         | Requêtes Gateway suivantes    | Persisté localement (fichier `.agent_secret`) |
+  | Identifiant          | Sert à                         | Stockage                                                                          |
+  | -------------------- | ------------------------------ | --------------------------------------------------------------------------------- |
+  | Token de déploiement | Enregistrement de chaque agent | Variable `DEPLOYMENT_TOKEN`, affiché une fois, valide jusqu'à rotation/révocation |
+  | Secret agent         | Requêtes Gateway suivantes     | Persisté localement (fichier `.agent_secret`)                                     |
 
   Le format du token de déploiement est `ag_<43+ caractères URL-safe>` ; seul son
   hash est stocké côté serveur et il est affiché une seule fois dans le Dashboard.
+
 - **Endpoint de santé contraint** : un serveur HTTP de santé écoute sur
   `127.0.0.1:8081` par défaut (`HEALTH_BIND_ADDR` / `HEALTH_PORT` pour changer).
   Ne pas l'exposer publiquement.
@@ -72,31 +73,31 @@ La découverte inspecte également les schémas de bases via des connexions acti
 
 ## 🧩 Carte des modules
 
-| Module          | Responsabilité                                       |
-| --------------- | ------------------------------------------------- |
-| `client.rs`     | Requêtes HTTPS Gateway et uploads présignés vers le stockage |
-| `discovery.rs`  | Inventaire hôte / conteneurs / Kubernetes           |
-| `extractor/`    | Transforme l'état système brut en enregistrements   |
-| `redaction/`    | Filtrage de topologie ; couverture à vérifier sur les payloads réels |
-| `database.rs`   | Découverte active et introspection de schémas de bases |
-| `config.rs`     | Configuration et persistance locale des identifiants |
-| `health.rs`     | Santé HTTP locale avec sonde de dépendance Ingest |
-| `server.rs`     | Surface d'admin locale (santé, scan de topologie manuel) |
+| Module         | Responsabilité                                                       |
+| -------------- | -------------------------------------------------------------------- |
+| `client.rs`    | Requêtes HTTPS Gateway et uploads présignés vers le stockage         |
+| `discovery.rs` | Inventaire hôte / conteneurs / Kubernetes                            |
+| `extractor/`   | Transforme l'état système brut en enregistrements                    |
+| `redaction/`   | Filtrage de topologie ; couverture à vérifier sur les payloads réels |
+| `database.rs`  | Découverte active et introspection de schémas de bases               |
+| `config.rs`    | Configuration et persistance locale des identifiants                 |
+| `health.rs`    | Santé HTTP locale avec sonde de dépendance Ingest                    |
+| `server.rs`    | Surface d'admin locale (santé, scan de topologie manuel)             |
 
 ---
 
 ## ⚙️ Configuration
 
-| Variable                     | Requis            | Description                                      |
-| ---------------------------- | ----------------- | --------------------------------------------- |
-| `GATEWAY_URL`                | Non               | Endpoint du Cœur Aegis. Défaut `https://api.aegis-ai.fr`. |
+| Variable                     | Requis               | Description                                                   |
+| ---------------------------- | -------------------- | ------------------------------------------------------------- |
+| `GATEWAY_URL`                | Non                  | Endpoint du Cœur Aegis. Défaut `https://api.aegis-ai.fr`.     |
 | `DEPLOYMENT_TOKEN`           | Oui au 1er lancement | Token d'entreprise, réutilisable jusqu'à rotation/révocation. |
-| `AGENT_NAME`                 | Non               | Nom lisible affiché dans le Dashboard.          |
-| `AGENT_ALLOW_HTTP`           | Local uniquement  | `true` active le HTTP simple pour le dev local. |
-| `AGENT_SECRET_FILE_OVERRIDE` | Non               | Chemin personnalisé pour les identifiants persistés. |
-| `HEALTH_BIND_ADDR`           | Non               | Adresse d'écoute de l'endpoint de santé (défaut `127.0.0.1`). |
-| `HEALTH_PORT`                | Non               | Port de l'endpoint de santé (défaut `8081`).    |
+| `AGENT_NAME`                 | Non                  | Nom lisible affiché dans le Dashboard.                        |
+| `AGENT_ALLOW_HTTP`           | Local uniquement     | `true` active le HTTP simple pour le dev local.               |
+| `AGENT_SECRET_FILE_OVERRIDE` | Non                  | Chemin personnalisé pour les identifiants persistés.          |
+| `HEALTH_BIND_ADDR`           | Non                  | Adresse d'écoute de l'endpoint de santé (défaut `127.0.0.1`). |
+| `HEALTH_PORT`                | Non                  | Port de l'endpoint de santé (défaut `8081`).                  |
 
 ---
 
-*Ingénierie du capteur hôte Aegis AI — 2026*
+_Ingénierie du capteur hôte Aegis AI — 2026_

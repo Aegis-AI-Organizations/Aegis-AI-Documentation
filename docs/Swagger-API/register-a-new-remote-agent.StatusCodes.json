@@ -1,1 +1,26 @@
-{"responses":{"200":{"description":"Agent registered successfully","content":{"application/json":{"schema":{"type":"object","properties":{"agent_id":{"type":"string","format":"uuid"},"agent_secret":{"type":"string","description":"Operational secret returned once and persisted by the agent."}},"title":"AgentRegisterResponse"}}}},"400":{"description":"Invalid registration payload"},"401":{"description":"Deployment token missing"},"403":{"description":"Credential is not a deployment token"},"500":{"description":"Registration failed"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Agent registered successfully",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "agent_id": { "type": "string", "format": "uuid" },
+              "agent_secret": {
+                "type": "string",
+                "description": "Operational secret returned once and persisted by the agent."
+              }
+            },
+            "title": "AgentRegisterResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid registration payload" },
+    "401": { "description": "Deployment token missing" },
+    "403": { "description": "Credential is not a deployment token" },
+    "500": { "description": "Registration failed" }
+  }
+}

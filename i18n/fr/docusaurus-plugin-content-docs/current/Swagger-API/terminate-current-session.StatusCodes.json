@@ -1,1 +1,16 @@
-{"responses":{"200":{"description":"Déconnecté","content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string"}},"title":"MessageResponse"}}}}}}
+{
+  "responses": {
+    "200": {
+      "description": "Déconnecté",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": { "message": { "type": "string" } },
+            "title": "MessageResponse"
+          }
+        }
+      }
+    }
+  }
+}

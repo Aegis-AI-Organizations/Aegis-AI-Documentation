@@ -6,13 +6,13 @@ and accessible Kubernetes APIs. Review the collection scope before a pilot:
 
 ## Collected information
 
-| Source | Information that may be collected |
-| --- | --- |
-| Host and processes | Host/OS details, processes, arguments and users |
-| Container runtime | Images, environment variables, labels, networks, ports and security configuration |
-| Network | Discovered hosts, services and routes |
-| Kubernetes | Inventory accessible to the configured identity; installation alone does not grant API permissions |
-| Databases | Connection metadata and schema/table/column information when active introspection succeeds |
+| Source             | Information that may be collected                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| Host and processes | Host/OS details, processes, arguments and users                                                    |
+| Container runtime  | Images, environment variables, labels, networks, ports and security configuration                  |
+| Network            | Discovered hosts, services and routes                                                              |
+| Kubernetes         | Inventory accessible to the configured identity; installation alone does not grant API permissions |
+| Databases          | Connection metadata and schema/table/column information when active introspection succeeds         |
 
 Database discovery can derive credentials from raw runtime environment and make
 connections to PostgreSQL/MySQL. PostgreSQL introspection currently uses `NoTls`.

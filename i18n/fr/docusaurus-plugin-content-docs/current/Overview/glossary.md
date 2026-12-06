@@ -8,8 +8,8 @@
 | **Chemin d'attaque**     | Une chaîne de relations dans le graphe Neo4j d'un point d'entrée vers un asset sensible.                                                         |
 | **Brain**                | Service cœur Python : logique métier gRPC, orchestration Temporal, persistance, reporting.                                                       |
 | **Entreprise / Tenant**  | Une organisation cliente. L'unité d'isolation ; identifiée par `company_id`.                                                                     |
-| **Token de déploiement** | Identifiant par entreprise (`ag_<43+ car. URL-safe>`), affiché une fois et réutilisable pour l'enregistrement jusqu'à rotation/révocation. |
-| **Jumeau numérique**     | Réplique jetable d'une partie de la topologie client, cible prévue des tests offensifs. Isolation et fidélité dépendent du déploiement. |
+| **Token de déploiement** | Identifiant par entreprise (`ag_<43+ car. URL-safe>`), affiché une fois et réutilisable pour l'enregistrement jusqu'à rotation/révocation.       |
+| **Jumeau numérique**     | Réplique jetable d'une partie de la topologie client, cible prévue des tests offensifs. Isolation et fidélité dépendent du déploiement.          |
 | **Preuve (Evidence)**    | Preuve technique attachée à une vulnérabilité (`payload_used`, `loot_data` JSONB).                                                               |
 | **Finding**              | Vulnérabilité candidate ou confirmée produite par un worker ou l'Agent Crew.                                                                     |
 | **Worker Fixer**         | Worker Go qui transforme les vulnérabilités confirmées en propositions de remédiation (style PR, non destructif).                                |
@@ -17,7 +17,7 @@
 | **GitOps / App-of-Apps** | Modèle de déploiement où Argo CD synchronise le cluster depuis Git ; une application Argo CD racine gère les applications enfants.               |
 | **Heartbeat**            | Appel périodique `POST /api/agents/{id}/status` qui maintient un agent affiché comme actif.                                                      |
 | **Worker Ingest**        | Worker Rust qui normalise les lots de télémétrie agent en enregistrements backend.                                                               |
-| **KEDA**                 | Autoscaler événementiel ; la mise à l'échelle effective nécessite des ScaledObjects, métriques et paramètres de workloads adaptés. |
+| **KEDA**                 | Autoscaler événementiel ; la mise à l'échelle effective nécessite des ScaledObjects, métriques et paramètres de workloads adaptés.               |
 | **Ledger**               | Registre append-only des débits/crédits de tokens par entreprise ; alimente les vues solde et usage.                                             |
 | **Loot**                 | Données extraites d'une cible lors de l'exploitation, stockées comme preuve assainie.                                                            |
 | **mTLS**                 | TLS mutuel. Client et serveur présentent et valident des certificats (Gateway ↔ Brain).                                                         |
@@ -29,7 +29,7 @@
 | **Proto**                | Le dépôt `Aegis-AI-Proto` : source de vérité unique des contrats gRPC.                                                                           |
 | **Refresh token**        | Cookie HTTP-only servant à tourner l'access token JWT ; révocable côté serveur.                                                                  |
 | **Saga / Workflow**      | Un workflow Temporal durable ; résiste aux redémarrages de pods et partitions réseau.                                                            |
-| **Sandbox / War-room**   | Le namespace Kubernetes éphémère (`aegis-war-room-<scan-id>`) hébergeant un jumeau numérique.                                      |
+| **Sandbox / War-room**   | Le namespace Kubernetes éphémère (`aegis-war-room-<scan-id>`) hébergeant un jumeau numérique.                                                    |
 | **Scan**                 | Une exécution de test d'intrusion contre un jumeau numérique. Possède un statut, des findings, des preuves et un rapport PDF.                    |
 | **SSE**                  | Server-Sent Events. Flux unidirectionnel de la Gateway vers le Dashboard pour les mises à jour scan / équipe en direct.                          |
 | **Temporal**             | Moteur de workflows qui rend l'orchestration de scan durable et rejouable.                                                                       |

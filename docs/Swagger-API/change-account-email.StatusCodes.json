@@ -1,1 +1,19 @@
-{"responses":{"200":{"description":"Email updated; no password verification is performed","content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string"}},"title":"MessageResponse"}}}},"400":{"description":"Invalid email"},"409":{"description":"Email already in use"},"500":{"description":"Update failed"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Email updated; no password verification is performed",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": { "message": { "type": "string" } },
+            "title": "MessageResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Invalid email" },
+    "409": { "description": "Email already in use" },
+    "500": { "description": "Update failed" }
+  }
+}

@@ -4,11 +4,11 @@ Le Deployer n'expose pas d'API REST. Il enregistre des activités Temporal que B
 
 ## Activités
 
-| Activité | Entrée | Rôle |
-| --- | --- | --- |
-| `CreateSandbox` | `SandboxRequest` | Crée le namespace du scan et les workloads décrits par la topologie |
+| Activité              | Entrée                | Rôle                                                                             |
+| --------------------- | --------------------- | -------------------------------------------------------------------------------- |
+| `CreateSandbox`       | `SandboxRequest`      | Crée le namespace du scan et les workloads décrits par la topologie              |
 | `SeedTargetDatabases` | `SeedDatabaseRequest` | Alimente les cibles PostgreSQL (seed synthétique par défaut ou données fournies) |
-| `DestroySandbox` | ID du scan | Supprime le namespace du scan |
+| `DestroySandbox`      | ID du scan            | Supprime le namespace du scan                                                    |
 
 Il n'y a pas d'activité de lecture de statut. `CreateSandbox` renvoie le namespace, les endpoints, un résumé des workloads et des références de debug, pas des identifiants de worker.
 

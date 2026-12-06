@@ -1,1 +1,10 @@
-{"parameters":[{"name":"token","in":"query","required":true,"schema":{"type":"string"}}]}
+{
+  "parameters": [
+    {
+      "name": "token",
+      "in": "query",
+      "required": true,
+      "schema": { "type": "string" }
+    }
+  ]
+}

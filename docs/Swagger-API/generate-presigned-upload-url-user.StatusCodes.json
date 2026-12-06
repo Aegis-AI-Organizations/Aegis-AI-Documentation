@@ -1,1 +1,21 @@
-{"responses":{"200":{"description":"URL generated","content":{"application/json":{"schema":{"type":"object","properties":{"url":{"type":"string"},"object_name":{"type":"string"},"expires_in":{"type":"string","example":"15m"}}}}}},"500":{"description":"URL generation failed"},"503":{"description":"Object storage unavailable"}}}
+{
+  "responses": {
+    "200": {
+      "description": "URL generated",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "url": { "type": "string" },
+              "object_name": { "type": "string" },
+              "expires_in": { "type": "string", "example": "15m" }
+            }
+          }
+        }
+      }
+    },
+    "500": { "description": "URL generation failed" },
+    "503": { "description": "Object storage unavailable" }
+  }
+}

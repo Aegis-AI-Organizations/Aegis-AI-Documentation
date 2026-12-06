@@ -6,15 +6,15 @@ The ORM models do not fully reproduce the deployed schema: for example the `Scan
 
 ## Core Models
 
-| Model | Key fields | Notes |
-| --- | --- | --- |
-| `Company` | `name`, `logo_url`, `is_active`, `deployment_token` | `deployment_token` is the SHA-256 hash of the raw `ag_` token; the raw value is shown once and never persisted. |
-| `User` | `email`, `password_hash`, `role`, `is_active`, `name`, `avatar_url` | `role` is an enum (see below); `password_hash` is bcrypt. |
-| `Agent` | `company_id`, `name`, `token_hash`, `status`, `last_seen`, `created_at` | `token_hash` is the hashed operational agent secret. |
-| `RefreshToken` | `token_hash`, `expires_at`, `revoked` | Invalid if revoked or expired. |
-| `Scan` | `status`, `report_pdf`, `started_at`, `completed_at`, debug and Crew report fields | One pentest execution. |
-| `Vulnerability` | `vuln_type`, `severity`, `source`, `proof_level`, remediation | Findings discovered during a scan. |
-| `Evidence` | `payload_used`, `loot_data` (JSONB) | Proof recorded for a vulnerability. |
+| Model           | Key fields                                                                         | Notes                                                                                                           |
+| --------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `Company`       | `name`, `logo_url`, `is_active`, `deployment_token`                                | `deployment_token` is the SHA-256 hash of the raw `ag_` token; the raw value is shown once and never persisted. |
+| `User`          | `email`, `password_hash`, `role`, `is_active`, `name`, `avatar_url`                | `role` is an enum (see below); `password_hash` is bcrypt.                                                       |
+| `Agent`         | `company_id`, `name`, `token_hash`, `status`, `last_seen`, `created_at`            | `token_hash` is the hashed operational agent secret.                                                            |
+| `RefreshToken`  | `token_hash`, `expires_at`, `revoked`                                              | Invalid if revoked or expired.                                                                                  |
+| `Scan`          | `status`, `report_pdf`, `started_at`, `completed_at`, debug and Crew report fields | One pentest execution.                                                                                          |
+| `Vulnerability` | `vuln_type`, `severity`, `source`, `proof_level`, remediation                      | Findings discovered during a scan.                                                                              |
+| `Evidence`      | `payload_used`, `loot_data` (JSONB)                                                | Proof recorded for a vulnerability.                                                                             |
 
 Invitations, the billing ledger and audit entries are also stored, outside this core model list.
 

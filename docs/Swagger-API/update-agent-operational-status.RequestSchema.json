@@ -1,1 +1,25 @@
-{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["status"],"properties":{"status":{"type":"string","description":"Not validated by the Gateway. Ordinary values are IDLE, RUNNING, ERROR and OFFLINE; UPLOAD_COMPLETE starts ingestion and is stored as IDLE."},"payload_key":{"type":"string","description":"Object name of the uploaded payload, used with UPLOAD_COMPLETE."}},"title":"AgentStatusUpdateRequest"}}}}}
+{
+  "title": "Body",
+  "body": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "description": "Not validated by the Gateway. Ordinary values are IDLE, RUNNING, ERROR and OFFLINE; UPLOAD_COMPLETE starts ingestion and is stored as IDLE."
+            },
+            "payload_key": {
+              "type": "string",
+              "description": "Object name of the uploaded payload, used with UPLOAD_COMPLETE."
+            }
+          },
+          "title": "AgentStatusUpdateRequest"
+        }
+      }
+    }
+  }
+}

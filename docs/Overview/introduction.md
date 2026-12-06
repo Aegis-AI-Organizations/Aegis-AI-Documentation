@@ -65,5 +65,5 @@ TypeScript) deployed on Kubernetes with a GitOps pipeline.
 | Look up a term                           | [Glossary](./glossary.md)                                       |
 | Check what is implemented today          | [Project Status](./project-status.md)                           |
 | Deploy the platform                      | [Infrastructure · Getting Started](../Infra/getting-started.md) |
-| Install the customer-side agent          | [Agent installation](../Agent/install-infrastructure.md)       |
-| Call the public API                      | [API Reference](/docs/Swagger-API/aegis-ai-gateway-api)          |
+| Install the customer-side agent          | [Agent installation](../Agent/install-infrastructure.md)        |
+| Call the public API                      | [API Reference](/docs/Swagger-API/aegis-ai-gateway-api)         |

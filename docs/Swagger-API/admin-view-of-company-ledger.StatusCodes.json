@@ -1,1 +1,40 @@
-{"responses":{"200":{"description":"Ledger entries","content":{"application/json":{"schema":{"type":"object","properties":{"entries":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"company_id":{"type":"string"},"amount":{"type":"integer"},"reason":{"type":"string"},"scan_id":{"type":"string"},"created_at":{"type":"object","description":"Raw protobuf timestamp.","properties":{"seconds":{"type":"integer"},"nanos":{"type":"integer"}}}},"title":"LedgerEntry"}},"total":{"type":"integer"}},"title":"LedgerResponse"}}}}}}
+{
+  "responses": {
+    "200": {
+      "description": "Ledger entries",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "company_id": { "type": "string" },
+                    "amount": { "type": "integer" },
+                    "reason": { "type": "string" },
+                    "scan_id": { "type": "string" },
+                    "created_at": {
+                      "type": "object",
+                      "description": "Raw protobuf timestamp.",
+                      "properties": {
+                        "seconds": { "type": "integer" },
+                        "nanos": { "type": "integer" }
+                      }
+                    }
+                  },
+                  "title": "LedgerEntry"
+                }
+              },
+              "total": { "type": "integer" }
+            },
+            "title": "LedgerResponse"
+          }
+        }
+      }
+    }
+  }
+}

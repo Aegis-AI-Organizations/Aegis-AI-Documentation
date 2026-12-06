@@ -1,1 +1,27 @@
-{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["token","password"],"properties":{"token":{"type":"string","description":"Token d’invitation reçu par email."},"password":{"type":"string","format":"password","minLength":8,"description":"Au moins 8 caractères avec une majuscule, un chiffre et un caractère spécial."}},"title":"SetupPasswordRequest"}}}}}
+{
+  "title": "Body",
+  "body": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "required": ["token", "password"],
+          "properties": {
+            "token": {
+              "type": "string",
+              "description": "Token d’invitation reçu par email."
+            },
+            "password": {
+              "type": "string",
+              "format": "password",
+              "minLength": 8,
+              "description": "Au moins 8 caractères avec une majuscule, un chiffre et un caractère spécial."
+            }
+          },
+          "title": "SetupPasswordRequest"
+        }
+      }
+    }
+  }
+}

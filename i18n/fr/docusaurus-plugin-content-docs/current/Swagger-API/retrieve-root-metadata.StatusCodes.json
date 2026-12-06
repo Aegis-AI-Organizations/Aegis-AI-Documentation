@@ -1,1 +1,19 @@
-{"responses":{"200":{"description":"Métadonnées récupérées","content":{"application/json":{"schema":{"type":"object","properties":{"service":{"type":"string","example":"aegis-api-gateway"},"version":{"type":"string","example":"pre-alpha"}},"title":"RootMetadata"}}}}}}
+{
+  "responses": {
+    "200": {
+      "description": "Métadonnées récupérées",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "service": { "type": "string", "example": "aegis-api-gateway" },
+              "version": { "type": "string", "example": "pre-alpha" }
+            },
+            "title": "RootMetadata"
+          }
+        }
+      }
+    }
+  }
+}

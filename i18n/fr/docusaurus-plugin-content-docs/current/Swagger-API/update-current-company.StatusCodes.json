@@ -1,1 +1,34 @@
-{"responses":{"200":{"description":"Profil d’entreprise mis à jour","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"owner_id":{"type":"string"},"owner_email":{"type":"string"},"member_count":{"type":"integer"},"avatar_url":{"type":"string"},"org_size":{"type":"string"},"org_type":{"type":"string"},"token_balance":{"type":"integer"},"deployment_mode":{"type":"string","enum":["configured","not_configured"]}},"title":"CurrentCompany"}}}},"400":{"description":"Corps ou valeur d’énumération invalide"},"403":{"description":"Permission manquante"},"404":{"description":"Entreprise introuvable"},"500":{"description":"Échec de la mise à jour"}}}
+{
+  "responses": {
+    "200": {
+      "description": "Profil d’entreprise mis à jour",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "owner_id": { "type": "string" },
+              "owner_email": { "type": "string" },
+              "member_count": { "type": "integer" },
+              "avatar_url": { "type": "string" },
+              "org_size": { "type": "string" },
+              "org_type": { "type": "string" },
+              "token_balance": { "type": "integer" },
+              "deployment_mode": {
+                "type": "string",
+                "enum": ["configured", "not_configured"]
+              }
+            },
+            "title": "CurrentCompany"
+          }
+        }
+      }
+    },
+    "400": { "description": "Corps ou valeur d’énumération invalide" },
+    "403": { "description": "Permission manquante" },
+    "404": { "description": "Entreprise introuvable" },
+    "500": { "description": "Échec de la mise à jour" }
+  }
+}

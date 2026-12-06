@@ -6,15 +6,15 @@
 
 Neuf fichiers `.proto` définissent **huit services** ; `topology.proto` ne définit que des messages.
 
-| Service | Rôle |
-| --- | --- |
-| `ScanService` | Démarrer et lire les scans, `WatchScanStatus`, `UpdateScanStatus`, rapports, bundle de debug et champs de rapport Crew |
-| `VulnerabilityService` | Vulnérabilités avec `source`, `proof_level` et, dans `main`, `remediation = 11` ; preuves |
-| `AgentService` | Enregistrement, vérification du secret opérationnel, liens d'upload, liste et résumé de statut |
-| `AuthService`, `InternalAuthService` | Connexion, définition du mot de passe par invitation, opérations de compte et de profil |
-| `CompanyService` | Onboarding, rotation et révocation du token de déploiement, flux de mise à jour d'entreprise, lecture d'audit |
-| `BillingService` | Solde, ledger, ajustements, préflight et consommation |
-| `PingService` | Prouve que son propre chemin RPC répond, pas la santé du cluster |
+| Service                              | Rôle                                                                                                                   |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `ScanService`                        | Démarrer et lire les scans, `WatchScanStatus`, `UpdateScanStatus`, rapports, bundle de debug et champs de rapport Crew |
+| `VulnerabilityService`               | Vulnérabilités avec `source`, `proof_level` et, dans `main`, `remediation = 11` ; preuves                              |
+| `AgentService`                       | Enregistrement, vérification du secret opérationnel, liens d'upload, liste et résumé de statut                         |
+| `AuthService`, `InternalAuthService` | Connexion, définition du mot de passe par invitation, opérations de compte et de profil                                |
+| `CompanyService`                     | Onboarding, rotation et révocation du token de déploiement, flux de mise à jour d'entreprise, lecture d'audit          |
+| `BillingService`                     | Solde, ledger, ajustements, préflight et consommation                                                                  |
+| `PingService`                        | Prouve que son propre chemin RPC répond, pas la santé du cluster                                                       |
 
 Les messages de topologie décrivent hôtes, conteneurs, processus et ports. Des champs comme payloads, loot et horodatages n'établissent pas une preuve signée cryptographiquement.
 

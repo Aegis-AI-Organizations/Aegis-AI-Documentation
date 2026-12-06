@@ -1,1 +1,25 @@
-{"responses":{"201":{"description":"Nouveau token de déploiement généré","content":{"application/json":{"schema":{"type":"object","properties":{"agent_token":{"type":"string","pattern":"^ag_[A-Za-z0-9_-]{43,}$","description":"Nouveau token de déploiement affiché une seule fois."}},"title":"AgentTokenResponse"}}}},"400":{"description":"Identifiant d’entreprise absent ou invalide"},"403":{"description":"Permission administrative manquante"},"404":{"description":"Entreprise introuvable"}}}
+{
+  "responses": {
+    "201": {
+      "description": "Nouveau token de déploiement généré",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "agent_token": {
+                "type": "string",
+                "pattern": "^ag_[A-Za-z0-9_-]{43,}$",
+                "description": "Nouveau token de déploiement affiché une seule fois."
+              }
+            },
+            "title": "AgentTokenResponse"
+          }
+        }
+      }
+    },
+    "400": { "description": "Identifiant d’entreprise absent ou invalide" },
+    "403": { "description": "Permission administrative manquante" },
+    "404": { "description": "Entreprise introuvable" }
+  }
+}
